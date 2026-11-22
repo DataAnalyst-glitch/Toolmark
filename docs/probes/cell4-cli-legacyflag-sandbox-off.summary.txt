@@ -1,0 +1,72 @@
+﻿--- events per hook ---
+
+Name             Count
+----             -----
+SessionStart         1
+UserPromptSubmit     1
+PreToolUse           4
+PostToolUse          4
+PostFileCreate       1
+PostFileSave         1
+Stop                 1
+
+
+
+--- fields per hook (first event) ---
+SessionStart: session_id,hook_event_name,cwd
+UserPromptSubmit: session_id,hook_event_name,cwd,prompt
+PreToolUse: session_id,hook_event_name,cwd,tool_name,tool_input
+PostToolUse: session_id,hook_event_name,cwd,tool_name,tool_input,tool_response
+PostFileCreate: session_id,hook_event_name,cwd,file_path
+PostFileSave: session_id,hook_event_name,cwd,file_path
+Stop: session_id,hook_event_name,cwd
+--- timeline (time, hook, tool, session) ---
+20:47:17 SessionStart  sess_18e
+20:47:17 UserPromptSubmit  sess_18e
+20:47:22 PreToolUse fs_write sess_18e
+20:47:22 PreToolUse execute_pwsh sess_18e
+20:47:22 PostToolUse execute_pwsh sess_18e
+20:47:26 PostFileCreate  sess_18e
+20:47:27 PostFileSave  sess_18e
+20:47:27 PostToolUse fs_write sess_18e
+20:47:32 PreToolUse invoke_sub_agent sess_18e
+20:47:36 PreToolUse read_file sess_18e
+20:47:36 PostToolUse read_file sess_18e
+20:47:40 PostToolUse invoke_sub_agent sess_18e
+20:47:43 Stop  sess_18e
+--- shell commands and responses ---
+20:47:22 CMD:  {"command":"node -v","description":"Print node version","cwd":null,"run_in_background":false,"timeout":null}
+         RESP: "Output:\nv24.15.0\r\n\n\nExit Code: 0"
+--- env names seen inside hooks ---
+KIRO_AGENT_ENGINE
+KIRO_CHAT_CLI_BIN
+KIRO_CHAT_CLI_BIN_IDENTITY
+KIRO_CHAT_CLI_FALLBACK_BIN
+KIRO_CLASSIC_NUDGE_RELAUNCHED
+KIRO_CONTENT_COLLECTION_ENABLED
+KIRO_CUSTOM_USER_AGENT
+KIRO_ELEVATED_PRIVILEGES
+KIRO_ENABLED_FEATURES
+KIRO_FEED_FILE
+KIRO_INFRA_SAFETY_ROLLOUT_ENABLED
+KIRO_KAS_NODE_PATH
+KIRO_KAS_SERVER_PATH
+KIRO_LAUNCH_3_0
+KIRO_LITE_ROLLOUT_ENABLED
+KIRO_REMOTE_SESSIONS_ENDPOINT
+KIRO_ROLLOUT_FEATURES
+KIRO_SESSION_ID
+KIRO_TELEMETRY_CLIENT_ID
+KIRO_TELEMETRY_ENABLED
+KIRO_TELEMETRY_IS_ENTERPRISE
+KIRO_TELEMETRY_OTLP_ENDPOINT
+KIRO_TRUST_CLASSIFIER_MODE
+KIRO_TRUST_CLASSIFIER_SHADOW
+KIRO_TRUST_CLASSIFIER_SHADOW_LOG
+KIRO_TUI_FORCE_COLOR
+KIRO_TUI_READY_FILE
+KIRO_TUI_READY_TOKEN
+KIRO_TURN_MARKER_DIR
+KIRO_VERSION
+KIRO_VERSION_OVERRIDE
+KIRO_VOICE_SUPPORTED
