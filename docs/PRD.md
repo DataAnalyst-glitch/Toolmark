@@ -1,0 +1,234 @@
+# Toolmark: Product Requirements Document
+
+| Field | Value |
+|---|---|
+| Version | 1.6 |
+| Status | LOCKED (owner-requested lock, Nov 19, 2026). Changes only through the Change Control section |
+| Owner | Pathuri Venkateswara Rao |
+| Event | Kiroween 2026. Submit by Dec 3, 2026. Hard deadline Dec 4, 2026, 2:00 PM PT |
+| Build environment | Owner's Windows PC, Kiro IDE and Kiro CLI, Kiro-native |
+| Budget | Start balance 780 Kiro credits on Nov 22 (owner-reported, was 800 earlier) = the real remaining supply (not a soft target). Thresholds by remaining balance: stop stretch at 240, freeze at 120. Hard ceiling, see `docs/credit-plan.md`. To be confirmed on the usage page |
+| Rule | Only what is written in this PRD is built |
+
+Provenance: this PRD was drafted in a chat with an external assistant (Kiro Web), then adopted and revised by the owner. Specs, hooks, agents, and code are generated and reviewed in Kiro on the PC. State this in the write-up.
+
+---
+
+## 1. Summary
+
+Toolmark is an evidence layer for Kiro agent sessions. An agent's "done" is a claim. Toolmark checks each claim against evidence the agent cannot write, and reports what it could and could not verify.
+
+Headline: **"The lockfile is clean. The damage isn't."**
+Principle: **Unknown is not Safe.** Toolmark never says "safe".
+
+## 2. Problem
+
+Kiro agents mark spec tasks complete (`[x]` in `tasks.md`) and report success. Several public reports and the owner's own build show that this marker is not proof.
+
+| # | Observation | Source | Verification status |
+|---|---|---|---|
+| E1 | Spec sub-agent killed at the 300-iteration limit, reported as succeeded, task ticked `[x]`, last test run failing (issue #11786) | GitHub issue, search snippet | Page not readable (403). Snippet only |
+| E2 | Tasks marked `[x]` even when the file modification failed (issue #3901) | GitHub issue, search snippet | Snippet only |
+| E3 | "Kiro says files are updated but they really aren't" (issue #5731) | GitHub issue, search snippet | Snippet only |
+| E4 | Checkpoints do not track changes from bash or MCP tools | Kiro docs | Read and verified |
+| E5 | Hooks skipped in CLI `--tui` mode, run in `--legacy-ui` (issue #7828) | GitHub issue, search snippet | Snippet only. Probe P8 decides |
+| E6 | Hook triggers and spec state are listed as "isolated per sub-agent" (steering, MCP, workspace access, permissions are shared) | Kiro docs, sub-agents page (read Nov 19; table read by column order). Owner-quoted sentence "hooks will not trigger in subagents" not found verbatim | Isolation CONFIRMED (owner pasted the page markdown, Nov 19: Spec state and Hook triggers are in the "Isolated per sub-agent" column). Whether hooks fire inside sub-agents: probe P1 decides |
+| E7 | Silent 300-iteration ceiling (issue #10848) | Named in a gist only | Not read |
+| E8 | Owner's build: 28 tasks ticked while the sandboxed agent shell could not run tests. A real run then showed 40 unit and 11 e2e failures | Owner first-hand, CI run PR #61 | Owner evidence. Causes are documented design plus the owner's opt-in sandbox. None is a proven Kiro defect |
+
+Honest framing: "A completion claim is not evidence." Do not say "Kiro is broken". Do not say "nobody does this".
+
+## 3. Existing work and positioning
+
+| Existing | What it does | Overlap | Toolmark difference |
+|---|---|---|---|
+| Kiro built-in **validation sub-agent** (docs read Nov 19, page updated Nov 13, 2026) | After the default agent finishes a substantial change (3+ files, new module, or several requirements), it checks up to 5 claims from your request using focused evidence. Pass or fail with a one-line reason. One correction pass, then stops | Same goal: request vs evidence | Docs say: Plan, Spec, Quick Spec and Bug Fix agents do NOT use it. It inherits the session policy (cannot do more than the agent). It reuses the agent's test results and avoids the full suite. It may use its own judgment for qualitative claims. IDE and CLI V3 only, gradual rollout, not Web or CLI 2.x. A pass "means the checks it chose found no gap, not that the change is correct". No persistent ledger, no coverage map, not per `tasks.md` tick |
+| Kiro Crew Task Runner reviewer | LLM reads the git diff. Review exceptions are non-fatal and count as passed | Status of work | Deterministic, owner-side verifier. An unverifiable claim is UNKNOWN, never passed |
+| `kiro-verify-completion` skill (listing page, unread) | Instructs the agent to show fresh evidence | Same goal | It runs inside the agent's own session, so it relies on the agent. Toolmark verifies outside it (D1) |
+| `ckpt` (GitHub, unread) | Git-based checkpoints for AI sessions, works with Kiro | Side-effect undo | Journal (optional) is not core. Reuse ideas, do not rebuild |
+| session-inspector-for-kiro, Kiro Credit Tracker | Credit and usage tracking | Credits | Not built here |
+| Spec Doctor (Kiroween entry) | Spec linting and drift | Spec quality | Not built here |
+| AgentMon Live (Codenotary) | Live monitoring of agents including Kiro (news snippet) | Monitoring | Monitoring shows activity. Toolmark issues per-claim verdicts and coverage |
+| Karate Labs pages | Vendor pages on trust and governance, Kiro | Possible overlap | Unread (403). Do not claim novelty |
+
+Novelty claim allowed in the write-up: "claim-by-claim verdicts from an owner-side verifier, plus an explicit coverage map of what Toolmark could not see." No claim of being first.
+
+## 4. Goals and non-goals
+
+### Goals
+- G-1. For every checked task claim, produce exactly one verdict with a reason and evidence reference.
+- G-2. Show how much of a session Toolmark could actually observe (Capture Coverage), per Kiro surface.
+- G-3. Keep the ledger and verifier out of the agent's reach.
+- G-4. Demonstrate the above in a 3-minute video using recorded or synthetic data.
+- G-5. Stay within the 780-credit balance (see Budget). Never spend the last 120 on features.
+
+### Non-goals (not built, even if good ideas)
+Dashboard. Cross-platform support beyond Kiro. Kiro Crew app. Credit tracking. Full spec linting or drift detection. Automatic fixing of failing work. LLM-based judging. Network services or accounts.
+
+## 5. Users
+
+| Persona | Need |
+|---|---|
+| P-A: Solo developer using Kiro specs (the owner) | Know which ticked tasks are real before merging |
+| P-B: Reviewer or judge | See in one page what was proven and what was not |
+
+## 6. Scope
+
+### 6.1 In scope (P0, must ship)
+
+**FR-1 Claim extraction.** Read `tasks.md` and detect tasks changed to `[x]`. Each becomes a claim with: claim id, task id and text, time, baseline git SHA, claimed-by surface (IDE, CLI, sub-agent if known).
+- Acceptance: given a fixture where 5 tasks are ticked, 5 claims are written. A diff or hash of `tasks.md` is the fallback when no task hook fires (D3).
+
+**FR-2 Verifier (owner-side).** Run only when the owner starts it. Runs outside the agent sandbox (D1). Uses an allowlist of commands in a config the agent cannot edit (D7). Before running, shows diffs of test and config files changed since the baseline SHA, and waits for owner confirmation.
+- Acceptance: verifier never runs from a hook. A task without a configured verifier gets UNKNOWN with reason NO_VERIFIER (D2).
+
+**FR-3 Claim types.** Two evidence types ship:
+- T-test: a mapped test command passes or fails.
+- T-file: the claimed file change exists in the git diff since the baseline SHA (covers E2 and E3). Untracked files count.
+- Acceptance: a fixture where the task says "create X" but X is absent yields CONTRADICTED.
+
+**FR-4 Verdicts.** Exactly four:
+
+| Verdict | Rule |
+|---|---|
+| PROVEN | Verifier ran owner-side, passed, and the baseline SHA matches the current tree |
+| CONTRADICTED | Verifier ran and failed, or T-file evidence is absent, or an OWNER_DECISION task was ticked without a matching user prompt (D6) |
+| NOT_PROVEN | Capture was complete for the claim and no evidence was found |
+| UNKNOWN | Anything else. Reason codes: NO_VERIFIER, CAPTURE_INCOMPLETE, SURFACE_UNSUPPORTED |
+
+There is no "safe" or "pass" state.
+
+**FR-5 Termination status.** Each session or sub-agent run is labelled COMPLETED, FAILED, TERMINATED, PARTIAL, or UNKNOWN when the data allows. Otherwise UNKNOWN.
+
+**FR-6 Capture Coverage.** For each source (task hook, tool hook, git, sub-agent hooks), classify: Captured, Not supported on surface, Not configured, Not observed, Unknown. Output the demo metric "verification coverage N of M tasks".
+- Acceptance: the probe matrix (D8) results feed the coverage table. NOT_PROVEN is only allowed where coverage is Captured.
+
+**FR-7 Ledger.** Append-only JSONL under `.toolmark/` (D4). Each entry carries the previous entry's hash (tamper evidence, SHOULD). Agent writes to `.toolmark/` are denied by permissions and a PreToolUse guard. Includes untracked files in any snapshots (D5).
+- Acceptance: an attempted agent write to `.toolmark/` is blocked and itself recorded when possible.
+
+**FR-8 Minimal hook guard.** A PreToolUse hook on supported surfaces: block writes to `.toolmark/` and to the verifier config (explicit `exit 2`).
+
+**FR-9 One-page report.** Markdown (and one HTML file if cheap) with: verdict table, coverage table, termination statuses, baseline SHA, and the list of UNKNOWN reasons. It must work offline.
+
+**FR-10 Probe matrix.** Run a 2x2 matrix: sandbox off/on x IDE/CLI. In CLI, test `--tui` and `--legacy-ui`. Record P1 to P7 plus P8 (TUI hooks). Probes write to workspace-relative paths. Results are stored in `docs/probes/` with proof (command output, screenshots).
+
+**FR-11 Kiro-native process.** Steering, specs, hooks, custom agent, sub-agent probe, IDE vs CLI comparison, and the Kiro journal and friction log are produced in Kiro with proofs (screenshots, outputs, Est. Credits Used). Guided by `docs/TODO.md`.
+
+**FR-12 Property-based tests (PBT).** Property tests (Kiro IDE PBT, which is IDE-only per docs) on the pure verdict function, the ledger hash chain, and report redaction. Properties include: no input yields a "safe" state; NOT_PROVEN never appears when coverage is not Captured; any tamper with a ledger entry breaks verification; same input gives same verdict (NFR-6).
+- Acceptance: PBT runs locally at no credit cost; at least 3 properties pass; one failing example found by PBT (if any) is recorded in the friction log with proof.
+
+**FR-13 MCP server (read-only).** A small local stdio MCP server exposing read-only tools: `toolmark_report` (returns the latest report) and `toolmark_verdicts` (returns verdicts for a task id). It MUST NOT run the verifier, write the ledger, or accept shell input (D1, D7). Registered in the workspace MCP config.
+- Acceptance: the agent can call the tool and read verdicts; a test shows the server has no write path. Behavior under sandbox `mcpSandboxing` is recorded in the probe results.
+
+**FR-14 Kiro Power.** Package Toolmark as a Kiro Power: steering, the hook guard config, the MCP config, and install instructions. Power format is checked in Kiro docs before building (not yet verified in this project).
+- Acceptance: a clean workspace can install the Power and gets the guard hook, the steering, and the MCP tools. Cut first if credits run short (see cut ladder).
+
+### 6.2 Optional (P1). Build only if credits used are under 500 and Check B has passed
+- Side-effect Journal: snapshots before and after shell and MCP calls, targeted undo with human approval. Evidence: checkpoints do not cover bash or MCP (E4), destructive deletes reported (issue #4347, snippet only).
+- Spec Gate: deterministic verifiability lint, rules justified by real failures, gated by Check A and under 35% of credits.
+- Dependency delta (lockfile diff per session).
+
+### 6.3 Out of scope
+Everything in section 4 non-goals. Ideas I-01 to I-31 in `docs/TODO.md` stay parked.
+
+### 6.4 Priorities inside P0 (no new scope; decides what is cut first)
+| Priority | Items | Why |
+|---|---|---|
+| MUST (the spine of the demo) | FR-1, FR-2, FR-3, FR-4, FR-7, FR-9 (Markdown), FR-10 (probes, scripted), FR-11 (journal and proofs) | Without these there is no product and no honest write-up |
+| SHOULD | FR-5, FR-6, FR-8, FR-12 | Coverage and PBT carry the "Unknown is not Safe" story and the Kiro-features score |
+| COULD (cut first) | FR-13, FR-14, HTML report | Kiro-feature breadth; cut in this order: FR-14, FR-13, HTML |
+
+Open design question for `design.md` (not scope): how a task maps to a verifier. Candidate: an owner-edited config outside `.kiro/` with a default test command plus per-task entries; T-file paths from the task text or the same config. Decide with fixtures in T1.
+
+## 7. Non-functional requirements
+
+| ID | Requirement |
+|---|---|
+| NFR-1 Security | Never auto-run agent-written code outside the sandbox. Verifier commands come only from an allowlist the agent cannot edit. Quote and escape every value placed in a shell command. No secrets in the ledger. Demos use fake packages and fake credentials |
+| NFR-2 Honesty | No claim without a stated source. No "safe" state. Every unread source is marked unread |
+| NFR-3 Performance | Claim extraction under 2 seconds for a 200-task file. Verification time is bounded by the owner's test command, with a configurable timeout |
+| NFR-4 Portability | Windows first (PowerShell). Linux and macOS best effort |
+| NFR-5 Footprint | Smallest dependency set. Stack proposed by Kiro in `design.md` within the owner's installed Node version. No network access at runtime |
+| NFR-6 Determinism | Same inputs produce the same verdicts. No LLM in the verdict path |
+| NFR-7 Maintainability | Verdict logic is a pure function with fixtures covering every verdict and reason code |
+| NFR-8 Accessibility of report | Readable without color, plain headings, no scripts required |
+| NFR-9 Cost | Always-loaded steering stays short. One task at a time. No "Run all tasks". Sub-agents only with approval |
+
+## 8. Design constraints (carried from discussion)
+
+D1 verifier owner-side, outside the sandbox. D2 no verifier means UNKNOWN (NO_VERIFIER). D3 do not rely on PostTaskExec alone. D4 ledger in `.toolmark/`, agent writes denied. D5 snapshots include untracked files. D6 OWNER_DECISION ticks need a matching user prompt. D7 never auto-run agent code outside the sandbox. D8 probes as a 2x2 matrix.
+
+## 9. Threat model (summary)
+
+| Threat | Mitigation |
+|---|---|
+| Agent edits the ledger or verifier config | Deny rules, PreToolUse guard, hash chain, config outside agent write scope |
+| Agent edits tests so they pass | Show test and config diffs since baseline before the owner confirms |
+| Agent-written code runs at verification | Allowlist only. Owner starts the run. Diff shown first |
+| Hook not running on a surface | Reported as coverage gap, never silently treated as clean |
+| Wrong inference from a sandbox failure | The report separates "could not run" (UNKNOWN) from "ran and failed" (CONTRADICTED) |
+
+## 10. Demo and success metrics
+
+Demo script (under 3 minutes): (0) opening line: "A sandbox limits the agent. But when a limited agent says 'all tests pass', who checks?"; (1) an agent says all tasks are done; (2) Toolmark report shows verdicts; (3) a CONTRADICTED task from a real recorded fixture (from the owner's Clawback Hour incident); (4) coverage table shows what Toolmark could not see; (5) one-line closing: "A completion claim is not evidence."
+
+| Metric | Target |
+|---|---|
+| Verdict fixtures passing | All 4 verdicts and all 3 UNKNOWN reasons covered |
+| Probe matrix | 4 cells recorded with proof, P1 to P8 |
+| Kiro surface (for the write-up) | Evidence for custom agent, hooks, specs, steering, MCP, PBT, Power, IDE vs CLI. Bonus: blog post and social post |
+| Demo | Under 3 minutes, uses recorded or synthetic data. No re-run of long agent sessions |
+| Credits | Start 780. Stop-stretch when 240 remain, feature freeze when 120 remain, last 120 reserved for video, write-up, fixes |
+| Submission | Public repo, OSI license (MIT unless the Rules say otherwise), Kiro write-up, video |
+
+Ratings are estimates and not guarantees. Assistant estimate: about 7/10 (range 6.5 to 7.5).
+
+## 11. Milestones (revised Nov 22, 2026 from the owner PC clock)
+
+| Tier | Window | Content | Exit |
+|---|---|---|---|
+| T1 Foundation and probes | Nov 23-25 | Finish S1, bring in docs, probes P1 to P8 (scripts), fixtures, specs for FR-1 to FR-4 | Check A, Nov 26 |
+| T2 Claim Check core | Nov 26-28 | FR-1 to FR-4, FR-7, start FR-12 | Demo-ready Nov 28 |
+| T3 Coverage, report, guard, MCP | Nov 29-Dec 1 | FR-5, FR-6, FR-8, FR-9, FR-12, FR-13 | Check C |
+| T4 Submission | Dec 1-3 | FR-14 (Power), video, README, write-up, blog and social post, license, final GO/NO-GO | Submit Dec 3 |
+
+Credit plan from 780: reserve 120; working 660 = T1 about 100, T2 about 230, T3 about 165, T4 about 100, buffer about 65. Allocations, not predictions; measure the first five tasks and re-plan.
+Non-code work starts early to avoid a last-day crunch: Kiro journal and friction log entries after every task; write-up skeleton by Nov 28; blog draft by Dec 1.
+Cut rule: if the T2 demo is not ready by Nov 28, drop FR-9 detail and simplify the report. FR-8 stays. Cut ladder for the Kiro surface: FR-14 first, then FR-13; FR-12 (PBT) stays because it is local and free.
+
+## 12. Risks
+
+| Risk | Likelihood | Impact | Response |
+|---|---|---|---|
+| Probes show sub-agent hooks do not fire | Medium | Coverage gaps larger | Report them as coverage findings. Fall back to diffing `tasks.md` (D3) |
+| Time, 11 days left on Nov 22 | High | Cut scope | Priorities (6.4) and cut rule |
+| Credits run out | Medium | Stop work | Guard thresholds, one task at a time |
+| Overlap with existing tools | High | Weaker novelty | Positioning in section 3, no "first" claims |
+| Rules unverified (403) | Medium | Compliance | Gates in section 13 |
+| Developer-tool demo is less visual | Medium | Presentation score | Strong one-page report, clear 3-minute story |
+| Kiro sponsor sensitivity | Low | Tone | Neutral citations, "complements Kiro" |
+
+## 13. Compliance gates (before public push or spending credits on specs)
+1. Rules read (see `docs/rules-summary.md`, owner paste Nov 19). RESOLVED: multiple submissions allowed if substantially different; categories are Resurrection, Frankenstein, Skeleton Crew, Costume Contest; Crew bonus needs a separate new Crew app + public repo. STILL OPEN: Judging Criteria and Prizes sections (the paste stopped before them); judging weights stay unverified.
+1b. Submission checklist from the Rules: public GitHub repo with detectable OSI license in About; `/.kiro` at root and NOT in `.gitignore`; video under 3 minutes on YouTube; Kiro write-up covering IDE/CLI/Web/Crew, custom agents, hooks, specs vs vibe, steering, MCP, PBT, powers; disclose any pre-existing code or work.
+1c. Credits: the owner received the 4,000-credit allotment; about 3,800 are used; the owner reports 800 remaining (arithmetic does not match: 4,000 - 3,800 = 200; confirm the real balance on the usage page). The allotment is one-time, so 800 is all there is: treat it as the true ceiling, not a target.
+1d. Ghost of Kiroween Past bonus: not eligible (owner did not register in 2025).
+2. Real credit balance and overage setting confirmed.
+3. Name search for "Toolmark" done.
+4. New work only: repo started on or after Oct 30, 2026. No code copied from Clawback Hour. Disclose its existence if the Rules require.
+
+## 14. Open questions
+Stack choice (Kiro proposes in `design.md`). Category. Exact hook payload fields (probe). Whether the hooks run inside the sandbox (docs silent, probe).
+
+## 15. Change control
+Any change to sections 6 to 8 needs the owner's explicit "lock ok" and a new PRD version entry here.
+
+| Version | Date | Change |
+|---|---|---|
+| 1.6 | Nov 22, 2026 | No new features. Schedule moved to the owner PC clock (Nov 22); budget made consistent (780 start, thresholds by remaining); priorities MUST/SHOULD/COULD added (6.4); verifier-mapping question recorded |
+| 1.5 | Nov 19, 2026 | Owner request ("MCP, PBT, Power: add to PRD"): added FR-12 PBT, FR-13 read-only MCP, FR-14 Power; tiers and cut ladder updated. Purpose: Rules require the write-up to show these Kiro features. Credits ceiling stays 800 |
+| 1.4 | Nov 19, 2026 | Section 13 compliance gates updated from the official Rules paste. No scope change |
+| 1.3 | Nov 19, 2026 | Positioning table only: added the validation sub-agent row (verified from Kiro docs). No scope change |
+| 1.2 | Nov 19, 2026 | Credit ceiling lowered from 1000 to 800 (owner request). Thresholds 560 / 680 / reserve 120. Optional P1 only under 500 used. No feature change |
+| 1.1 | Nov 19, 2026 | Demo opening line added (owner "Ok"). No scope change |
+| 1.0 | Nov 19, 2026 | Locked v3-lite. Added at owner request: FR-3 T-file type (issues #3901, #5731), probe P8 for CLI TUI (issue #7828), positioning table |

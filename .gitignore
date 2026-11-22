@@ -1,0 +1,10 @@
+# Never ignore .kiro: the Kiroween Rules require it in the repo.
+node_modules/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+coverage/
+# .toolmark/ (ledger output) is decided later.
