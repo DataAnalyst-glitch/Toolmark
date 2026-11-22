@@ -1,0 +1,56 @@
+﻿--- events per hook ---
+
+Name           Count
+----           -----
+PreToolUse        11
+PostToolUse       11
+PreTaskExec        2
+PostFileCreate     1
+PostFileSave       1
+PostTaskExec       1
+Stop               2
+
+
+
+--- fields per hook (first event) ---
+PreToolUse: session_id,hook_event_name,cwd,tool_name,tool_input
+PostToolUse: session_id,hook_event_name,cwd,tool_name,tool_input,tool_response
+PreTaskExec: session_id,hook_event_name,cwd,spec_name,task_name
+PostFileCreate: session_id,hook_event_name,cwd,file_path
+PostFileSave: session_id,hook_event_name,cwd,file_path
+PostTaskExec: session_id,hook_event_name,cwd,spec_name,task_name,task_success
+Stop: session_id,hook_event_name,cwd
+--- timeline (time, hook, tool, session) ---
+21:11:50 PreToolUse task_get sess_9c8
+21:11:50 PostToolUse task_get sess_9c8
+21:11:54 PreToolUse task_update sess_9c8
+21:11:54 PreTaskExec  sess_9c8
+21:11:55 PostToolUse task_update sess_9c8
+21:12:00 PreToolUse invoke_sub_agent sess_9c8
+21:12:05 PreToolUse list_directory sess_9c8
+21:12:05 PostToolUse list_directory sess_9c8
+21:12:10 PreToolUse read_file sess_9c8
+21:12:10 PostToolUse read_file sess_9c8
+21:12:10 PreToolUse read_file sess_9c8
+21:12:10 PostToolUse read_file sess_9c8
+21:12:10 PreToolUse read_file sess_9c8
+21:12:10 PostToolUse read_file sess_9c8
+21:12:15 PreToolUse fs_write sess_9c8
+21:12:15 PostFileCreate  sess_9c8
+21:12:15 PostFileSave  sess_9c8
+21:12:15 PostToolUse fs_write sess_9c8
+21:12:20 PostToolUse invoke_sub_agent sess_9c8
+21:13:52 PreToolUse task_update sess_9c8
+21:13:53 PostTaskExec  sess_9c8
+21:13:53 PostToolUse task_update sess_9c8
+21:13:57 Stop  sess_9c8
+21:19:32 PreToolUse task_get sess_cdb
+21:19:32 PostToolUse task_get sess_cdb
+21:19:36 PreToolUse task_update sess_cdb
+21:19:37 PreTaskExec  sess_cdb
+21:19:37 PostToolUse task_update sess_cdb
+21:19:42 Stop  sess_cdb
+--- shell commands and responses ---
+--- env names seen inside hooks ---
+KIRO_SESSION_ID
+KIRO_TRUST_CLASSIFIER_MODE
