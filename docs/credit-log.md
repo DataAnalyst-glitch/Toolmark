@@ -8,3 +8,4 @@
 | Nov 23 2026 | P-run4 probe CLI legacy flag sandbox-off | T1 | 0.37 | 4 | 0.4 | n/a | CLI: turn 0.37, 26 s |
 | Nov 23 2026 | P-run5 probe CLI sandbox-on | T1 | 0.25 | 4 | 0.5 | n/a | CLI: turn 0.25, 31 s |
 | Nov 23 2026 | spec toolmark-core: requirements, design (2 rounds), tasks | T2 | design edit turn 3.27; others not captured | n/a | n/a | n/a | tasks.md generated, 19 tasks |
+| Nov 23 2026 | core task 1 | T2 | n/a | n/a | n/a | n/a | spec toolmark-core |

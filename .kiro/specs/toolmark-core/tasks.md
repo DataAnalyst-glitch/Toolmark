@@ -8,7 +8,7 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
 
 ## Tasks
 
-- [ ] 1. Create `package.json` with zero runtime dependencies and test scripts
+- [x] 1. Create `package.json` with zero runtime dependencies and test scripts
   - Set `"type": "module"`, no `dependencies` key, scripts `test` = `node --test test/`
   - Create empty `src/` and `test/` directories (a `.gitkeep` file in each)
   - Design section: Overview, Components and Interfaces (test commands)
