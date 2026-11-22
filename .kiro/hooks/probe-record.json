@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    { "name": "probe SessionStart", "trigger": "SessionStart", "action": { "type": "command", "command": "node scripts/probe-record.mjs SessionStart" }, "timeout": 10 },
+    { "name": "probe UserPromptSubmit", "trigger": "UserPromptSubmit", "action": { "type": "command", "command": "node scripts/probe-record.mjs UserPromptSubmit" }, "timeout": 10 },
+    { "name": "probe PreToolUse", "trigger": "PreToolUse", "action": { "type": "command", "command": "node scripts/probe-record.mjs PreToolUse" }, "timeout": 10 },
+    { "name": "probe PostToolUse", "trigger": "PostToolUse", "action": { "type": "command", "command": "node scripts/probe-record.mjs PostToolUse" }, "timeout": 10 },
+    { "name": "probe PreTaskExec", "trigger": "PreTaskExec", "action": { "type": "command", "command": "node scripts/probe-record.mjs PreTaskExec" }, "timeout": 10 },
+    { "name": "probe PostTaskExec", "trigger": "PostTaskExec", "action": { "type": "command", "command": "node scripts/probe-record.mjs PostTaskExec" }, "timeout": 10 },
+    { "name": "probe PostFileCreate", "trigger": "PostFileCreate", "action": { "type": "command", "command": "node scripts/probe-record.mjs PostFileCreate" }, "timeout": 10 },
+    { "name": "probe PostFileSave", "trigger": "PostFileSave", "action": { "type": "command", "command": "node scripts/probe-record.mjs PostFileSave" }, "timeout": 10 },
+    { "name": "probe Stop", "trigger": "Stop", "action": { "type": "command", "command": "node scripts/probe-record.mjs Stop" }, "timeout": 10 }
+  ]
+}

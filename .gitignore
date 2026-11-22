@@ -8,3 +8,5 @@ node_modules/
 Thumbs.db
 coverage/
 # .toolmark/ (ledger output) is decided later.
+# probe output (raw events stay local)
+.toolmark-probe/
