@@ -28,3 +28,14 @@ P3, P4, P5 (task hooks and blocking), spec sub-agents, custom agents, COMMON_DEP
 - Store a sequence number for every event; do not rely on timestamps for order.
 - Never treat exit code 0 as proof. Claims are checked by the owner-side verifier.
 - Coverage rows (FR-6): task and tool hooks Captured on the tested surfaces; sub-agent hooks Captured for the general-purpose sub-agent only.
+## Cell 6: spec task run in the IDE (Nov 23, 2026)
+Evidence: `cell6-ide-spec-tasks.*`. A throwaway spec with three tiny tasks; Task 1 was run with "Start task", Task 2 with a block marker.
+
+- Sequence for Task 1: `task_get`, then `task_update` (in progress) with `PreTaskExec`, then `invoke_sub_agent` (`spec-task-execution`), then that sub-agent's own `list_directory`, `read_file` x3 and `fs_write` calls (hooks fired for them, with the parent session id), then `task_update` (completed) with `PostTaskExec`, then `Stop`.
+- P3: `PreTaskExec` carries session_id, hook_event_name, cwd, spec_name (it holds the path of `tasks.md`) and task_name. `PostTaskExec` adds `task_success` (true here).
+- The tick is written by the `task_update` tool, not by `fs_write`. No `PostFileSave` fired for `tasks.md`. File-save hooks miss ticks; capture them from `PostToolUse` (`task_update`) and `PostTaskExec`.
+- The agent reported it had not checked the file and ran no tests, yet `task_success` was true and the box was ticked. That is a completion claim without evidence.
+- P1 for spec sub-agents: YES, hooks fired for the `spec-task-execution` sub-agent's tool calls.
+- P5: with the marker `.toolmark-probe/block-pre`, a `PreTaskExec` hook that exits 2 stopped Task 2 before the sub-agent started (no sub-agent call, no file written). The task status had already changed to in progress (`[~]`) and stayed. What Kiro displayed in the chat was not captured.
+- P4 (non-zero `PostTaskExec` or `Stop` makes the agent act again): NOT TESTED. No requirement in the PRD depends on it.
+- P7 (read truncation): skipped; it only serves an idea outside the PRD.
