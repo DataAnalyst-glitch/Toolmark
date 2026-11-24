@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.9 |
+| Version | 1.10 |
 | Status | LOCKED (owner-requested lock, Nov 19, 2026). Changes only through the Change Control section |
 | Owner | Pathuri Venkateswara Rao |
 | Event | Kiroween 2026. Submit by Dec 3, 2026. Hard deadline Dec 4, 2026, 2:00 PM PT |
@@ -123,8 +123,8 @@ There is no "safe" or "pass" state.
 **FR-13 MCP server (read-only).** A small local stdio MCP server exposing read-only tools: `toolmark_report` (returns the latest report) and `toolmark_verdicts` (returns verdicts for a task id). It MUST NOT run the verifier, write the ledger, or accept shell input (D1, D7). Registered in the workspace MCP config.
 - Acceptance: the agent can call the tool and read verdicts; a test shows the server has no write path. Behavior under sandbox `mcpSandboxing` is recorded in the probe results.
 
-**FR-14 Kiro Power.** Package Toolmark as a Kiro Power: steering, the hook guard config, the MCP config, and install instructions. Power format is checked in Kiro docs before building (not yet verified in this project).
-- Acceptance: a clean workspace can install the Power and gets the guard hook, the steering, and the MCP tools. Cut first if credits run short (see cut ladder).
+**FR-14 Kiro Power.** Package Toolmark as a Kiro Power in the Agent Plugins format that the Kiro docs describe ("Create powers", read Nov 24, 2026): `plugin.json` (required: `$schema`, `name`, `version`, `description`, `author`, `keywords`), `mcp.json` (the read-only MCP server of FR-13) and `skills/toolmark-setup/SKILL.md`. The docs list no place for hooks or steering in this format, so the setup skill (a) creates `.kiro/hooks/toolmark-collect.json` in the user workspace, which Kiro asks the user to approve because writes to `.kiro/hooks` always ask, (b) tells the user to create the Verifier_Config outside the repository or run `toolmark init` (FR-17), and (c) carries the evidence wording rules that the steering file holds in this repo. Install path: Kiro Powers panel, Add Custom Power, Import power from GitHub (needs the public repository) or Import power from a folder.
+- Acceptance: `plugin.json` validates against the schema URL; importing the Power from a folder in a clean workspace loads the MCP tools and the skill; running the skill creates the hook file only after the user approves; the steps and a screenshot are recorded in `docs/kiro-journal.md`. Cut first if time runs short (see cut ladder).
 
 **FR-15 Surface probes: Web and Crew (one small run each).** Add one Kiro Web session and one Kiro Crew chat to the probe matrix, only to record which hooks and task events each surface exposes. The results feed the coverage table (FR-6) and the Kiro write-up.
 - Web: only if the account can use Kiro Web (the docs say a paid tier is required) and the repository is public on GitHub with no secrets. One short session with the probe hook committed in the repo; record which hook triggers fire. The hooks docs list five triggers for Web (Prompt Submit, Agent Stop, Session Start, Pre Tool Use, Post Tool Use) and no task or file triggers.
@@ -264,6 +264,7 @@ Any change to sections 6 to 8 needs the owner's explicit "lock ok" and a new PRD
 
 | Version | Date | Change |
 |---|---|---|
+| 1.10 | Nov 24, 2026 | Owner "Ok for V1.10": FR-14 now follows the Agent Plugins power format from the Kiro docs (plugin.json, mcp.json, skills). Hooks and steering are not part of that format, so a setup skill creates the hook file with user approval and carries the wording rules. No other scope change |
 | 1.9 | Nov 24, 2026 | Owner request: added FR-17 (init suggests verifiers), FR-18 (advisory tick nudge, after probe P9), FR-19 (hook recorder as a community tool), FR-20 (audit mode, stretch), FR-21 (fail-before/pass-after, stretch), the AI development log, stage gates and time boxes; credits are not a reason to cut (the owner buys more if needed), time is; the cut ladder now applies to time only |
 | 1.8 | Nov 24, 2026 | Owner request ("add what we discussed that raises Potential Impact and Innovation"): headline changed to match the product (claim vs evidence; supply-chain wording removed); test-change warning (FR-2, FR-9); Open items list, pull-request summary line and zero-config report (FR-9); FR-16 read-only custom agent; own-build, case-study, field-guide and spec-vs-vibe items in section 10; cut ladder and risks updated; ticket-system integration and other-agent support added to non-goals. Credits ceiling unchanged |
 | 1.7 | Nov 24, 2026 | Owner request after the Devpost judging email: HTML report moved from COULD to SHOULD (FR-9) and npm run demo added; FR-15 added (one small Web run and one small Crew run, capped) |

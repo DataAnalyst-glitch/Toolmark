@@ -58,3 +58,10 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] AI development log: docs/ai-strategy-log.md is seeded; add an entry every time review catches a Kiro error or Kiro does something well
 - [ ] Optional (not chosen yet): ask two outside Kiro users to try the tool and give one quoted line each, with permission
 - [ ] Order of work: toolmark-core tasks 2 to 19, then the report spec, guard and nudge, init, MCP, custom agent, probes (Web, Crew), then stretch (audit, before/after), then Power, field guide, case study, video, write-up, blog
+
+## Added Nov 24 (PRD v1.10 and review notes)
+- [x] PRD v1.10: FR-14 in the Agent Plugins power format (plugin.json, mcp.json, setup skill that creates the hook file with user approval)
+- [ ] Before core task 15: one probe session for P4 (does a non-zero PostTaskExec or Stop hook make the agent act again), P7 (read truncation) and P9 (task_update input fields; does PreToolUse stdout reach the agent), IDE and CLI
+- [ ] Dogfooding now: the probe recorder hook (.kiro/hooks/probe-record.json) is still on and writes every task_update and PostTaskExec of the core tasks to .toolmark-probe/events.jsonl on the owner PC. Do not delete that folder (git-ignored, contains prompts). Use it later as own-build evidence for the core tasks
+- [ ] Credit log: add the parser fix (0.83); confirm task 5 (commit says 2.56, owner said 2.86)
+- [ ] Write-up: lead with the five strongly supported problems in docs/problems-solved.md
