@@ -25,3 +25,4 @@
 | Nov 24 2026 | core task 10 | T2 | 2.95 | n/a | n/a | n/a | spec toolmark-core (commit 16372de message says X.XX; owner reported 2.95) |
 | Nov 24 2026 | config fix (real paths, `..x` inside repo, default passExitCode; outside tasks.md) | T2 | 0.45 | n/a | n/a | n/a | commit 526bb78, Default agent chat |
 | Nov 24 2026 | core task 11 | T2 | 4.47 | n/a | n/a | n/a | spec toolmark-core (commit 577ca2f message says 2.10, the example figure from the assistant; owner reported 4.47) |
+| Nov 24 2026 | run fix (process-tree kill on timeout, path normalize, redact before cut, start hint; outside tasks.md) | T2 | 0.49 | n/a | n/a | n/a | commit 92ddc3d, Default agent chat |
