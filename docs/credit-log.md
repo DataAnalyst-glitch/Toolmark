@@ -18,3 +18,4 @@
 | Nov 24 2026 | core task 7 | T2 | 2.77 | n/a | n/a | n/a | spec toolmark-core |
 | Nov 24 2026 | parser fix (optional `*` tasks, outside tasks.md) | T2 | 0.83 | n/a | n/a | n/a | commit f9c52b0 |
 | Nov 24 2026 | ledger fix (-0 found by PBT, outside tasks.md) | T2 | not reported | n/a | n/a | n/a | commit 7518a93, Default agent chat |
+| Nov 24 2026 | core task 8 | T2 | 3.16 | n/a | n/a | n/a | spec toolmark-core |

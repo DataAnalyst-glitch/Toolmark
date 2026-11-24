@@ -149,6 +149,37 @@
         "chatSessionId": "sess_b21e60c0-66bd-452f-984f-b16a35dc61b7",
         "timestamp": 1795494079248
       }
+    ],
+    "8.1 Implement `diffTicks(before, after)` and `buildClaim(task, ctx)`": [
+      {
+        "executionId": "abd5ebae-713a-4a6f-8c36-6652d982f663",
+        "chatSessionId": "sess_9389e074-3f6a-4601-bb8b-9de895c2c4b6",
+        "timestamp": 1795494459966
+      },
+      {
+        "executionId": "abd5ebae-713a-4a6f-8c36-6652d982f663",
+        "chatSessionId": "sess_9389e074-3f6a-4601-bb8b-9de895c2c4b6",
+        "timestamp": 1795494514978
+      }
+    ],
+    "8.2 Write property test for tick detection": [
+      {
+        "executionId": "abd5ebae-713a-4a6f-8c36-6652d982f663",
+        "chatSessionId": "sess_9389e074-3f6a-4601-bb8b-9de895c2c4b6",
+        "timestamp": 1795494515732
+      },
+      {
+        "executionId": "abd5ebae-713a-4a6f-8c36-6652d982f663",
+        "chatSessionId": "sess_9389e074-3f6a-4601-bb8b-9de895c2c4b6",
+        "timestamp": 1795494557633
+      }
+    ],
+    "8. Implement `src/extract.mjs`": [
+      {
+        "executionId": "abd5ebae-713a-4a6f-8c36-6652d982f663",
+        "chatSessionId": "sess_9389e074-3f6a-4601-bb8b-9de895c2c4b6",
+        "timestamp": 1795494557767
+      }
     ]
   }
 }

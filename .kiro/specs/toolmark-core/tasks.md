@@ -97,8 +97,8 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
     - Design section: Correctness Properties
     - Check: `node --test test/append.test.mjs`
 
-- [ ] 8. Implement `src/extract.mjs`
-  - [ ] 8.1 Implement `diffTicks(before, after)` and `buildClaim(task, ctx)`
+- [x] 8. Implement `src/extract.mjs`
+  - [x] 8.1 Implement `diffTicks(before, after)` and `buildClaim(task, ctx)`
     - Claim fields per Data Models; `claimId` is `c-<seqAtTick>-<taskId>`
     - Surface is `sub-agent` only when an event field identifies it; otherwise IDE/CLI inferred from env variable names (`surfaceBasis: "inferred"`) or `unknown`
     - Support multiple sources per Claim and a new Claim after untick then re-tick
@@ -107,7 +107,7 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
     - Check: `node --test test/extract.test.mjs`
     - _Requirements: 3.1, 3.2, 3.3, 3.5, 3.6, 3.7, 3.8, 3.10_
 
-  - [ ] 8.2 Write property test for tick detection
+  - [x] 8.2 Write property test for tick detection
     - **Property 2: Ticks equal unticked-to-ticked transitions**
     - **Validates: Requirements 3.1, 3.5, 3.7**
     - Design section: Correctness Properties
