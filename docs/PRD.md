@@ -219,7 +219,7 @@ Demo script (under 3 minutes): (0) opening line: "A sandbox limits the agent. Bu
 Ratings are estimates and not guarantees. Assistant estimate: about 7/10 (range 6.5 to 7.5).
 
 ### 10.1 Low-cost score plan (locked in v1.11)
-Basis: the five equally weighted criteria (Devpost email, `docs/rules-summary.md`), what three named judges said they look for, and Devpost guidance that judges may score from the video, the text description and the repository alone (Devpost update for another hackathon, search snippet; the article page was not readable). The Kiroween 2025 grand prize went to a developer toolkit (Kiro InteractionKit, per its GitHub page), so a developer tool can win; it still has to look finished. Almost every item below is documentation, video work or a few lines of code.
+Basis: the five equally weighted criteria (Devpost email, `docs/rules-summary.md`), what three named judges said they look for, and Devpost guidance that judges may score from the video, the text description and the repository alone (Devpost update for another hackathon, search snippet; the article page was not readable). A developer tool can win; it still has to look finished. Almost every item below is documentation, video work or a few lines of code.
 
 | ID | Criterion | Item | Cost | When |
 |---|---|---|---|---|
