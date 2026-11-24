@@ -121,8 +121,8 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
   - Check: `node --test test/tree.test.mjs`
   - _Requirements: 1.5, 7.1, 7.2, 7.7, 10.13_
 
-- [ ] 10. Implement `src/config.mjs`
-  - [ ] 10.1 Implement `loadConfig`, `resolveVerifier`, `isAllowed`, `defaultConfigPath`
+- [x] 10. Implement `src/config.mjs`
+  - [x] 10.1 Implement `loadConfig`, `resolveVerifier`, `isAllowed`, `defaultConfigPath`
     - Validation rules from design "Verifier_Config"; reject config inside the repo root or under `.kiro/`
     - `resolveVerifier`: explicit task entry, else default if listed in `coveredTasks`, else `null`
     - Example tests in `test/config.test.mjs`: valid config, each validation error, config inside repo rejected
@@ -130,13 +130,13 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
     - Check: `node --test test/config.test.mjs`
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 12.1_
 
-  - [ ] 10.2 Write property test for default verifier resolution
+  - [x] 10.2 Write property test for default verifier resolution
     - **Property 7: Default verifier only for covered tasks**
     - **Validates: Requirements 4.3**
     - Design section: Correctness Properties
     - Check: `node --test test/config.test.mjs`
 
-  - [ ] 10.3 Write property test for the exact allowlist
+  - [x] 10.3 Write property test for the exact allowlist
     - **Property 8: Allowlist is exact**
     - **Validates: Requirements 4.5, 12.1, 12.4**
     - Design section: Correctness Properties

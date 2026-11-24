@@ -11,6 +11,10 @@
     "7.2 Write property test for appended chains": {
       "status": "passed",
       "lastRunTimestamp": 1795494063350
+    },
+    "10.3 Write property test for the exact allowlist": {
+      "status": "passed",
+      "lastRunTimestamp": 1795495862218
     }
   },
   "executionHistory": {
@@ -191,6 +195,39 @@
         "executionId": "502b60f1-2cf7-4c8a-bcc7-93ec13c2680e",
         "chatSessionId": "sess_80e155c4-6958-4c02-8738-5926e9d65ea0",
         "timestamp": 1795495050449
+      }
+    ],
+    "10. Implement `src/config.mjs`": [
+      {
+        "executionId": "fb3c4cb9-c7df-457e-9190-b0e7dae20a31",
+        "chatSessionId": "sess_3b3e523a-9c60-4e42-9a22-ac481d175f7a",
+        "timestamp": 1795495784995
+      },
+      {
+        "executionId": "fb3c4cb9-c7df-457e-9190-b0e7dae20a31",
+        "chatSessionId": "sess_3b3e523a-9c60-4e42-9a22-ac481d175f7a",
+        "timestamp": 1795495892565
+      }
+    ],
+    "10.1 Implement `loadConfig`, `resolveVerifier`, `isAllowed`, `defaultConfigPath`": [
+      {
+        "executionId": "fb3c4cb9-c7df-457e-9190-b0e7dae20a31",
+        "chatSessionId": "sess_3b3e523a-9c60-4e42-9a22-ac481d175f7a",
+        "timestamp": 1795495880034
+      }
+    ],
+    "10.2 Write property test for default verifier resolution": [
+      {
+        "executionId": "fb3c4cb9-c7df-457e-9190-b0e7dae20a31",
+        "chatSessionId": "sess_3b3e523a-9c60-4e42-9a22-ac481d175f7a",
+        "timestamp": 1795495891742
+      }
+    ],
+    "10.3 Write property test for the exact allowlist": [
+      {
+        "executionId": "fb3c4cb9-c7df-457e-9190-b0e7dae20a31",
+        "chatSessionId": "sess_3b3e523a-9c60-4e42-9a22-ac481d175f7a",
+        "timestamp": 1795495892430
       }
     ]
   }
