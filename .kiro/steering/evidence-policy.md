@@ -42,6 +42,7 @@ Every finding records: evidence id, source (hook, git, independent test run, fil
 Toolmark adds owner-side evidence to Kiro specs. It is not a complaint about Kiro.
 - Say: "`task_success` means the task run finished, not that the work was verified. For any agent, 'done' is a claim." Do not say "Kiro sets `task_success` wrongly".
 - Say: "Toolmark adds owner-side evidence to each claim." Do not say that Kiro or its agents lie.
+- Toolmark does not replace any Kiro verification feature. It adds an owner-defined, independent evidence layer next to them.
 - Give Kiro credit where it is true: the check is possible because Kiro hooks expose the tick (`task_update`), task events and turn ends in detail.
 - Kiro's own site says its agents "plan, build, review, and verify" (kiro.dev, read Nov 24, 2026). Present Toolmark as owner-side evidence for that verify step.
 - The cell 6 moment is shown as recorded: what the agent said next to what the evidence shows. The narration stays on claim versus evidence, not on blame.

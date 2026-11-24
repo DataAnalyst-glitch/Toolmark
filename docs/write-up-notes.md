@@ -8,7 +8,8 @@ Use these two lines with the same words everywhere: the first 10 seconds of the 
   1. "Kiro ticked the box. Your test decides."
   2. "Every Kiro tick, checked by your own test."
   3. "A ticked Kiro task is a claim. Toolmark brings the evidence."
-  Kept as a supporting line: "An agent's 'done' is a claim, not evidence." 
+  Kept as a supporting line: "An agent's 'done' is a claim, not evidence."
+  Recommended pair (pending owner lock): option 1 as the hook, the supporting line second.
 - Identity (the product): Toolmark checks every ticked Kiro task with your own test.
 
 Longer form for the write-up: Toolmark checks each ticked Kiro spec task with the owner's own test and says PROVEN, CONTRADICTED, NOT_PROVEN or UNKNOWN, with the reason and the evidence.
@@ -23,6 +24,9 @@ J11 test: after seeing the project, can a judge tell another judge what it is in
 ## Judge journey (definition of done; the Dec 3 GO/NO-GO test)
 A judge opens one link, sees a report where a ticked Kiro task is CONTRADICTED with its reason, then runs `npm run demo` and gets the same report in 60 seconds.
 GO only if a person who has not seen the project can do this from the README alone.
+
+## Story line (supporting, not a third slogan)
+Toolmark checks its own claims too: its own spec ticks were verified by Toolmark (tasks 18 and 19 PROVEN, task 17 UNKNOWN), and every number in the README and write-up has a row in `docs/claims.md` with a check (P8).
 
 ## What makes Toolmark specific
 - Evidence is captured live, at the moment of the tick, by Kiro hooks (`task_update`, `PostTaskExec`, `Stop`), into a hash-chained ledger.

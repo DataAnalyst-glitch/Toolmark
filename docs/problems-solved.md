@@ -9,6 +9,7 @@ Checked on Nov 24, 2026 against the Kiro docs (Specs, Hooks and Hook triggers, L
 | 2 | Exit code 0 can hide a blocked action | Probe cells 2 and 5: inside the sandbox a network call printed `net blocked: fetch failed` with Exit Code 0; outside it printed `net ok 200` | Exit codes reported inside an agent session are never used as evidence (Requirement 6.4, 8.17) |
 | 3 | No record of what was not checked | Validation sub-agent docs: a pass means the checks it chose found no gap, not that the change is correct | Capture Coverage (FR-6), "coverage N of M", Open items (FR-9); Unknown is not Safe |
 | 4 | Task hook payloads and the tick path are not documented | Hook triggers docs give no payload for Pre/Post Task Execution. Probes found `task_success` in PostTaskExec and that ticks are written by the `task_update` tool, with no PostFileSave for `tasks.md` | The collector listens to `task_update` and PostTaskExec; the field guide and hook recorder (FR-19) share the observations |
+| 5b | An agent's "I read the output" may cover only part of it | Probe cells 7 and 9 (IDE and CLI): one `read_file` of a 6000-line file returned 30000 characters (line 577); the tool said so and suggested an offset | The owner-side verifier reads the exit code itself; nothing depends on what the agent read |
 | 5 | With the sandbox on, the agent may be unable to run the checks it claims | Sandbox docs: DEFAULT_BLOCKED blocks outbound network; COMMON_DEPENDENCIES needs a one-time Windows admin setup. The owner's earlier build: 28 tasks ticked while the sandboxed shell could not run tests; a real run then failed 40 unit and 11 e2e tests. This follows from the owner's opt-in sandbox, by design | `could_not_run` gives UNKNOWN, never PROVEN; the verifier runs outside the agent sandbox (D1) |
 
 ## Partly supported
@@ -26,4 +27,4 @@ Checked on Nov 24, 2026 against the Kiro docs (Specs, Hooks and Hook triggers, L
 | 11 | Unknown share of real ticks in old repositories | An idea without evidence; audit mode (FR-20) would measure it |
 
 ## What Toolmark does not solve
-PROVEN means the owner's verifier passed on the recorded tree, not that the code is correct. Toolmark does not stop runaway sessions or credit use, does not fix failing work, and does not change Kiro's own behavior (the tick nudge only advises).
+PROVEN means the owner's verifier passed on the recorded tree, not that the code is correct. Toolmark does not stop runaway sessions or credit use, does not fix failing work, and does not change Kiro's own behavior. The advisory tick nudge (FR-18) was cut in PRD v1.12: probe P9 showed no sign that `PreToolUse` stdout reaches the agent.
