@@ -9,7 +9,7 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
 ## Tasks
 
 - [x] 1. Create `package.json` with zero runtime dependencies and test scripts
-  - Set `"type": "module"`, no `dependencies` key, scripts `test` = `node --test test/`
+  - Set `"type": "module"`, no `dependencies` key, scripts `test` = `node --test`
   - Create empty `src/` and `test/` directories (a `.gitkeep` file in each)
   - Design section: Overview, Components and Interfaces (test commands)
   - Check: `node -e "const p=JSON.parse(require('fs').readFileSync('package.json','utf8'));process.exit(p.dependencies?1:0)"`
@@ -204,7 +204,7 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
     - Check: `node --test test/verdict.test.mjs`
 
 - [ ] 13. Checkpoint - pure modules complete
-  - Run `node --test test/`. Ensure all tests pass, ask the user if questions arise.
+  - Run `npm test` (runs `node --test`). Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 14. Implement `src/inputs.mjs`
   - `captureComplete(claim, entries, gaps)`, `treeMatch(claim, entries, currentFp)`, `buildInput(claim, ctx)` (includes `surfaceSupported` and the OWNER_DECISION prompt match with lower seq than the tick, case-insensitive)
@@ -245,7 +245,7 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
   - _Requirements: 1.2, 1.5, 1.6, 8.19, 11.4_
 
 - [ ] 19. Final checkpoint - Ensure all tests pass
-  - Run `node --test test/`. Ensure all tests pass, ask the user if questions arise.
+  - Run `npm test` (runs `node --test`). Ensure all tests pass, ask the user if questions arise.
 
 ## Notes
 
