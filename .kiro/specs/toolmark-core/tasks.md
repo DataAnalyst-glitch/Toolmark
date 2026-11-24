@@ -231,7 +231,7 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
   - Check: `node --test test/cli.test.mjs`
   - _Requirements: 3.4, 4.4, 4.5, 5.1, 5.2, 5.3, 5.4, 5.5, 5.7, 5.8, 9.1, 9.2, 9.5, 10.6, 10.10, 12.1, 12.2, 12.3, 12.4_
 
-- [ ] 17. Create `.kiro/hooks/toolmark-collect.json`
+- [x] 17. Create `.kiro/hooks/toolmark-collect.json`
   - `version` `"v1"`, four command hooks running `node src/collector.mjs`: `toolmark-collect-prompt` (`UserPromptSubmit`), `toolmark-collect-task-update` (`PostToolUse`, matcher `task_update`), `toolmark-collect-task-exec` (`PostTaskExec`), `toolmark-collect-stop` (`Stop`)
   - Smoke test in `test/hooks.test.mjs`: file parses, exactly these four entries, no other trigger
   - Design section: Hook registration

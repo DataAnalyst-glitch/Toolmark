@@ -1,0 +1,9 @@
+{
+  "version": "v1",
+  "hooks": [
+    { "name": "toolmark-collect-prompt", "trigger": "UserPromptSubmit", "action": { "type": "command", "command": "node src/collector.mjs" } },
+    { "name": "toolmark-collect-task-update", "trigger": "PostToolUse", "matcher": "task_update", "action": { "type": "command", "command": "node src/collector.mjs" } },
+    { "name": "toolmark-collect-task-exec", "trigger": "PostTaskExec", "action": { "type": "command", "command": "node src/collector.mjs" } },
+    { "name": "toolmark-collect-stop", "trigger": "Stop", "action": { "type": "command", "command": "node src/collector.mjs" } }
+  ]
+}
