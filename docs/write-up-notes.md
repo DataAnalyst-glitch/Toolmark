@@ -4,13 +4,10 @@ Wording follows `.kiro/steering/evidence-policy.md` (Framing section).
 
 ## One-line pitch (J11: one-sentence identity)
 Use these two lines with the same words everywhere: the first 10 seconds of the video, the first line of the README, the Devpost tagline.
-- Hook (the problem): to be chosen by the owner, Kiro-native. Options:
-  1. "Kiro ticked the box. Your test decides."
-  2. "Every Kiro tick, checked by your own test."
-  3. "A ticked Kiro task is a claim. Toolmark brings the evidence."
-  Kept as a supporting line: "An agent's 'done' is a claim, not evidence."
-  Recommended pair (pending owner lock): option 1 as the hook, the supporting line second.
-- Identity (the product): Toolmark checks every ticked Kiro task with your own test.
+- Hook (LOCKED by the owner, Nov 24): "Every Kiro tick, backed by your own test."
+- Supporting line (LOCKED): "An agent's 'done' is a claim, not evidence."
+- Tone rule: additive, never adversarial. Toolmark backs a Kiro tick with evidence; it does not override or distrust Kiro. Rejected for tone: "Kiro ticked the box. Your test decides."
+- Identity (the product, for the README second line and the Devpost description): Toolmark checks every ticked Kiro task with your own test.
 
 Longer form for the write-up: Toolmark checks each ticked Kiro spec task with the owner's own test and says PROVEN, CONTRADICTED, NOT_PROVEN or UNKNOWN, with the reason and the evidence.
 
@@ -47,7 +44,6 @@ Teams and solo developers who ship code written by an AI agent from Kiro specs, 
 - Probe findings: docs/probes/README.md, docs/friction-log.md.
 
 ## Open questions
-- Hook line: Kiro-native wording to be chosen by the owner (options in the J11 section).
 
 ## README rules (judge-first)
 - Line 1: the hook line. Line 2: the identity line. Same words as the video and the Devpost tagline.
