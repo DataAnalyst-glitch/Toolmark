@@ -113,7 +113,7 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
     - Design section: Correctness Properties
     - Check: `node --test test/extract.test.mjs`
 
-- [ ] 9. Implement `src/tree.mjs`
+- [x] 9. Implement `src/tree.mjs`
   - `headSha(root)`, `changedSince(root, sha)` (`git diff --name-status -z <sha>` plus untracked), `fingerprint(root)` including untracked files and excluding `.toolmark/` and `.kiro/specs/*/tasks.md`; return `null` when git fails
   - All git calls use argument arrays, never a shell string
   - Integration tests in `test/tree.test.mjs` with a temp git repo: added, modified, deleted, untracked files; fingerprint changes when an untracked file is added; bad SHA and non-repo give `null`
