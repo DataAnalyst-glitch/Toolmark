@@ -36,9 +36,9 @@ function detectSurface(ctx) {
     return { surface: "sub-agent", surfaceBasis: "observed" };
   }
   const kiro = new Set((ctx.envNames ?? []).filter((n) => typeof n === "string" && n.startsWith("KIRO_")));
-  // Inferred from probe cells: IDE has KIRO_SESSION_ID (few KIRO_*); CLI has many KIRO_* and no KIRO_SESSION_ID.
-  if (kiro.has("KIRO_SESSION_ID") && kiro.size <= 3) return { surface: "IDE", surfaceBasis: "inferred" };
-  if (!kiro.has("KIRO_SESSION_ID") && kiro.size >= 4) return { surface: "CLI", surfaceBasis: "inferred" };
+  // Inferred from probe cells: the CLI also exposes KIRO_SESSION_ID, so CLI markers decide first.
+  if (kiro.has("KIRO_CHAT_CLI_BIN") || kiro.has("KIRO_VERSION")) return { surface: "CLI", surfaceBasis: "inferred" };
+  if (kiro.has("KIRO_SESSION_ID")) return { surface: "IDE", surfaceBasis: "inferred" };
   // "unknown" is also recorded with basis "inferred" (nothing was observed).
   return { surface: "unknown", surfaceBasis: "inferred" };
 }

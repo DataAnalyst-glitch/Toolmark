@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fc from "fast-check";
+import { readFileSync } from "node:fs";
 import { diffTicks, buildClaim } from "../src/extract.mjs";
 
 const mk = (n, ticked) => Array.from({ length: n }, (_, i) => ({ id: String(i + 1), text: `task ${i + 1}`, ticked: ticked(i) }));
@@ -82,10 +83,12 @@ test("surface: IDE from KIRO_SESSION_ID, inferred", () => {
   assert.equal(c.surfaceBasis, "inferred");
 });
 
-test("surface: CLI from many KIRO_* names without KIRO_SESSION_ID, inferred", () => {
-  const c = buildClaim({ id: "1", text: "t" }, ctx({ envNames: ["KIRO_A", "KIRO_B", "KIRO_C", "KIRO_D", "PATH"] }));
-  assert.equal(c.surface, "CLI");
-  assert.equal(c.surfaceBasis, "inferred");
+test("surface: CLI from KIRO_CHAT_CLI_BIN or KIRO_VERSION, even with KIRO_SESSION_ID, inferred", () => {
+  for (const envNames of [["KIRO_CHAT_CLI_BIN"], ["KIRO_VERSION", "PATH"], ["KIRO_SESSION_ID", "KIRO_VERSION"]]) {
+    const c = buildClaim({ id: "1", text: "t" }, ctx({ envNames }));
+    assert.equal(c.surface, "CLI");
+    assert.equal(c.surfaceBasis, "inferred");
+  }
 });
 
 test("surface: unknown otherwise", () => {
@@ -137,3 +140,21 @@ test("Property 2: diffTicks returns exactly the unticked-to-ticked tasks, once e
     { numRuns: 200 },
   );
 });
+
+const probeEnvSets = (name) =>
+  readFileSync(new URL(`../docs/probes/${name}.events.jsonl`, import.meta.url), "utf8")
+    .split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l).env_names).filter(Array.isArray);
+for (const [cell, expected] of [
+  ["cell1-ide-sandbox-off", "IDE"], ["cell6-ide-spec-tasks", "IDE"],
+  ["cell3-cli-tui-sandbox-off", "CLI"], ["cell5-cli-sandbox-on", "CLI"],
+]) {
+  test(`surface from recorded env_names: ${cell} is ${expected}`, () => {
+    const sets = probeEnvSets(cell);
+    assert.ok(sets.length > 0);
+    for (const envNames of sets) {
+      const c = buildClaim({ id: "1", text: "t" }, ctx({ envNames }));
+      assert.equal(c.surface, expected);
+      assert.equal(c.surfaceBasis, "inferred");
+    }
+  });
+}

@@ -74,7 +74,7 @@ Each later task is one file or one function from this table.
 - The collector records only the four events above. It does not depend on `PostFileSave` or `PostFileCreate` (requirement 2.6; the probe showed they do not fire for `tasks.md`).
 - The path of `tasks.md` comes from the event field `spec_name` when present (observed in cell 6 for `PreTaskExec` and `PostTaskExec`). Otherwise the collector scans `.kiro/specs/*/tasks.md`.
 - Fallback (D3): `node src/cli.mjs verify` first runs `extract` in diff mode. Ticks found only by comparing the file hash and diff get `tick_source = "tasks_md_diff"`.
-- Surface: `sub-agent` only if an event field identifies one (probe: none does, so it is normally the parent surface). IDE or CLI is inferred from the environment variable names seen in probes (`KIRO_SESSION_ID` only in the IDE; many `KIRO_*` names in the CLI) and the Claim records it as `surface_basis: "inferred"`. If undetermined, the Surface is `unknown`.
+- Surface: `sub-agent` only if an event field identifies one (probe: none does, so it is normally the parent surface). IDE or CLI is inferred from the environment variable names seen in probes (CLI if `KIRO_CHAT_CLI_BIN` or `KIRO_VERSION` is present; IDE if `KIRO_SESSION_ID` is present and neither CLI marker is; the CLI also has `KIRO_SESSION_ID`) and the Claim records it as `surface_basis: "inferred"`. If undetermined, the Surface is `unknown`.
 
 ## Data Models
 
