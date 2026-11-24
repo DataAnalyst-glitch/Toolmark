@@ -203,7 +203,7 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
     - Design section: Correctness Properties
     - Check: `node --test test/verdict.test.mjs`
 
-- [ ] 13. Checkpoint - pure modules complete
+- [x] 13. Checkpoint - pure modules complete
   - Run `npm test` (runs `node --test`). Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 14. Implement `src/inputs.mjs`

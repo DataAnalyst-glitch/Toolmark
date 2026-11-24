@@ -28,3 +28,4 @@
 | Nov 24 2026 | run fix (process-tree kill on timeout, path normalize, redact before cut, start hint; outside tasks.md) | T2 | 0.49 | n/a | n/a | n/a | commit 92ddc3d, Default agent chat |
 | Nov 24 2026 | core task 12 | T2 | 8.22 | n/a | n/a | n/a | spec toolmark-core |
 | Nov 24 2026 | verdict fix (failure contradicts only on a matching tree; outside tasks.md) | T2 | 0.87 | n/a | n/a | n/a | commit 1c6f740, Default agent chat |
+| Nov 24 2026 | core task 13 | T2 | 0.98 | n/a | n/a | n/a | spec toolmark-core |
