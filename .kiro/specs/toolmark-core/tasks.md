@@ -238,7 +238,7 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
   - Check: `node --test test/hooks.test.mjs`
   - _Requirements: 2.4, 2.5, 2.6, 5.1, 12.3_
 
-- [ ] 18. Add smoke tests in `test/smoke.test.mjs`
+- [x] 18. Add smoke tests in `test/smoke.test.mjs`
   - `package.json` has no `dependencies`; no `shell: true` in `src/`; `src/verdict.mjs` contains no `import`; no fixture file name starts with `.env`; no output label "safe", "pass" or "clear" as a state in `src/`
   - Design section: Testing Strategy (Smoke)
   - Check: `node --test test/smoke.test.mjs`

@@ -427,6 +427,18 @@
         "chatSessionId": "sess_55b09e85-0261-4608-986b-1398901dfdd9",
         "timestamp": 1795505541505
       }
+    ],
+    "18. Add smoke tests in `test/smoke.test.mjs`": [
+      {
+        "executionId": "ec731e4e-1589-40dc-b84c-3666b014f2b0",
+        "chatSessionId": "sess_3469889b-aa65-43ce-8282-5012647e4e36",
+        "timestamp": 1795505932266
+      },
+      {
+        "executionId": "ec731e4e-1589-40dc-b84c-3666b014f2b0",
+        "chatSessionId": "sess_3469889b-aa65-43ce-8282-5012647e4e36",
+        "timestamp": 1795505995725
+      }
     ]
   }
 }
