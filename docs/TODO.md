@@ -87,3 +87,10 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] Category: Frankenstein (owner confirms at submission)
 - [ ] D2 detail: the README top uses a short GIF of the report (a claim turning CONTRADICTED), not only a still screenshot (lesson from the Kiroween 2025 grand prize README)
 - [ ] Credit log: confirm task 5 (2.56 or 2.86) and the ledger fix figure
+
+## Presentation plan (review notes, Nov 24; no new features, uses the locked hook line)
+- [ ] Report spec (FR-9, D1): section order: summary line (what could not be verified, coverage N of M), one row per claim (verdict chip with the word, reason, evidence id and location, command and exit code, baseline SHA and tree fingerprint), Open items, then a short "What this report does not show" section (PROVEN is not correctness; UNKNOWN is not safe). Charcoal background, restrained amber, green and red; color is never the only signal; no animation
+- [ ] Demo report includes a tamper step from fixtures: change one ledger line in a copy, `ledger-verify` prints the first broken seq (shows FR-7 in seconds)
+- [ ] P1 video script, 2:00 target: 0:00-0:15 a real Kiro tick and what the evidence shows (cell 6 or P6 run, recorded data only); 0:15-0:35 the hook records the tick; 0:35-0:55 owner types YES; 0:55-1:15 test runs, verdict; 1:15-1:35 HTML report; 1:35-1:50 UNKNOWN and limits; 1:50-2:00 end card with the locked hook line and the name. Cut typing, loading and scrolling in the edit; no mockups
+- [ ] README first screen: locked hook line, identity line, real report screenshot, links to the 2-minute video and the Pages report, `npm run demo`; architecture and details below
+- [ ] Engineering proof section (README or write-up): test counts by category (unit, property, integration, smoke), the -0 example in three lines, three review fixes with before/after facts (collector race 6/10 to 40/40, timeout 8079 ms to 1005 ms, false CONTRADICTED after a tree change), CI badge, supported environments, limits. Quality of evidence over test counts
