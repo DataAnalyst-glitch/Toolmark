@@ -6,13 +6,39 @@ import { sha256Hex } from "./canon.mjs";
 const isWin = process.platform === "win32";
 const norm = (p) => (isWin ? p.toLowerCase() : p);
 
+/** Real path of target: realpath of the nearest existing parent, plus the rest. */
+function realTarget(target) {
+  let cur = path.resolve(target);
+  const rest = [];
+  for (;;) {
+    try {
+      return path.join(fs.realpathSync.native(cur), ...rest.reverse());
+    } catch (e) {
+      const parent = path.dirname(cur);
+      if (parent === cur) return path.resolve(target);
+      rest.push(path.basename(cur));
+      cur = parent;
+    }
+  }
+}
+
+function realRoot(root) {
+  try {
+    return fs.realpathSync.native(path.resolve(root));
+  } catch {
+    return path.resolve(root);
+  }
+}
+
 function isInside(root, target) {
-  const rel = path.relative(norm(path.resolve(root)), norm(path.resolve(target)));
-  return rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel));
+  const rel = path.relative(norm(realRoot(root)), norm(realTarget(target)));
+  if (rel === "") return true;
+  return !(rel === ".." || rel.startsWith(".." + path.sep) || path.isAbsolute(rel));
 }
 
 function underKiro(target) {
-  return path.resolve(target).split(/[\\/]+/).some((s) => norm(s) === ".kiro");
+  const has = (p) => p.split(/[\\/]+/).some((s) => norm(s) === ".kiro");
+  return has(path.resolve(target)) || has(realTarget(target));
 }
 
 const isArgv = (a) =>
@@ -140,7 +166,10 @@ export function loadConfig(file, opts = {}) {
 /** Explicit tasks[taskId] with type, else defaultTest if covered, else null. */
 export function resolveVerifier(config, taskId) {
   const t = config?.tasks && Object.hasOwn(config.tasks, taskId) ? config.tasks[taskId] : undefined;
-  if (t && typeof t.type === "string") return { ...t };
+  if (t && typeof t.type === "string") {
+    if (t.type === "T-test") return { ...t, passExitCode: t.passExitCode ?? 0 };
+    return { ...t };
+  }
   const d = config?.defaultTest;
   if (d && Array.isArray(d.coveredTasks) && d.coveredTasks.includes(taskId)) {
     return { type: "T-test", argv: d.argv, passExitCode: d.passExitCode ?? 0 };

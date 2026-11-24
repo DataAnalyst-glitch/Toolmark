@@ -145,3 +145,30 @@ test("Property 8: allowlist is exact", () => {
   assert.equal(isAllowed(cfg, ["node", "--test"]), false);
   assert.equal(isAllowed(cfg, ["node", "--test", "test/", "x"]), false);
 });
+
+test("config under a folder named ..x inside the repo is rejected", () => {
+  const dir = path.join(repo, "..x");
+  fs.mkdirSync(dir, { recursive: true });
+  const r = loadConfig(write(good(), dir), { root: repo });
+  assert.equal(r.ok, false);
+  assert.match(r.errors[0], /outside the repository/);
+});
+test("symlink outside the repo pointing into the repo is rejected", (t) => {
+  const target = path.join(repo, "linked");
+  fs.mkdirSync(target, { recursive: true });
+  const link = path.join(outside, "link-into-repo");
+  try {
+    fs.symlinkSync(target, link, "junction");
+  } catch (e) {
+    t.skip(`symlink not available: ${e.code ?? e.message}`);
+    return;
+  }
+  const r = loadConfig(write(good(), link), { root: repo });
+  assert.equal(r.ok, false);
+  assert.match(r.errors[0], /outside the repository/);
+});
+test("explicit T-test without passExitCode resolves with passExitCode 0", () => {
+  const c = good();
+  delete c.tasks["3"].passExitCode;
+  assert.equal(resolveVerifier(c, "3").passExitCode, 0);
+});
