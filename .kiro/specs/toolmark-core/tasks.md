@@ -142,8 +142,8 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
     - Design section: Correctness Properties
     - Check: `node --test test/config.test.mjs`
 
-- [ ] 11. Implement `src/run.mjs`
-  - [ ] 11.1 Implement `classifyExit`, `safePath`, `runTest`, `checkFile`
+- [x] 11. Implement `src/run.mjs`
+  - [x] 11.1 Implement `classifyExit`, `safePath`, `runTest`, `checkFile`
     - `runTest` uses `spawn(argv[0], argv.slice(1), { shell: false, cwd, timeout })`; timeout or start failure gives `could_not_run`; output passed through `redact`
     - `checkFile` uses `safePath` and `changedSince`; `present` maps to `passed`, missing path gives `absent`, git or SHA problem gives `could_not_run`
     - Record command, exit code, duration, UTC start time on each result
@@ -152,13 +152,13 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
     - Check: `node --test test/run.test.mjs`
     - _Requirements: 1.5, 5.6, 5.8, 5.9, 5.10, 6.1, 6.2, 6.3, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7_
 
-  - [ ] 11.2 Write property test for exit code classification
+  - [x] 11.2 Write property test for exit code classification
     - **Property 9: Exit code classification**
     - **Validates: Requirements 5.9, 6.1, 6.2**
     - Design section: Correctness Properties
     - Check: `node --test test/run.test.mjs`
 
-  - [ ] 11.3 Write property test for path containment
+  - [x] 11.3 Write property test for path containment
     - **Property 10: Path containment**
     - **Validates: Requirements 7.5**
     - Design section: Correctness Properties
