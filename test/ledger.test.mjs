@@ -92,6 +92,13 @@ test("unparseable line breaks the chain at its seq", () => {
   assert.equal(verifyChain(lines).firstBrokenSeq, 2);
 });
 
+test("negative zero in payload is stored canonically and round trips", () => {
+  const e = buildEntry(1, TS, "hook_event", { x: -0 }, GENESIS);
+  assert.ok(Object.is(e.payload.x, 0));
+  const line = serializeEntry(e);
+  assert.deepEqual(parseEntry(line), e);
+  assert.equal(verifyChain([line]).intact, true);
+});
 // Feature: toolmark-core, Property 3: Ledger entry serialization round trip
 // **Validates: Requirements 10.8, 2.2**
 test("Property 3: ledger entry serialization round trip", () => {

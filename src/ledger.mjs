@@ -11,7 +11,16 @@ function hashOf(seq, ts, type, payload, prev) {
 
 /** Build a ledger entry. The hash covers {seq, ts, type, payload, prev}, not itself. */
 export function buildEntry(seq, ts, type, payload, prev) {
-  return { hash: hashOf(seq, ts, type, payload, prev), payload, prev, seq, ts, type };
+  // Store the canonical form so hashed, stored and in-memory payloads are identical (e.g. -0 becomes 0).
+  const canonicalPayload = JSON.parse(canonicalize(payload));
+  return {
+    hash: hashOf(seq, ts, type, canonicalPayload, prev),
+    payload: canonicalPayload,
+    prev,
+    seq,
+    ts,
+    type,
+  };
 }
 
 /** One canonical JSON line (no trailing newline), hash included. */
