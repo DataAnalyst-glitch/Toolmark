@@ -6,8 +6,8 @@ import { parseTasks, printTasks } from "../src/tasks.mjs";
 test("basic parse", () => {
   const t = parseTasks("# Plan\n\n- [ ] 1. First\n- [x] 2. Second\n");
   assert.deepEqual(t, [
-    { id: "1", text: "First", ticked: false, line: 3 },
-    { id: "2", text: "Second", ticked: true, line: 4 },
+    { id: "1", text: "First", ticked: false, optional: false, line: 3 },
+    { id: "2", text: "Second", ticked: true, optional: false, line: 4 },
   ]);
 });
 
@@ -22,11 +22,22 @@ test("[~] and [-] are not ticked", () => {
   assert.deepEqual(t.map((x) => x.ticked), [false, false, true]);
 });
 
-test("optional trailing * kept in text", () => {
-  const t = parseTasks("- [ ]* 1. Optional\n- [ ] 2. Star *");
-  assert.equal(t.length, 1);
-  assert.equal(t[0].id, "2");
-  assert.equal(t[0].text, "Star *");
+test("optional marker * after the box is parsed", () => {
+  const t = parseTasks("- [ ]* 3.2 Write property test\n- [x]* 2.1 Done\n- [ ] 4. Star *");
+  assert.deepEqual(t, [
+    { id: "3.2", text: "Write property test", ticked: false, optional: true, line: 1 },
+    { id: "2.1", text: "Done", ticked: true, optional: true, line: 2 },
+    { id: "4", text: "Star *", ticked: false, optional: false, line: 3 },
+  ]);
+});
+
+test("printTasks writes the optional marker back", () => {
+  const tasks = [
+    { id: "3.2", text: "Write property test", ticked: false, optional: true },
+    { id: "2.1", text: "Done", ticked: true, optional: true },
+  ];
+  assert.equal(printTasks(tasks), "  - [ ]* 3.2 Write property test\n  - [x]* 2.1 Done");
+  assert.deepEqual(parseTasks(printTasks(tasks)).map(({ line, ...r }) => r), tasks);
 });
 
 test("non-task lines are ignored", () => {
@@ -42,15 +53,15 @@ test("empty and no-task text give []", () => {
 test("CRLF line endings", () => {
   const t = parseTasks("- [x] 1. A\r\n  - [ ] 1.1 B\r\n");
   assert.deepEqual(t, [
-    { id: "1", text: "A", ticked: true, line: 1 },
-    { id: "1.1", text: "B", ticked: false, line: 2 },
+    { id: "1", text: "A", ticked: true, optional: false, line: 1 },
+    { id: "1.1", text: "B", ticked: false, optional: false, line: 2 },
   ]);
 });
 
 test("printTasks indents by id depth and round-trips", () => {
   const tasks = [
-    { id: "1", text: "A", ticked: true, line: 1 },
-    { id: "1.2", text: "B", ticked: false, line: 2 },
+    { id: "1", text: "A", ticked: true, optional: false, line: 1 },
+    { id: "1.2", text: "B", ticked: false, optional: false, line: 2 },
   ];
   const out = printTasks(tasks);
   assert.equal(out, "- [x] 1 A\n  - [ ] 1.2 B");
@@ -77,7 +88,7 @@ test("Property 1: parseTasks(printTasks(list)) equals list, ignoring line", () =
     .string({ unit: fc.integer({ min: 0x20, max: 0x7e }).map((c) => String.fromCharCode(c)), minLength: 1, maxLength: 40 })
     .filter((s) => s.length > 0 && s === s.trim());
   const taskArb = fc
-    .record({ id: idArb, text: textArb, ticked: fc.boolean() })
+    .record({ id: idArb, text: textArb, ticked: fc.boolean(), optional: fc.boolean() })
     .map((r) => ({ ...r })); // plain prototype for deepEqual
   fc.assert(
     fc.property(fc.array(taskArb, { maxLength: 20 }), (list) => {
