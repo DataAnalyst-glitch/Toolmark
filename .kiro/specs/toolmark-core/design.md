@@ -43,7 +43,7 @@ Rules of the layout:
 
 ## Components and Interfaces
 
-All files are under `src/`. Tests are `test/<module>.test.mjs`. Run one module with `node --test test/<module>.test.mjs`. Run all with `node --test test/`.
+All files are under `src/`. Tests are `test/<module>.test.mjs`. Run one module with `node --test test/<module>.test.mjs`. Run all with `npm test`, which runs `node --test` (Node finds every `*.test.mjs` file; a folder argument such as `node --test test/` fails on Node 22 and Node 24).
 
 | File | Responsibility | Functions (signature) | Requirements | Test command |
 |---|---|---|---|---|
