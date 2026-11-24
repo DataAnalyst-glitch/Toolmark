@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.12 |
-| Status | LOCKED, final scope (v1.11, Nov 24, 2026; v1.12 cut FR-18 on probe evidence). From here only fixes, the low-cost score items in section 10.1, and cuts for time. Any new feature needs the owner to unlock the PRD explicitly and a time check at the next stage gate |
+| Version | 1.13 |
+| Status | LOCKED, final scope (v1.11, Nov 24, 2026; v1.12 cut FR-18 on probe evidence; v1.13 added score items D4, P6, P7, T5, moved the public date and changed the cut order). From here only fixes, the low-cost score items in section 10.1, and cuts for time. Any new feature needs the owner to unlock the PRD explicitly and a time check at the next stage gate |
 | Owner | Pathuri Venkateswara Rao |
 | Event | Kiroween 2026. Submit by Dec 3, 2026. Hard deadline Dec 4, 2026, 2:00 PM PT |
 | Build environment | Owner's Windows PC, Kiro IDE and Kiro CLI, Kiro-native |
@@ -224,7 +224,7 @@ Basis: the five equally weighted criteria (Devpost email, `docs/rules-summary.md
 | ID | Criterion | Item | Cost | When |
 |---|---|---|---|---|
 | S1 | Stage One (pass/fail) | `docs/submission-checklist.md` from the Rules: public GitHub repo, license visible in About, `/.kiro` committed and not ignored, video under 3 minutes public on YouTube, category and bonus fields, write-up, pre-existing work disclosed, English. The smoke test also checks that `.gitignore` does not ignore `.kiro` and that `LICENSE` exists | Small | T2 smoke task, T4 |
-| S2 | Stage One, privacy | Before the repo goes public: review `docs/probes/*.events.jsonl` for personal data (prompts, `C:\Users\...` paths); redact or trim, keep the proof | Small | Dec 1 |
+| S2 | Stage One, privacy | Before the repo goes public: review `docs/probes/*.events.jsonl` for personal data (prompts, `C:\Users\...` paths); redact or trim, keep the proof | Small | Nov 28 (moved in v1.13, so the repo can go public on Nov 29) |
 | S3 | All | Category: Frankenstein (hooks, git, local sandbox, hash chain, MCP and a Power stitched into one tool). The owner confirms at submission | None | Locked |
 | P1 | Presentation | Video script in `docs/video-script.md`: the problem in the first 15 seconds, the working tool end to end, under 3 minutes (judges need not watch past 3), English captions | Small | Dec 1-2 |
 | P2 | Presentation, Innovation | Split screen: Kiro chat says the task is complete; the Toolmark report shows CONTRADICTED with its reason | Video only | Dec 2 |
@@ -241,9 +241,14 @@ Basis: the five equally weighted criteria (Devpost email, `docs/rules-summary.md
 | I1 | Impact | `docs/problems-solved.md` leads the write-up: the five strongly supported problems first | None | Done, keep current |
 | I2 | Impact | "Who it is for" and "adopt in 5 minutes" (Power import, `toolmark init`) in the README | Small | T4 |
 | I3 | Impact | Bonus prizes: public blog post saying it was written for Kiroween 2026 (Bonus Blog Prize); one social post that starts with #KiroweenHackathon26 (Social Blitz) | Small | Dec 2-3 |
+| S4 | Stage One, all | Repository public on Nov 29 after the S2 review, so the Pages link (D4), the Power import from GitHub (FR-14) and the Web probe (FR-15) can be tried early | None | Nov 29 |
+| P6 | Presentation, Innovation | Demo workspace `examples/demo/`: a tiny project with a three-task spec, owner verifiers (one T-file, two T-test) and its own config. One real Kiro run is recorded for the video and the verdicts are shown as they come, UNKNOWN included. Anything prepared before the run (for example a test the owner wrote first) is said on screen | Small to medium | Dec 1 |
+| P7 | Impact, Technological Implementation | Numbers card in the write-up and the video, every number read from a repo file and linked: tests and properties, review findings and fixes (`docs/ai-strategy-log.md`), friction findings, probe cells, credits (`docs/credit-log.md`), self-audit verdict counts (P4). No number without a file | Small | Dec 2 |
+| D4 | Design, Presentation | The `npm run demo` HTML report published as one static file on GitHub Pages, linked at the top of the README and the write-up, so a judge sees the report in one click without installing anything. Same file as the demo output: no scripts, no network, not a web server | Small | Nov 29, after S4 |
+| T5 | Impact, Technological Implementation | Send two or three confirmed findings to Kiro through its public feedback or issue channel, each with the probe file as proof (for example: a hook file written outside the IDE is listed "(disabled)" until the window is reloaded; `PreToolUse` stdout at exit 0 showed no effect on the agent). The owner reviews and posts; the write-up links them | Small | Nov 29, after S4 |
 | I4 | Impact (optional, owner choice) | Two outside Kiro users try it once and give one quoted line each, with permission | None | If time |
 
-Not done, on purpose: auditing other entrants' repositories, a dashboard or web server, support for other coding agents, invented numbers.
+Not done, on purpose: auditing other entrants' repositories, a dashboard or web server (D4 is one static file), support for other coding agents, invented numbers.
 
 ## 11. Milestones (revised Nov 22, 2026 from the owner PC clock)
 
@@ -257,7 +262,7 @@ Not done, on purpose: auditing other entrants' repositories, a dashboard or web 
 
 Credit plan from 780: allocations, not predictions. The 120 reserve is a review point, not a freeze. If the balance is not enough, the owner buys more. Measure the first five tasks and re-plan.
 Non-code work starts early to avoid a last-day crunch: Kiro journal and friction log entries after every task; write-up skeleton by Nov 28; blog draft by Dec 1.
-Cut rule (TIME only, never credits; the owner decides at the Nov 26, Nov 28 and Dec 1 checks): if a deadline cannot be met, simplify the report and keep the Markdown report; FR-8 stays. Cut ladder, first cut first: FR-21, FR-20, FR-14, FR-13, FR-15 (Crew, then Web), FR-16, the test-change warning, the HTML report detail. FR-12 (PBT) stays because it is local and free. Stretch items that run out of their time box ship partial with an honest label, never silently. FR-18 was cut in v1.12 on probe evidence (P9), not for time.
+Cut rule (TIME only, never credits; the owner decides at the Nov 26, Nov 28 and Dec 1 checks): if a deadline cannot be met, simplify the report and keep the Markdown report; FR-8 stays. Cut ladder, first cut first (order changed in v1.13 so FR-21, the strongest Innovation item, is kept longer): FR-20, FR-14, FR-13, FR-21, FR-15 (Crew, then Web), FR-16, the test-change warning, the HTML report detail. FR-12 (PBT) stays because it is local and free. Stretch items that run out of their time box ship partial with an honest label, never silently. FR-18 was cut in v1.12 on probe evidence (P9), not for time.
 
 ## 12. Risks
 
@@ -291,6 +296,7 @@ Any change to sections 6 to 8 needs the owner's explicit "lock ok" and a new PRD
 
 | Version | Date | Change |
 |---|---|---|
+| 1.13 | Nov 24, 2026 | Owner request ("add what raises the score"): section 10.1 items S4 (public on Nov 29), P6 (demo workspace with one real Kiro run), P7 (numbers card from repo files), D4 (demo report on GitHub Pages), T5 (confirmed findings sent to Kiro); S2 moved to Nov 28; cut ladder now cuts FR-14 and FR-13 before FR-21. No new FR |
 | 1.12 | Nov 24, 2026 | Owner decision after probe P9 (option A): FR-18 cut, because no sign was seen on the IDE or the CLI that `PreToolUse` stdout reaches the agent; the result is a write-up finding. Removed from the SHOULD tier, T3 and the cut ladder |
 | 1.11 | Nov 24, 2026 | Owner request ("add all low-cost items that raise the score, then lock"): section 10.1 score plan (S1-S3, P1-P5, D1-D3, T1-T4, I1-I4), category Frankenstein, CI workflow, evidence-autopsy HTML look; PRD marked final scope |
 | 1.10 | Nov 24, 2026 | Owner "Ok for V1.10": FR-14 now follows the Agent Plugins power format from the Kiro docs (plugin.json, mcp.json, skills). Hooks and steering are not part of that format, so a setup skill creates the hook file with user approval and carries the wording rules. No other scope change |
