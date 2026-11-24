@@ -213,7 +213,7 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
   - Check: `node --test test/inputs.test.mjs`
   - _Requirements: 8.3, 8.6, 8.7, 8.10, 8.12, 9.1, 9.3, 9.4, 9.5, 9.6_
 
-- [ ] 15. Implement `src/collector.mjs`
+- [x] 15. Implement `src/collector.mjs`
   - `handleEvent(rawStdin, dir)` and a CLI entry (`node src/collector.mjs`) handling `PostToolUse` (`task_update`), `PostTaskExec` (`task_success` recorded as a hint only), `UserPromptSubmit`, `Stop` (appends `tree_snapshot`)
   - Unparseable payload gives a `capture_error` entry and exit 0; lock or write failure gives a `gaps.jsonl` record, stderr message without secrets, exit 1; never exit 2; no dependence on `PostFileSave` or `PostFileCreate`
   - `tasks.md` path from `spec_name` when present, else scan `.kiro/specs/*/tasks.md`; `tasks.md` missing or without task lines gives zero Claims and a `capture_error`
