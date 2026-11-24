@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.11 |
-| Status | LOCKED, final scope (v1.11, Nov 24, 2026). From here only fixes, the low-cost score items in section 10.1, and cuts for time. Any new feature needs the owner to unlock the PRD explicitly and a time check at the next stage gate |
+| Version | 1.12 |
+| Status | LOCKED, final scope (v1.11, Nov 24, 2026; v1.12 cut FR-18 on probe evidence). From here only fixes, the low-cost score items in section 10.1, and cuts for time. Any new feature needs the owner to unlock the PRD explicitly and a time check at the next stage gate |
 | Owner | Pathuri Venkateswara Rao |
 | Event | Kiroween 2026. Submit by Dec 3, 2026. Hard deadline Dec 4, 2026, 2:00 PM PT |
 | Build environment | Owner's Windows PC, Kiro IDE and Kiro CLI, Kiro-native |
@@ -138,7 +138,7 @@ There is no "safe" or "pass" state.
 **FR-17 `toolmark init` (suggest verifiers).** A command the owner starts by hand (never a hook). It reads `tasks.md` and `package.json` and prints a proposed Verifier_Config: (a) a T-file verifier for each file path written in backticks in a task's text; (b) a default test command taken from the `test` script; (c) a T-test verifier only for commands of the exact form `node --test <relative path inside the repo>` found in task text. Task text is writable by the agent, so every proposal is labelled "from tasks.md (agent-writable)" and nothing is run. The config is written to the default path outside the repository only after the owner types YES (no `--yes` flag; non-TTY input counts as not approved). An existing config is never overwritten.
 - Acceptance: a fixture `tasks.md` with five backticked paths gives five T-file proposals; a fixture with none gives zero and says why; an existing config stays unchanged; without YES nothing is written; no command is executed; the first report after init on the fixture project shows a coverage above zero.
 
-**FR-18 Advisory tick nudge.** A `PreToolUse` command hook with matcher `task_update` that, when a task is about to be marked completed, prints one line to stdout for the agent. Without a verifier: `Toolmark: task N has no verifier, so a tick will be UNKNOWN; tell the owner instead of claiming it is done.` With a verifier: `Toolmark: task N will be checked by the owner's verifier; do not claim it passes.` It reads the Verifier_Config read-only, always exits 0 and never blocks (never exit 2). Probe P9 comes first: record the `task_update` input fields (the completion status field) and whether the stdout reaches the agent in the IDE and in the CLI. The report states whether the nudge was active, because it can change agent behavior; the case study keeps runs with and without it apart.
+**FR-18 Advisory tick nudge (CUT in v1.12, not built).** Cut on Nov 24 by the owner after probe P9: on both the IDE and the CLI no sign was seen that `PreToolUse` stdout at exit 0 reaches the agent (`docs/probes/README.md`, cells 7 to 9), so the nudge would have no observed effect. The probe result goes into the write-up as a finding. Original text, kept for the record: A `PreToolUse` command hook with matcher `task_update` that, when a task is about to be marked completed, prints one line to stdout for the agent. Without a verifier: `Toolmark: task N has no verifier, so a tick will be UNKNOWN; tell the owner instead of claiming it is done.` With a verifier: `Toolmark: task N will be checked by the owner's verifier; do not claim it passes.` It reads the Verifier_Config read-only, always exits 0 and never blocks (never exit 2). Probe P9 comes first: record the `task_update` input fields (the completion status field) and whether the stdout reaches the agent in the IDE and in the CLI. The report states whether the nudge was active, because it can change agent behavior; the case study keeps runs with and without it apart.
 - Acceptance: P9 is recorded in `docs/probes/`; the hook never exits non-zero; it writes nothing and runs no verifier; the message contains no secret values.
 
 **FR-19 Hook recorder for the community.** Package the probe recorder (`scripts/probe-record.mjs` and a sample hook file) as a documented tool in the README and in `docs/field-guide.md`: how to install it in any workspace, which events it records, how to read the output, how to remove it. Privacy: it records full hook payloads, including prompts and tool inputs, so the docs say to delete `.toolmark-probe/` after use and never commit it; the folder is in `.gitignore`.
@@ -164,7 +164,7 @@ Everything in section 4 non-goals. Ideas I-01 to I-31 in `docs/TODO.md` stay par
 | Priority | Items | Why |
 |---|---|---|
 | MUST (the spine of the demo) | FR-1, FR-2, FR-3, FR-4, FR-7, FR-9 (Markdown), FR-10 (probes, scripted), FR-11 (journal and proofs) | Without these there is no product and no honest write-up |
-| SHOULD | FR-5, FR-6, FR-8, FR-12, FR-9 (HTML report, Open items, test-change warning), FR-15 (Web and Crew probes), FR-16 (custom agent), FR-17 (init), FR-18 (tick nudge), FR-19 (hook recorder docs) | Coverage and PBT carry the "Unknown is not Safe" story and the Kiro-features score; the report, Open items, init and surface breadth serve Potential Impact, Design, Presentation and Technological Implementation |
+| SHOULD | FR-5, FR-6, FR-8, FR-12, FR-9 (HTML report, Open items, test-change warning), FR-15 (Web and Crew probes), FR-16 (custom agent), FR-17 (init), FR-19 (hook recorder docs) | Coverage and PBT carry the "Unknown is not Safe" story and the Kiro-features score; the report, Open items, init and surface breadth serve Potential Impact, Design, Presentation and Technological Implementation |
 | STRETCH (starts after the T2 demo is ready; time-boxed; ships partial with an honest label) | FR-20 (audit mode), FR-21 (fail-before/pass-after) | The strongest ideas for Innovation and Impact. Both are read-only or annotations, so they cannot change the core verdicts |
 | COULD (cut first) | FR-13, FR-14 | Kiro-feature breadth; cut in this order: FR-14, FR-13 |
 
@@ -251,13 +251,13 @@ Not done, on purpose: auditing other entrants' repositories, a dashboard or web 
 |---|---|---|---|
 | T1 Foundation and probes | Nov 23-25 | Finish S1, bring in docs, probes P1 to P8 (scripts), fixtures, specs for FR-1 to FR-4 | Check A, Nov 26 |
 | T2 Claim Check core | Nov 24-28 | FR-1 to FR-4, FR-7, FR-12 (the toolmark-core spec); we are ahead of schedule, so it starts now | Demo-ready Nov 28 |
-| T3 Coverage, report, guard, MCP | Nov 28-Dec 1 | FR-5, FR-6, FR-9 (Markdown, HTML, Open items, test-change warning), FR-8 and FR-18 (guard and tick nudge, after probe P9), FR-17 (init), FR-13, FR-15, FR-16, FR-19 | Check C |
+| T3 Coverage, report, guard, MCP | Nov 28-Dec 1 | FR-5, FR-6, FR-9 (Markdown, HTML, Open items, test-change warning), FR-8 (guard), FR-17 (init), FR-13, FR-15, FR-16, FR-19 | Check C |
 | T3b Stretch | Nov 30-Dec 2 | FR-20 (audit mode, one-day box), FR-21 (fail-before/pass-after, one-day box); each ships partial with an honest label if its box runs out | Owner decides at the Dec 1 check |
 | T4 Submission | Dec 1-3 | FR-14 (Power), field guide, case study, AI development log, video, README, write-up, blog and social post, license, final GO/NO-GO | Submit Dec 3 |
 
 Credit plan from 780: allocations, not predictions. The 120 reserve is a review point, not a freeze. If the balance is not enough, the owner buys more. Measure the first five tasks and re-plan.
 Non-code work starts early to avoid a last-day crunch: Kiro journal and friction log entries after every task; write-up skeleton by Nov 28; blog draft by Dec 1.
-Cut rule (TIME only, never credits; the owner decides at the Nov 26, Nov 28 and Dec 1 checks): if a deadline cannot be met, simplify the report and keep the Markdown report; FR-8 stays. Cut ladder, first cut first: FR-21, FR-20, FR-14, FR-13, FR-15 (Crew, then Web), FR-16, FR-18, the test-change warning, the HTML report detail. FR-12 (PBT) stays because it is local and free. Stretch items that run out of their time box ship partial with an honest label, never silently.
+Cut rule (TIME only, never credits; the owner decides at the Nov 26, Nov 28 and Dec 1 checks): if a deadline cannot be met, simplify the report and keep the Markdown report; FR-8 stays. Cut ladder, first cut first: FR-21, FR-20, FR-14, FR-13, FR-15 (Crew, then Web), FR-16, the test-change warning, the HTML report detail. FR-12 (PBT) stays because it is local and free. Stretch items that run out of their time box ship partial with an honest label, never silently. FR-18 was cut in v1.12 on probe evidence (P9), not for time.
 
 ## 12. Risks
 
@@ -291,6 +291,7 @@ Any change to sections 6 to 8 needs the owner's explicit "lock ok" and a new PRD
 
 | Version | Date | Change |
 |---|---|---|
+| 1.12 | Nov 24, 2026 | Owner decision after probe P9 (option A): FR-18 cut, because no sign was seen on the IDE or the CLI that `PreToolUse` stdout reaches the agent; the result is a write-up finding. Removed from the SHOULD tier, T3 and the cut ladder |
 | 1.11 | Nov 24, 2026 | Owner request ("add all low-cost items that raise the score, then lock"): section 10.1 score plan (S1-S3, P1-P5, D1-D3, T1-T4, I1-I4), category Frankenstein, CI workflow, evidence-autopsy HTML look; PRD marked final scope |
 | 1.10 | Nov 24, 2026 | Owner "Ok for V1.10": FR-14 now follows the Agent Plugins power format from the Kiro docs (plugin.json, mcp.json, skills). Hooks and steering are not part of that format, so a setup skill creates the hook file with user approval and carries the wording rules. No other scope change |
 | 1.9 | Nov 24, 2026 | Owner request: added FR-17 (init suggests verifiers), FR-18 (advisory tick nudge, after probe P9), FR-19 (hook recorder as a community tool), FR-20 (audit mode, stretch), FR-21 (fail-before/pass-after, stretch), the AI development log, stage gates and time boxes; credits are not a reason to cut (the owner buys more if needed), time is; the cut ladder now applies to time only |
