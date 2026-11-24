@@ -75,4 +75,5 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] T4: docs/submission-checklist.md (S1), docs/video-script.md (P1), docs/kiro-usage.md (T1), README top and adopt-in-5-minutes (D2, I2), Kiro-surprised-us section (T2)
 - [ ] Dec 2-3: video with split screen (P2) and the cell 6 moment (P3), English captions; blog post and social post (I3)
 - [ ] Category: Frankenstein (owner confirms at submission)
-
+- [ ] D2 detail: the README top uses a short GIF of the report (a claim turning CONTRADICTED), not only a still screenshot (lesson from the Kiroween 2025 grand prize README)
+- [ ] Credit log: confirm task 5 (2.56 or 2.86) and the ledger fix figure
