@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fc from "fast-check";
 import { parseTasks, printTasks } from "../src/tasks.mjs";
 
 test("basic parse", () => {
@@ -64,4 +65,25 @@ test("200-task parse under 2 seconds", () => {
   const t = parseTasks(lines.join("\n"));
   assert.equal(t.length, 200);
   assert.ok(Date.now() - start < 2000);
+});
+
+// Feature: toolmark-core, Property 1: Task list round trip
+// **Validates: Requirements 3.11**
+test("Property 1: parseTasks(printTasks(list)) equals list, ignoring line", () => {
+  const idArb = fc
+    .array(fc.integer({ min: 0, max: 99 }), { minLength: 1, maxLength: 3 })
+    .map((n) => n.join("."));
+  const textArb = fc
+    .string({ unit: fc.integer({ min: 0x20, max: 0x7e }).map((c) => String.fromCharCode(c)), minLength: 1, maxLength: 40 })
+    .filter((s) => s.length > 0 && s === s.trim());
+  const taskArb = fc
+    .record({ id: idArb, text: textArb, ticked: fc.boolean() })
+    .map((r) => ({ ...r })); // plain prototype for deepEqual
+  fc.assert(
+    fc.property(fc.array(taskArb, { maxLength: 20 }), (list) => {
+      const back = parseTasks(printTasks(list)).map(({ line, ...rest }) => rest);
+      assert.deepEqual(back, list);
+    }),
+    { numRuns: 200 },
+  );
 });
