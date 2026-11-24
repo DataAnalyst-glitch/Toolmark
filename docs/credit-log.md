@@ -13,6 +13,8 @@
 | Nov 24 2026 | core task 3 | T2 | 2.9 | n/a | n/a | n/a | spec toolmark-core |
 | Nov 24 2026 | redactor fix (Req 11.1, outside tasks.md) | T2 | 1.51 | n/a | n/a | n/a | header, JSON-style, spaced, URL user-info, token prefixes |
 | Nov 24 2026 | core task 4 | T2 | 2.73 | n/a | n/a | n/a | spec toolmark-core; 4.1 and 4.2 were committed separately (commits 4d9963e, 075d3e3), one credit figure for both |
-| Nov 24 2026 | core task 5 | T2 | 2.56 | n/a | n/a | n/a | spec toolmark-core |
-| Nov 24 2026 | core task 6 | T2 | 0.24 | n/a | n/a | n/a | spec toolmark-core |
+| Nov 24 2026 | core task 5 | T2 | 2.56 | n/a | n/a | n/a | spec toolmark-core (owner also mentioned 2.86; 2.56 kept from the commit until confirmed) |
+| Nov 24 2026 | core task 6 | T2 | 0.27 | n/a | n/a | n/a | spec toolmark-core (commit message says 0.24; owner reported 0.27) |
 | Nov 24 2026 | core task 7 | T2 | 2.77 | n/a | n/a | n/a | spec toolmark-core |
+| Nov 24 2026 | parser fix (optional `*` tasks, outside tasks.md) | T2 | 0.83 | n/a | n/a | n/a | commit f9c52b0 |
+| Nov 24 2026 | ledger fix (-0 found by PBT, outside tasks.md) | T2 | not reported | n/a | n/a | n/a | commit 7518a93, Default agent chat |
