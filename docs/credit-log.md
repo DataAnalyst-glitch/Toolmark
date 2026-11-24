@@ -32,3 +32,4 @@
 | Nov 24 2026 | core task 14 | T2 | 1.98 | n/a | n/a | n/a | spec toolmark-core |
 | Nov 24 2026 | core task 15 | T2 | 4.46 | n/a | n/a | n/a | spec toolmark-core |
 | Nov 24 2026 | collector fix (tasks.lock across read-diff-append; outside tasks.md) | T2 | 1.06 | n/a | n/a | n/a | commit bae557c, Default agent chat |
+| Nov 24 2026 | core task 16 | T2 | 3.83 | n/a | n/a | n/a | spec toolmark-core |

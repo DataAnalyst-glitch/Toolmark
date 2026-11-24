@@ -222,7 +222,7 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
   - Check: `node --test test/collector.test.mjs`
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 3.3, 3.4, 3.6, 3.9, 10.11, 10.12, 10.13_
 
-- [ ] 16. Implement `src/cli.mjs`
+- [x] 16. Implement `src/cli.mjs`
   - Subcommands `verify`, `ledger-verify`, `head`
   - `verify`: diff-mode extraction first (`tick_source = tasks_md_diff`), `loadConfig` (invalid gives errors, exit 1, nothing run), Dry_Run_Preview (argv, cwd, timeout, test and config file diff including untracked), read `YES` from readline, no `--yes` flag, non-TTY or refusal records `run_not_approved` and runs nothing, run via `run.mjs`, append a `finding` per run and a `verdict` entry, `run_refused` Finding for non-allowlisted argv
   - `ledger-verify` prints the first broken seq and exits 1 when broken; `head` prints the head hash
