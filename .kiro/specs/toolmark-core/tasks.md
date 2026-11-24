@@ -81,8 +81,8 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
   - Check: `node --test test/lock.test.mjs`
   - _Requirements: 10.12_
 
-- [ ] 7. Implement `src/append.mjs`
-  - [ ] 7.1 Implement `appendEntry(dir, type, payload)` and `readLines(dir)`
+- [x] 7. Implement `src/append.mjs`
+  - [x] 7.1 Implement `appendEntry(dir, type, payload)` and `readLines(dir)`
     - Redact payload, then inside the lock read last line, build entry with `seq + 1`, `appendFileSync`, `fsyncSync`
     - Ledger under `.toolmark/ledger.jsonl`; on any write failure throw so the caller exits non-zero with stderr
     - Only append; never rewrite
@@ -91,7 +91,7 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
     - Check: `node --test test/append.test.mjs`
     - _Requirements: 2.1, 2.2, 10.1, 10.2, 10.3, 10.4, 10.5, 10.11, 10.12_
 
-  - [ ] 7.2 Write property test for appended chains
+  - [x] 7.2 Write property test for appended chains
     - **Property 4: Appended chains verify**
     - **Validates: Requirements 2.1, 2.3, 10.2, 10.3, 10.4**
     - Design section: Correctness Properties

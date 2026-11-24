@@ -15,3 +15,4 @@
 | Nov 24 2026 | core task 4 | T2 | 2.73 | n/a | n/a | n/a | spec toolmark-core; 4.1 and 4.2 were committed separately (commits 4d9963e, 075d3e3), one credit figure for both |
 | Nov 24 2026 | core task 5 | T2 | 2.56 | n/a | n/a | n/a | spec toolmark-core |
 | Nov 24 2026 | core task 6 | T2 | 0.24 | n/a | n/a | n/a | spec toolmark-core |
+| Nov 24 2026 | core task 7 | T2 | 2.77 | n/a | n/a | n/a | spec toolmark-core |
