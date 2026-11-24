@@ -1,4 +1,4 @@
-﻿import { test } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
 import fc from "fast-check";
 import { redact } from "../src/redact.mjs";
@@ -77,6 +77,29 @@ test("planted secret values do not appear in serialized output", () => {
   for (const v of ["plantedvalue99", "planted2", FAKE_AKIA]) assert.ok(!out.includes(v));
 });
 
+// Example tests, one per added pattern (fake values only).
+const R = "[REDACTED]";
+const examples = [
+  ["Authorization header keeps scheme", "Authorization: Basic ZmFrZTpmYWtl", `Authorization: Basic ${R}`],
+  ["Authorization header, single value", "Authorization: fakevalue123", `Authorization: ${R}`],
+  ["X-Api-Key header", "X-Api-Key: fakekey-123", `X-Api-Key: ${R}`],
+  ["JSON-style secret key", '{"client_secret": "fake value", "name": "ok"}', `{"client_secret": "${R}", "name": "ok"}`],
+  ["key = value with spaces", "DB_PASSWORD = fakepw1", `DB_PASSWORD=${R}`],
+  ["URL user info", "git clone https://alice:fakepw@example.com/repo.git", `git clone https://alice:${R}@example.com/repo.git`],
+  ["ghp_ token", "t ghp_FAKEFAKEFAKEFAKE1234 x", `t ${R} x`],
+  ["gho_ token", "t gho_FAKEFAKEFAKEFAKE1234 x", `t ${R} x`],
+  ["github_pat_ token", "t github_pat_FAKEFAKEFAKE_1234567 x", `t ${R} x`],
+  ["xoxb- token", "t xoxb-1111-2222-FAKEFAKEFAKE x", `t ${R} x`],
+  ["xoxp- token", "t xoxp-1111-2222-FAKEFAKEFAKE x", `t ${R} x`],
+  ["sk- token", "t sk-FAKEFAKEFAKEFAKE1234 x", `t ${R} x`],
+];
+for (const [name, input, expected] of examples) {
+  test(`pattern: ${name}`, () => {
+    const out = redact(input);
+    assert.equal(out, expected);
+    assert.equal(redact(out), out);
+  });
+}
 // Feature: toolmark-core, Property 6: Redactor is idempotent and removes planted secrets
 // Validates: Requirements 11.1, 11.2, 11.3
 const alnum = "abcdefghijklmnopqrstuvwxyz0123456789".split("");

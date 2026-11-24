@@ -10,8 +10,16 @@ const LOCATION_FIELDS = ["path", "kind", "exists", "mode"];
 const PEM = /-----BEGIN ([A-Z ]*)PRIVATE KEY-----[\s\S]*?-----END \1PRIVATE KEY-----/g;
 const AWS_KEY = /AKIA[0-9A-Z]{16}/g;
 const BEARER = /\bBearer\s+[A-Za-z0-9._~+\/=-]+/gi;
+const URL_USERINFO = /\b([a-z][a-z0-9+.-]*:\/\/[^\s\/:@]+):[^\s\/@]+@/gi;
+const AUTH_HEADER = /\b(Authorization[ \t]*:[ \t]*)(?:(Basic|Bearer|Digest|Token|Negotiate|NTLM|AWS4-HMAC-SHA256|ApiKey)[ \t]+)?\S+/gi;
+const API_KEY_HEADER = /\b(X-Api-Key[ \t]*:[ \t]*)\S+/gi;
+const JSON_PAIR = new RegExp(
+  `("[^"\\\\\\r\\n]*(?:${SECRET_WORDS})[^"\\\\\\r\\n]*"[ \\t]*:[ \\t]*)"(?:[^"\\\\]|\\\\.)*"`,
+  "gi",
+);
+const TOKEN_PREFIX = /\b(?:ghp_|gho_|github_pat_|xoxb-|xoxp-|sk-)[A-Za-z0-9_-]{16,}/g;
 const KEY_VALUE = new RegExp(
-  `([A-Za-z0-9_.-]*(?:${SECRET_WORDS})[A-Za-z0-9_.-]*)=("[^"]*"|'[^']*'|\\S+)`,
+  `([A-Za-z0-9_.-]*(?:${SECRET_WORDS})[A-Za-z0-9_.-]*)[ \\t]*=[ \\t]*("[^"]*"|'[^']*'|\\S+)`,
   "gi",
 );
 
@@ -19,10 +27,14 @@ function redactString(s) {
   return s
     .replace(PEM, MARK)
     .replace(AWS_KEY, MARK)
+    .replace(URL_USERINFO, `$1:${MARK}@`)
+    .replace(AUTH_HEADER, (_m, head, scheme) => `${head}${scheme ? scheme + " " : ""}${MARK}`)
+    .replace(API_KEY_HEADER, `$1${MARK}`)
     .replace(BEARER, `Bearer ${MARK}`)
+    .replace(JSON_PAIR, `$1"${MARK}"`)
+    .replace(TOKEN_PREFIX, MARK)
     .replace(KEY_VALUE, `$1=${MARK}`);
 }
-
 function isObject(v) {
   return v !== null && typeof v === "object";
 }
