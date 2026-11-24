@@ -10,3 +10,4 @@
 | Nov 23 2026 | spec toolmark-core: requirements, design (2 rounds), tasks | T2 | design edit turn 3.27; others not captured | n/a | n/a | n/a | tasks.md generated, 19 tasks |
 | Nov 23 2026 | core task 1 | T2 | n/a | n/a | n/a | n/a | spec toolmark-core |
 | Nov 24 2026 | core task 2 | T2 | 1.5 | n/a | n/a | n/a | spec toolmark-core |
+| Nov 24 2026 | core task 3 | T2 | 2.9 | n/a | n/a | n/a | spec toolmark-core |

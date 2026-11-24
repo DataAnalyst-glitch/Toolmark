@@ -23,8 +23,8 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
   - Check: `node --test test/canon.test.mjs`
   - _Requirements: 10.2, 10.8_
 
-- [ ] 3. Implement `src/redact.mjs`
-  - [ ] 3.1 Implement `redact(value)`
+- [x] 3. Implement `src/redact.mjs`
+  - [x] 3.1 Implement `redact(value)`
     - Replace values under secret-like keys, `KEY=value` secret patterns, `Bearer` tokens, `AKIA` keys, PEM private key blocks with `[REDACTED]`
     - Credential locations keep only `{path, kind, exists, mode}`
     - Example tests in `test/redact.test.mjs` with fake credentials only; no fixture named `.env*`
@@ -32,7 +32,7 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
     - Check: `node --test test/redact.test.mjs`
     - _Requirements: 11.1, 11.2, 11.4_
 
-  - [ ] 3.2 Write property test for the redactor
+  - [x] 3.2 Write property test for the redactor
     - **Property 6: Redactor is idempotent and removes planted secrets**
     - **Validates: Requirements 11.1, 11.2, 11.3**
     - Design section: Correctness Properties
