@@ -206,7 +206,7 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
 - [x] 13. Checkpoint - pure modules complete
   - Run `npm test` (runs `node --test`). Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 14. Implement `src/inputs.mjs`
+- [x] 14. Implement `src/inputs.mjs`
   - `captureComplete(claim, entries, gaps)`, `treeMatch(claim, entries, currentFp)`, `buildInput(claim, ctx)` (includes `surfaceSupported` and the OWNER_DECISION prompt match with lower seq than the tick, case-insensitive)
   - Example tests in `test/inputs.test.mjs`: one case per `captureComplete` condition failing alone (diff-only tick, no later `tree_snapshot`, `capture_error`, gap record); five ticks with one `Stop` snapshot and unchanged tree all match; no snapshot after the tick gives false; tree changed after snapshot gives false; `null` fingerprint gives false; `ownerDecision` with and without a matching prompt
   - Design section: Tree_Match, Capture_Complete, Verifier_Config (OWNER_DECISION)
