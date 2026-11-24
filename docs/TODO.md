@@ -65,3 +65,14 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] Dogfooding now: the probe recorder hook (.kiro/hooks/probe-record.json) is still on and writes every task_update and PostTaskExec of the core tasks to .toolmark-probe/events.jsonl on the owner PC. Do not delete that folder (git-ignored, contains prompts). Use it later as own-build evidence for the core tasks
 - [ ] Credit log: add the parser fix (0.83); confirm task 5 (commit says 2.56, owner said 2.86)
 - [ ] Write-up: lead with the five strongly supported problems in docs/problems-solved.md
+
+## Added Nov 24 (PRD v1.11, final scope)
+- [ ] PRD is final scope: only fixes, section 10.1 items and time cuts
+- [ ] T2 smoke task (core task 18): also check that .gitignore does not ignore .kiro and that LICENSE exists (S1)
+- [ ] T3: report spec includes the evidence-autopsy HTML look (D1), helpful error messages (D3), PR summary line on a real PR (P5)
+- [ ] T3: GitHub Actions workflow npm ci + npm test, README badge (T4)
+- [ ] Dec 1: privacy review of docs/probes/*.events.jsonl before going public (S2); self-audit numbers (P4)
+- [ ] T4: docs/submission-checklist.md (S1), docs/video-script.md (P1), docs/kiro-usage.md (T1), README top and adopt-in-5-minutes (D2, I2), Kiro-surprised-us section (T2)
+- [ ] Dec 2-3: video with split screen (P2) and the cell 6 moment (P3), English captions; blog post and social post (I3)
+- [ ] Category: Frankenstein (owner confirms at submission)
+
