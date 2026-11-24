@@ -11,5 +11,5 @@
 | Nov 23 2026 | core task 1 | T2 | n/a | n/a | n/a | n/a | spec toolmark-core |
 | Nov 24 2026 | core task 2 | T2 | 1.5 | n/a | n/a | n/a | spec toolmark-core |
 | Nov 24 2026 | core task 3 | T2 | 2.9 | n/a | n/a | n/a | spec toolmark-core |
-| Nov 24 2026 | core task 4 | T2 | 2.0 | n/a | n/a | n/a | spec toolmark-core |
-| Nov 24 2026 | core task 4 | T2 | 2.0 | n/a | n/a | n/a | spec toolmark-core |
+| Nov 24 2026 | redactor fix (Req 11.1, outside tasks.md) | T2 | 1.51 | n/a | n/a | n/a | header, JSON-style, spaced, URL user-info, token prefixes |
+| Nov 24 2026 | core task 4 | T2 | 2.73 | n/a | n/a | n/a | spec toolmark-core; 4.1 and 4.2 were committed separately (commits 4d9963e, 075d3e3), one credit figure for both |
