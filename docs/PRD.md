@@ -2,12 +2,12 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.6 |
+| Version | 1.9 |
 | Status | LOCKED (owner-requested lock, Nov 19, 2026). Changes only through the Change Control section |
 | Owner | Pathuri Venkateswara Rao |
 | Event | Kiroween 2026. Submit by Dec 3, 2026. Hard deadline Dec 4, 2026, 2:00 PM PT |
 | Build environment | Owner's Windows PC, Kiro IDE and Kiro CLI, Kiro-native |
-| Budget | Start balance 780 Kiro credits on Nov 22 (owner-reported, was 800 earlier) = the real remaining supply (not a soft target). Thresholds by remaining balance: stop stretch at 240, freeze at 120. Hard ceiling, see `docs/credit-plan.md`. To be confirmed on the usage page |
+| Budget | Start balance 780 Kiro credits on Nov 22 (owner-reported). The owner buys more credits if the balance is not enough; no feature is cut because of credits. Review points at 240 and 120 remaining: the owner decides whether to buy. See `docs/credit-plan.md` |
 | Rule | Only what is written in this PRD is built |
 
 Provenance: this PRD was drafted in a chat with an external assistant (Kiro Web), then adopted and revised by the owner. Specs, hooks, agents, and code are generated and reviewed in Kiro on the PC. State this in the write-up.
@@ -18,7 +18,7 @@ Provenance: this PRD was drafted in a chat with an external assistant (Kiro Web)
 
 Toolmark is an evidence layer for Kiro agent sessions. An agent's "done" is a claim. Toolmark checks each claim against evidence the agent cannot write, and reports what it could and could not verify.
 
-Headline: **"The lockfile is clean. The damage isn't."**
+Headline: **"An agent's 'done' is a claim, not evidence."**
 Principle: **Unknown is not Safe.** Toolmark never says "safe".
 
 ## 2. Problem
@@ -60,10 +60,10 @@ Novelty claim allowed in the write-up: "claim-by-claim verdicts from an owner-si
 - G-2. Show how much of a session Toolmark could actually observe (Capture Coverage), per Kiro surface.
 - G-3. Keep the ledger and verifier out of the agent's reach.
 - G-4. Demonstrate the above in a 3-minute video using recorded or synthetic data.
-- G-5. Stay within the 780-credit balance (see Budget). Never spend the last 120 on features.
+- G-5. Track every credit and review at the thresholds. The owner buys more credits if the balance is not enough; no feature is cut because of credits.
 
 ### Non-goals (not built, even if good ideas)
-Dashboard. Cross-platform support beyond Kiro. Kiro Crew app. Credit tracking. Full spec linting or drift detection. Automatic fixing of failing work. LLM-based judging. Network services or accounts.
+Dashboard. Cross-platform support beyond Kiro. Kiro Crew app. Credit tracking. Full spec linting or drift detection. Automatic fixing of failing work. LLM-based judging. Network services or accounts. Ticket-system integration such as Jira (the Open items list is plain text to copy). Support for other coding agents.
 
 ## 5. Users
 
@@ -81,6 +81,7 @@ Dashboard. Cross-platform support beyond Kiro. Kiro Crew app. Credit tracking. F
 
 **FR-2 Verifier (owner-side).** Run only when the owner starts it. Runs outside the agent sandbox (D1). Uses an allowlist of commands in a config the agent cannot edit (D7). Before running, shows diffs of test and config files changed since the baseline SHA, and waits for owner confirmation.
 - Acceptance: verifier never runs from a hook. A task without a configured verifier gets UNKNOWN with reason NO_VERIFIER (D2).
+- Test-change warning: for each claim, the report lists the test and config files changed since the Baseline_SHA (the same path filter as the Dry_Run_Preview, untracked files included) as `tests_changed_since_baseline`. It is a warning field next to the verdict. It never changes the verdict, and `decide()` does not receive it. Reason: an agent can make a test pass by editing the test.
 
 **FR-3 Claim types.** Two evidence types ship:
 - T-test: a mapped test command passes or fails.
@@ -108,7 +109,9 @@ There is no "safe" or "pass" state.
 
 **FR-8 Minimal hook guard.** A PreToolUse hook on supported surfaces: block writes to `.toolmark/` and to the verifier config (explicit `exit 2`).
 
-**FR-9 One-page report.** Markdown (and one HTML file if cheap) with: verdict table, coverage table, termination statuses, baseline SHA, and the list of UNKNOWN reasons. It must work offline.
+**FR-9 One-page report.** A Markdown report and one self-contained HTML file (inline CSS, no scripts, no network, opens offline) with: verdict table, coverage table, termination statuses, baseline SHA, the list of UNKNOWN reasons, the test-change warning per claim, and an **Open items** list. Open items has one line per claim that is not PROVEN (verdict, reason, the evidence id or "no evidence exists", and a suggested next step such as "fix the failure" or "add a verifier"), written as plain text the owner can copy into an issue tracker. The report also has a one-line summary for a pull request description: `Open items before merge: N`, with the counts per verdict and the ledger head hash. The wording never says ready, safe or clear. The HTML shows each verdict as a chip that carries the verdict word and not only a color (NFR-8), a coverage bar that reads "N of M tasks", and a first line that says what could not be verified. `npm run demo` writes both files from bundled fixtures, so a judge can see the report without running Kiro.
+- Acceptance: both files carry the same facts from the same data; the HTML has no script tag and no external URL; `npm run demo` works on a clean clone with no install step.
+- Acceptance: with no Verifier_Config the report still renders and says "coverage 0 of N: no verifier configured" instead of failing.
 
 **FR-10 Probe matrix.** Run a 2x2 matrix: sandbox off/on x IDE/CLI. In CLI, test `--tui` and `--legacy-ui`. Record P1 to P7 plus P8 (TUI hooks). Probes write to workspace-relative paths. Results are stored in `docs/probes/` with proof (command output, screenshots).
 
@@ -123,6 +126,32 @@ There is no "safe" or "pass" state.
 **FR-14 Kiro Power.** Package Toolmark as a Kiro Power: steering, the hook guard config, the MCP config, and install instructions. Power format is checked in Kiro docs before building (not yet verified in this project).
 - Acceptance: a clean workspace can install the Power and gets the guard hook, the steering, and the MCP tools. Cut first if credits run short (see cut ladder).
 
+**FR-15 Surface probes: Web and Crew (one small run each).** Add one Kiro Web session and one Kiro Crew chat to the probe matrix, only to record which hooks and task events each surface exposes. The results feed the coverage table (FR-6) and the Kiro write-up.
+- Web: only if the account can use Kiro Web (the docs say a paid tier is required) and the repository is public on GitHub with no secrets. One short session with the probe hook committed in the repo; record which hook triggers fire. The hooks docs list five triggers for Web (Prompt Submit, Agent Stop, Session Start, Pre Tool Use, Post Tool Use) and no task or file triggers.
+- Crew: one chat, no bots, no workers, no schedules, no 24/7 mode, no sub-agents. Install it per the Crew docs, register the probe recorder as a Crew hook, run one prompt, record the events. The Crew hooks docs say task and file events are stored but do not fire; confirm or correct that by observation.
+- Limits: each run stops at 10 credits used or 10 minutes. If Web is not available on the account, or Crew is not installed within 30 minutes, record "not tried" with the reason and spend nothing more. Cut order: Crew first, then Web.
+- Acceptance: `docs/probes/` holds one note per surface with proof (output or screenshot) or an honest "not tried" note, and the coverage table gets one row per surface.
+
+**FR-16 Custom agent (read-only).** One custom agent, `toolmark-reviewer`, in `.kiro/agents/`. It can read the report and the ledger and explain them in plain language, list the Open items, and never say a claim is safe or ready. Its tools are read-only; shell and write tools are not listed. The file format is checked in the Kiro docs before building (not yet verified in this project).
+- Acceptance: the agent file exists and loads in the IDE or CLI (or a "not tried" note says why); it is invoked once on a sample report; the result and a screenshot go into `docs/kiro-journal.md`; a write attempt by this agent is denied by its permissions.
+
+**FR-17 `toolmark init` (suggest verifiers).** A command the owner starts by hand (never a hook). It reads `tasks.md` and `package.json` and prints a proposed Verifier_Config: (a) a T-file verifier for each file path written in backticks in a task's text; (b) a default test command taken from the `test` script; (c) a T-test verifier only for commands of the exact form `node --test <relative path inside the repo>` found in task text. Task text is writable by the agent, so every proposal is labelled "from tasks.md (agent-writable)" and nothing is run. The config is written to the default path outside the repository only after the owner types YES (no `--yes` flag; non-TTY input counts as not approved). An existing config is never overwritten.
+- Acceptance: a fixture `tasks.md` with five backticked paths gives five T-file proposals; a fixture with none gives zero and says why; an existing config stays unchanged; without YES nothing is written; no command is executed; the first report after init on the fixture project shows a coverage above zero.
+
+**FR-18 Advisory tick nudge.** A `PreToolUse` command hook with matcher `task_update` that, when a task is about to be marked completed, prints one line to stdout for the agent. Without a verifier: `Toolmark: task N has no verifier, so a tick will be UNKNOWN; tell the owner instead of claiming it is done.` With a verifier: `Toolmark: task N will be checked by the owner's verifier; do not claim it passes.` It reads the Verifier_Config read-only, always exits 0 and never blocks (never exit 2). Probe P9 comes first: record the `task_update` input fields (the completion status field) and whether the stdout reaches the agent in the IDE and in the CLI. The report states whether the nudge was active, because it can change agent behavior; the case study keeps runs with and without it apart.
+- Acceptance: P9 is recorded in `docs/probes/`; the hook never exits non-zero; it writes nothing and runs no verifier; the message contains no secret values.
+
+**FR-19 Hook recorder for the community.** Package the probe recorder (`scripts/probe-record.mjs` and a sample hook file) as a documented tool in the README and in `docs/field-guide.md`: how to install it in any workspace, which events it records, how to read the output, how to remove it. Privacy: it records full hook payloads, including prompts and tool inputs, so the docs say to delete `.toolmark-probe/` after use and never commit it; the folder is in `.gitignore`.
+- Acceptance: the README section exists with the privacy warning; the recorder is copied into a clean temporary workspace and records one event; `.toolmark-probe/` is ignored by git.
+
+**FR-20 Audit mode (stretch).** `toolmark audit` reads the git history of `tasks.md` in a repository that never had Toolmark hooks. For each commit where a task changed to `[x]` it records a historical claim (tick source `git_history`, baseline = the parent commit). Evidence is read-only: whether each file path written in backticks in the task text exists in that commit's tree. A missing path gives CONTRADICTED. A present path, or no path, gives UNKNOWN (CAPTURE_INCOMPLETE, because nothing was captured at the time, or NO_VERIFIER); audit never gives PROVEN. No test runs unless the owner approves it through the same preview and YES gate. The summary counts ticks per verdict and per reason, so a repository can see how many of its ticks were checkable.
+- Acceptance: on a fixture git repository with six ticks in three commits, two of them naming a file that is missing in that commit, audit reports two CONTRADICTED and four UNKNOWN with reasons; it writes only under `.toolmark/`; no network; no command runs without YES.
+- Time box: one day. If it is not finished, ship what works and label it partial.
+
+**FR-21 Fail-before/pass-after (stretch).** For a T-test claim, after the normal preview and YES, also run the same allowlisted command in a temporary git worktree of the Baseline_SHA, outside the repository, with the current versions of the test files from the preview copied in and dependency folders linked from the main tree. The result `before_after` is `fail_to_pass` (fails at the baseline, passes now), `pass_to_pass` (passes at both: the test may not exercise the change) or `not_run` (worktree, linking or run failed). It is an annotation shown next to the verdict, like the test-change warning. It never changes the verdict, and `decide()` does not receive it.
+- Acceptance: on a fixture, a new function with a new test gives `fail_to_pass`, and a test that always passes gives `pass_to_pass`; the worktree is removed even when the run fails; the allowlist, timeout and YES gate apply; nothing outside the temporary directory is written.
+- Time box: one day. If it is not finished, ship what works and label it partial.
+
 ### 6.2 Optional (P1). Build only if credits used are under 500 and Check B has passed
 - Side-effect Journal: snapshots before and after shell and MCP calls, targeted undo with human approval. Evidence: checkpoints do not cover bash or MCP (E4), destructive deletes reported (issue #4347, snippet only).
 - Spec Gate: deterministic verifiability lint, rules justified by real failures, gated by Check A and under 35% of credits.
@@ -135,8 +164,9 @@ Everything in section 4 non-goals. Ideas I-01 to I-31 in `docs/TODO.md` stay par
 | Priority | Items | Why |
 |---|---|---|
 | MUST (the spine of the demo) | FR-1, FR-2, FR-3, FR-4, FR-7, FR-9 (Markdown), FR-10 (probes, scripted), FR-11 (journal and proofs) | Without these there is no product and no honest write-up |
-| SHOULD | FR-5, FR-6, FR-8, FR-12 | Coverage and PBT carry the "Unknown is not Safe" story and the Kiro-features score |
-| COULD (cut first) | FR-13, FR-14, HTML report | Kiro-feature breadth; cut in this order: FR-14, FR-13, HTML |
+| SHOULD | FR-5, FR-6, FR-8, FR-12, FR-9 (HTML report, Open items, test-change warning), FR-15 (Web and Crew probes), FR-16 (custom agent), FR-17 (init), FR-18 (tick nudge), FR-19 (hook recorder docs) | Coverage and PBT carry the "Unknown is not Safe" story and the Kiro-features score; the report, Open items, init and surface breadth serve Potential Impact, Design, Presentation and Technological Implementation |
+| STRETCH (starts after the T2 demo is ready; time-boxed; ships partial with an honest label) | FR-20 (audit mode), FR-21 (fail-before/pass-after) | The strongest ideas for Innovation and Impact. Both are read-only or annotations, so they cannot change the core verdicts |
+| COULD (cut first) | FR-13, FR-14 | Kiro-feature breadth; cut in this order: FR-14, FR-13 |
 
 Open design question for `design.md` (not scope): how a task maps to a verifier. Candidate: an owner-edited config outside `.kiro/` with a default test command plus per-task entries; T-file paths from the task text or the same config. Decide with fixtures in T1.
 
@@ -170,15 +200,20 @@ D1 verifier owner-side, outside the sandbox. D2 no verifier means UNKNOWN (NO_VE
 
 ## 10. Demo and success metrics
 
-Demo script (under 3 minutes): (0) opening line: "A sandbox limits the agent. But when a limited agent says 'all tests pass', who checks?"; (1) an agent says all tasks are done; (2) Toolmark report shows verdicts; (3) a CONTRADICTED task from a real recorded fixture (from the owner's Clawback Hour incident); (4) coverage table shows what Toolmark could not see; (5) one-line closing: "A completion claim is not evidence."
+Demo script (under 3 minutes): (0) opening line: "A sandbox limits the agent. But when a limited agent says 'all tests pass', who checks?"; (1) an agent says all tasks are done; (2) the Toolmark report shows verdicts and the Open items list; (3) a CONTRADICTED task from a real recorded fixture (from the owner's earlier incident); (4) the coverage table shows what Toolmark could not see; (5) the same report on this project's own later tasks, captured by Toolmark itself, numbers as they are; (6) one-line closing: "A completion claim is not evidence."
 
 | Metric | Target |
 |---|---|
 | Verdict fixtures passing | All 4 verdicts and all 3 UNKNOWN reasons covered |
 | Probe matrix | 4 cells recorded with proof, P1 to P8 |
 | Kiro surface (for the write-up) | Evidence for custom agent, hooks, specs, steering, MCP, PBT, Power, IDE vs CLI. Bonus: blog post and social post |
+| Own-build evidence | From the second spec on, ticks in this repo are captured by Toolmark itself; the report on those tasks is shown with its numbers as they are, UNKNOWN included |
+| Case study | 2 to 3 real spec runs: number of claims and the count per verdict, with limits stated; one example set, not a statistic |
+| Field guide | `docs/field-guide.md`: observed hook behavior on the tested surfaces (ticks come from task_update, exit code 0 can hide a block, hooks fire for sub-agent tool calls, parallel calls), each with a proof file; plus one public blog post (Bonus Blog Prize) |
+| Spec vs vibe example | One small function built from a spec task and one built from a single plain prompt in a temp folder outside the repo; compare credits, first-try test result and number of fixes; labelled as one example |
+| AI development log | `docs/ai-strategy-log.md`: issues found in Kiro-generated requirements, design and tasks during human review, each with the fix and the evidence, and what Kiro did well (at least 5 entries) |
 | Demo | Under 3 minutes, uses recorded or synthetic data. No re-run of long agent sessions |
-| Credits | Start 780. Stop-stretch when 240 remain, feature freeze when 120 remain, last 120 reserved for video, write-up, fixes |
+| Credits | Start 780, tracked per task. Review points at 240 and 120 remaining: the owner decides whether to buy more. Nothing is cut for credits |
 | Submission | Public repo, OSI license (MIT unless the Rules say otherwise), Kiro write-up, video |
 
 Ratings are estimates and not guarantees. Assistant estimate: about 7/10 (range 6.5 to 7.5).
@@ -188,13 +223,14 @@ Ratings are estimates and not guarantees. Assistant estimate: about 7/10 (range 
 | Tier | Window | Content | Exit |
 |---|---|---|---|
 | T1 Foundation and probes | Nov 23-25 | Finish S1, bring in docs, probes P1 to P8 (scripts), fixtures, specs for FR-1 to FR-4 | Check A, Nov 26 |
-| T2 Claim Check core | Nov 26-28 | FR-1 to FR-4, FR-7, start FR-12 | Demo-ready Nov 28 |
-| T3 Coverage, report, guard, MCP | Nov 29-Dec 1 | FR-5, FR-6, FR-8, FR-9, FR-12, FR-13 | Check C |
-| T4 Submission | Dec 1-3 | FR-14 (Power), video, README, write-up, blog and social post, license, final GO/NO-GO | Submit Dec 3 |
+| T2 Claim Check core | Nov 24-28 | FR-1 to FR-4, FR-7, FR-12 (the toolmark-core spec); we are ahead of schedule, so it starts now | Demo-ready Nov 28 |
+| T3 Coverage, report, guard, MCP | Nov 28-Dec 1 | FR-5, FR-6, FR-9 (Markdown, HTML, Open items, test-change warning), FR-8 and FR-18 (guard and tick nudge, after probe P9), FR-17 (init), FR-13, FR-15, FR-16, FR-19 | Check C |
+| T3b Stretch | Nov 30-Dec 2 | FR-20 (audit mode, one-day box), FR-21 (fail-before/pass-after, one-day box); each ships partial with an honest label if its box runs out | Owner decides at the Dec 1 check |
+| T4 Submission | Dec 1-3 | FR-14 (Power), field guide, case study, AI development log, video, README, write-up, blog and social post, license, final GO/NO-GO | Submit Dec 3 |
 
-Credit plan from 780: reserve 120; working 660 = T1 about 100, T2 about 230, T3 about 165, T4 about 100, buffer about 65. Allocations, not predictions; measure the first five tasks and re-plan.
+Credit plan from 780: allocations, not predictions. The 120 reserve is a review point, not a freeze. If the balance is not enough, the owner buys more. Measure the first five tasks and re-plan.
 Non-code work starts early to avoid a last-day crunch: Kiro journal and friction log entries after every task; write-up skeleton by Nov 28; blog draft by Dec 1.
-Cut rule: if the T2 demo is not ready by Nov 28, drop FR-9 detail and simplify the report. FR-8 stays. Cut ladder for the Kiro surface: FR-14 first, then FR-13; FR-12 (PBT) stays because it is local and free.
+Cut rule (TIME only, never credits; the owner decides at the Nov 26, Nov 28 and Dec 1 checks): if a deadline cannot be met, simplify the report and keep the Markdown report; FR-8 stays. Cut ladder, first cut first: FR-21, FR-20, FR-14, FR-13, FR-15 (Crew, then Web), FR-16, FR-18, the test-change warning, the HTML report detail. FR-12 (PBT) stays because it is local and free. Stretch items that run out of their time box ship partial with an honest label, never silently.
 
 ## 12. Risks
 
@@ -202,7 +238,9 @@ Cut rule: if the T2 demo is not ready by Nov 28, drop FR-9 detail and simplify t
 |---|---|---|---|
 | Probes show sub-agent hooks do not fire | Medium | Coverage gaps larger | Report them as coverage findings. Fall back to diffing `tasks.md` (D3) |
 | Time, 11 days left on Nov 22 | High | Cut scope | Priorities (6.4) and cut rule |
-| Credits run out | Medium | Stop work | Guard thresholds, one task at a time |
+| Scope growth after v1.7 and v1.8 | Medium | Time and credits | Cut ladder in section 11; nothing new without a PRD version |
+| Too much to finish in the days left | High | Unfinished or weak items lower the score | Order of work and time boxes (section 11); stretch items ship partial with an honest label; the owner decides at the Nov 26, Nov 28 and Dec 1 checks |
+| Credits run out | Medium | Work pauses | The owner buys more credits; review points at 240 and 120; one task at a time |
 | Overlap with existing tools | High | Weaker novelty | Positioning in section 3, no "first" claims |
 | Rules unverified (403) | Medium | Compliance | Gates in section 13 |
 | Developer-tool demo is less visual | Medium | Presentation score | Strong one-page report, clear 3-minute story |
@@ -211,8 +249,9 @@ Cut rule: if the T2 demo is not ready by Nov 28, drop FR-9 detail and simplify t
 ## 13. Compliance gates (before public push or spending credits on specs)
 1. Rules read (see `docs/rules-summary.md`, owner paste Nov 19). RESOLVED: multiple submissions allowed if substantially different; categories are Resurrection, Frankenstein, Skeleton Crew, Costume Contest; Crew bonus needs a separate new Crew app + public repo. STILL OPEN: Judging Criteria and Prizes sections (the paste stopped before them); judging weights stay unverified.
 1b. Submission checklist from the Rules: public GitHub repo with detectable OSI license in About; `/.kiro` at root and NOT in `.gitignore`; video under 3 minutes on YouTube; Kiro write-up covering IDE/CLI/Web/Crew, custom agents, hooks, specs vs vibe, steering, MCP, PBT, powers; disclose any pre-existing code or work.
-1c. Credits: the owner received the 4,000-credit allotment; about 3,800 are used; the owner reports 800 remaining (arithmetic does not match: 4,000 - 3,800 = 200; confirm the real balance on the usage page). The allotment is one-time, so 800 is all there is: treat it as the true ceiling, not a target.
+1c. Credits: the owner received the 4,000-credit allotment; the balance on Nov 22 was 780. The owner will buy more credits if needed. Record the real balance in `docs/credit-log.md` at each review point.
 1d. Ghost of Kiroween Past bonus: not eligible (owner did not register in 2025).
+1e. Judging criteria (Devpost email, Nov 23, owner paste): five equally weighted criteria: Potential Impact, Technological Implementation, Design, Innovation/Idea, Presentation. Still unread: what Stage One checks and the full criteria text in the Rules. See `docs/rules-summary.md`.
 2. Real credit balance and overage setting confirmed.
 3. Name search for "Toolmark" done.
 4. New work only: repo started on or after Oct 30, 2026. No code copied from Clawback Hour. Disclose its existence if the Rules require.
@@ -225,6 +264,9 @@ Any change to sections 6 to 8 needs the owner's explicit "lock ok" and a new PRD
 
 | Version | Date | Change |
 |---|---|---|
+| 1.9 | Nov 24, 2026 | Owner request: added FR-17 (init suggests verifiers), FR-18 (advisory tick nudge, after probe P9), FR-19 (hook recorder as a community tool), FR-20 (audit mode, stretch), FR-21 (fail-before/pass-after, stretch), the AI development log, stage gates and time boxes; credits are not a reason to cut (the owner buys more if needed), time is; the cut ladder now applies to time only |
+| 1.8 | Nov 24, 2026 | Owner request ("add what we discussed that raises Potential Impact and Innovation"): headline changed to match the product (claim vs evidence; supply-chain wording removed); test-change warning (FR-2, FR-9); Open items list, pull-request summary line and zero-config report (FR-9); FR-16 read-only custom agent; own-build, case-study, field-guide and spec-vs-vibe items in section 10; cut ladder and risks updated; ticket-system integration and other-agent support added to non-goals. Credits ceiling unchanged |
+| 1.7 | Nov 24, 2026 | Owner request after the Devpost judging email: HTML report moved from COULD to SHOULD (FR-9) and npm run demo added; FR-15 added (one small Web run and one small Crew run, capped) |
 | 1.6 | Nov 22, 2026 | No new features. Schedule moved to the owner PC clock (Nov 22); budget made consistent (780 start, thresholds by remaining); priorities MUST/SHOULD/COULD added (6.4); verifier-mapping question recorded |
 | 1.5 | Nov 19, 2026 | Owner request ("MCP, PBT, Power: add to PRD"): added FR-12 PBT, FR-13 read-only MCP, FR-14 Power; tiers and cut ladder updated. Purpose: Rules require the write-up to show these Kiro features. Credits ceiling stays 800 |
 | 1.4 | Nov 19, 2026 | Section 13 compliance gates updated from the official Rules paste. No scope change |

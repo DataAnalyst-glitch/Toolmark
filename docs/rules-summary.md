@@ -42,3 +42,17 @@ Projects must be newly created after the Submission Period start. Standard frame
 | Best Kiro Crew App | A separate Kiro Crew app created during the period, public GitHub repo URL, feature write-up |
 | Best Ghost of Kiroween Past | NOT eligible: owner did not register in 2025 |
 | Best Startup / Best Student | Founder or enrollment proof (LinkedIn etc.). Not applicable unless the owner qualifies |
+## Judging criteria (Devpost email to participants, pasted by the owner)
+Projects that pass Stage One are scored on five equally weighted criteria:
+1. Potential Impact: a real problem for a real audience.
+2. Technological Implementation: how well Kiro is used; a thoughtful AI development strategy.
+3. Design: a complete, polished product, not only a proof of concept.
+4. Innovation/Idea: creative and new.
+5. Presentation: the video shows the project working end to end, with a clear pitch.
+Not yet read: what Stage One checks, and the full criteria text in the Official Rules.
+
+What three named judges said they look for (paraphrased from the email):
+- Show how specs, steering and hooks were used, not only the result. It is a plus if Kiro surprised you.
+- Simple, focused solutions to a real problem; a clean interface and an intuitive experience.
+- Technological implementation and presentation matter; show breadth across Kiro surfaces and capabilities; a strong demo video that states the problem and shows a working solution.
+The email also says credit requests may be slower around the US Thanksgiving holiday.
