@@ -21,7 +21,7 @@ Environment: Windows, Kiro IDE (version not recorded), kiro-cli 3.3.0, node v24.
 8. Outside-sandbox contrast for the network call: see `contrast-net-outside-sandbox.txt`.
 
 ## Not tested
-P3, P4, P5 (task hooks and blocking), spec sub-agents, custom agents, COMMON_DEPENDENCIES (needs Windows admin setup), MCP wrapping. P7 (read truncation) is skipped: it only serves an idea outside the PRD.
+Custom agents, COMMON_DEPENDENCIES (needs Windows admin setup), MCP wrapping. P3 and P5 were tested in cell 6; P4, P7 and P9 in cells 7 to 9.
 
 ## What this means for Toolmark
 - Capture sources available on the IDE and the default CLI TUI: PostToolUse (with result), PostFileSave and PostFileCreate (file path), UserPromptSubmit (prompt text for D6).
@@ -37,5 +37,27 @@ Evidence: `cell6-ide-spec-tasks.*`. A throwaway spec with three tiny tasks; Task
 - The agent reported it had not checked the file and ran no tests, yet `task_success` was true and the box was ticked. That is a completion claim without evidence.
 - P1 for spec sub-agents: YES, hooks fired for the `spec-task-execution` sub-agent's tool calls.
 - P5: with the marker `.toolmark-probe/block-pre`, a `PreTaskExec` hook that exits 2 stopped Task 2 before the sub-agent started (no sub-agent call, no file written). The task status had already changed to in progress (`[~]`) and stayed. What Kiro displayed in the chat was not captured.
-- P4 (non-zero `PostTaskExec` or `Stop` makes the agent act again): not tested yet. FR-10 requires it, and the collector design exits 1 when it cannot write the ledger, so it is scheduled together with P7 and P9 in one probe session before core task 15 (collector).
-- P7 (read truncation): not tested yet; FR-10 lists it. Scheduled with P4 and P9 before core task 15. The idea it serves (I-29) stays outside the PRD.
+- P4 and P7: tested on Nov 24, see "Cells 7 to 9" below.
+
+## Cells 7 to 9: P4, P7, P9 (Nov 24, 2026)
+Scratch workspace `Documents\toolmark-p479`, kit in `scripts/p479/`, sandbox off, Kiro CLI V3. Evidence: `cell7-p479-ide.events.jsonl` (IDE: spec Task 2 from 06:13, big.txt read from 06:21) and `cell9-p479-cli.events.jsonl` (CLI). The hook stores prompt length, not prompt text. Est. credits: IDE Task 1 run 0.62 (hooks not loaded, no events), IDE Task 2 0.64, IDE read not captured, CLI 0.28. There is no cell 8: both IDE runs were saved in one file.
+
+| Probe | IDE | CLI |
+|---|---|---|
+| P4 `PostTaskExec` exit 1 | The task stayed completed; the agent did not mention it; no further tool calls | Not tested (spec task run in the IDE only) |
+| P4 `Stop` exit 1 | The stderr line reached the agent and it replied again ("A Stop hook reported a deliberate failure ... so I took no action"); no tool calls; no second `Stop` event | Same: one extra reply, no tool calls |
+| P7 one `read_file` of a 6000-line file | Response cut at the 30000-character limit (line 577 of 6000); the tool added "This read hit the 30000-character limit. To continue, use offset 576." | Same limit, same note |
+| P9 `PreToolUse` stdout at exit 0 | The hook printed a line asking for a code word (MARIGOLD on `task_update` completed, LANTERN on `read_file`) 5 times, including for the spec sub-agent; no code word appeared in any reply | Printed once for `read_file`; LANTERN did not appear |
+
+Other observations:
+- A hook file written by a script before the folder was opened was listed as "(disabled)" in the Agent Hooks panel; the hook detail showed "Hook enabled" on. Task 1 ran with no events. After "Developer: Reload Window" all six hooks ran and the label went away. The docs say hooks activate when a session starts and `enabled` defaults to true.
+- "Start task" did not fire `UserPromptSubmit` (cells 6 and 7). A typed prompt did (prompt length 172 in both surfaces).
+- Order at the tick: `PreToolUse task_update` (completed), then `PostTaskExec`, then `PostToolUse task_update`.
+- The `task_update` input is `{tasksFilePath, taskId, status, error}`; `status` is `in_progress` or `completed` (cells 6 and 7).
+
+What this means for Toolmark:
+- P9: no sign that `PreToolUse` stdout at exit 0 reaches the agent on either surface. Whether the agent saw the line and ignored it was not determined. FR-18 as written has no observed effect (owner decision pending).
+- P4: a collector that exits 1 gives the agent one more turn and its stderr text. The message must be neutral, address the owner, and contain no instruction for the agent.
+- P7: an agent's "I read the output" covers at most 30000 characters per read; the owner-side verifier uses the exit code instead.
+- Setup (FR-14, FR-17): tell the user to reload the window and check the Agent Hooks panel after the hook file is written; the smoke check should say so when no events were recorded.
+- OWNER_DECISION prompt matching only sees typed prompts, not "Start task" clicks.
