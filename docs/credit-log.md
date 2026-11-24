@@ -11,3 +11,4 @@
 | Nov 23 2026 | core task 1 | T2 | n/a | n/a | n/a | n/a | spec toolmark-core |
 | Nov 24 2026 | core task 2 | T2 | 1.5 | n/a | n/a | n/a | spec toolmark-core |
 | Nov 24 2026 | core task 3 | T2 | 2.9 | n/a | n/a | n/a | spec toolmark-core |
+| Nov 24 2026 | core task 4 | T2 | 2.0 | n/a | n/a | n/a | spec toolmark-core |

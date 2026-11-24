@@ -55,6 +55,25 @@
         "chatSessionId": "sess_7ddf9c8a-f5b4-418a-883b-c1f21f7f6e0a",
         "timestamp": 1795484082666
       }
+    ],
+    "4.1 Implement `parseTasks(text)` and `printTasks(tasks)`": [
+      {
+        "executionId": "257e7364-18c2-495a-a26d-8a5981759deb",
+        "chatSessionId": "sess_eb961a11-2e9a-43aa-b27b-5b841d83ecbc",
+        "timestamp": 1795484778437
+      },
+      {
+        "executionId": "257e7364-18c2-495a-a26d-8a5981759deb",
+        "chatSessionId": "sess_eb961a11-2e9a-43aa-b27b-5b841d83ecbc",
+        "timestamp": 1795484824088
+      }
+    ],
+    "4.2 Write property test for the task list round trip": [
+      {
+        "executionId": "257e7364-18c2-495a-a26d-8a5981759deb",
+        "chatSessionId": "sess_eb961a11-2e9a-43aa-b27b-5b841d83ecbc",
+        "timestamp": 1795484824825
+      }
     ]
   }
 }

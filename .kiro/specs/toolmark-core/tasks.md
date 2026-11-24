@@ -38,8 +38,8 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
     - Design section: Correctness Properties
     - Check: `node --test test/redact.test.mjs`
 
-- [ ] 4. Implement `src/tasks.mjs`
-  - [ ] 4.1 Implement `parseTasks(text)` and `printTasks(tasks)`
+- [~] 4. Implement `src/tasks.mjs`
+  - [x] 4.1 Implement `parseTasks(text)` and `printTasks(tasks)`
     - Use the line regex and nesting rule from design "Task line format"
     - Return `[]` when no task line is found
     - Example tests in `test/tasks.test.mjs`, including a 200-task parse under 2 seconds
@@ -47,7 +47,7 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
     - Check: `node --test test/tasks.test.mjs`
     - _Requirements: 3.8, 3.9, 3.11_
 
-  - [ ] 4.2 Write property test for the task list round trip
+  - [-] 4.2 Write property test for the task list round trip
     - **Property 1: Task list round trip**
     - **Validates: Requirements 3.11**
     - Design section: Correctness Properties
