@@ -20,6 +20,10 @@ J11 test: after seeing the project, can a judge tell another judge what it is in
 - The check is possible because Kiro hooks expose the tick (`task_update`), `PostTaskExec`, prompts and `Stop` (docs/probes/README.md).
 - `task_success` means the task run finished. It is not a statement that the work was tested (cell 6).
 
+## Judge journey (definition of done; the Dec 3 GO/NO-GO test)
+A judge opens one link, sees a report where a ticked Kiro task is CONTRADICTED with its reason, then runs `npm run demo` and gets the same report in 60 seconds.
+GO only if a person who has not seen the project can do this from the README alone.
+
 ## What makes Toolmark specific
 - Evidence is captured live, at the moment of the tick, by Kiro hooks (`task_update`, `PostTaskExec`, `Stop`), into a hash-chained ledger.
 - The claim is the spec task tick itself, not free text.

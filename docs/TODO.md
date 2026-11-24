@@ -78,6 +78,9 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] Dec 2: numbers card, every number linked to a repo file (P7)
 - [ ] Report spec: include D5 contrast test and P9 PR template; add a `fileMatch` steering file with the report wording rules
 - [ ] Dec 2: docs/claims.md with smoke test (P8)
+- [ ] Report spec (FR-6): the coverage table lists every Kiro surface (IDE, CLI, sub-agent, Web, Crew); surfaces not probed show "Not tested in this project", and the report says a listed row is not a claim of support
+- [ ] Dec 1, P6 prep: probe whether unticking and re-ticking a task in Kiro gives a new claim, so the demo can show CONTRADICTED, owner fix, re-verify, PROVEN. If it does not work, the video does not show a retest; a retest option in verify would be a new feature and needs the owner's decision
+- [ ] Dec 3: run the judge journey test in docs/write-up-notes.md (GO/NO-GO)
 - [ ] J11 one-sentence identity: the hook and identity lines in docs/write-up-notes.md appear with the same words in the video (first 10 s), README line 1 and the Devpost tagline
 - [ ] T4: docs/submission-checklist.md (S1), docs/video-script.md (P1), docs/kiro-usage.md (T1), README top and adopt-in-5-minutes (D2, I2), Kiro-surprised-us section (T2)
 - [ ] Dec 2-3: video with split screen (P2) and the cell 6 moment (P3), English captions; blog post and social post (I3)
