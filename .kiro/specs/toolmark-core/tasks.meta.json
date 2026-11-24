@@ -12,6 +12,18 @@
         "chatSessionId": "sess_c8adce7f-bf7c-4495-a58f-c057eaf665d8",
         "timestamp": 1795386162160
       }
+    ],
+    "2. Implement `src/canon.mjs` (canonical JSON and SHA-256)": [
+      {
+        "executionId": "5b81f982-84b3-408a-85d0-cc1394cad72f",
+        "chatSessionId": "sess_2a778257-d2b5-4e7c-9a45-3b3c654e3ccf",
+        "timestamp": 1795483546413
+      },
+      {
+        "executionId": "5b81f982-84b3-408a-85d0-cc1394cad72f",
+        "chatSessionId": "sess_2a778257-d2b5-4e7c-9a45-3b3c654e3ccf",
+        "timestamp": 1795483595681
+      }
     ]
   }
 }

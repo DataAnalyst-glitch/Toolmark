@@ -15,7 +15,7 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
   - Check: `node -e "const p=JSON.parse(require('fs').readFileSync('package.json','utf8'));process.exit(p.dependencies?1:0)"`
   - _Requirements: 1.1, 1.2, 1.3_
 
-- [ ] 2. Implement `src/canon.mjs` (canonical JSON and SHA-256)
+- [x] 2. Implement `src/canon.mjs` (canonical JSON and SHA-256)
   - `canonicalize(value)`: keys sorted recursively, no whitespace, reject `undefined` and non-finite numbers
   - `sha256Hex(string)` using `node:crypto`
   - Write example tests in `test/canon.test.mjs` (key order, nested, rejection cases)
