@@ -114,3 +114,50 @@ test("bad sha and non-repo give null", () => {
     rmSync(plain, { recursive: true, force: true });
   }
 });
+
+test("fingerprint: commit with no content change keeps it", () => {
+  const root = makeRepo();
+  try {
+    put(root, "a.txt", "a2\n");
+    const f0 = fingerprint(root);
+    git(root, "add", "-A");
+    git(root, "commit", "-q", "-m", "same content");
+    assert.equal(fingerprint(root), f0);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+test("fingerprint: tasks.meta.json changes (untracked or tracked) are ignored", () => {
+  const root = makeRepo();
+  try {
+    const f0 = fingerprint(root);
+    put(root, ".kiro/specs/x/tasks.meta.json", '{"a":1}\n');
+    assert.equal(fingerprint(root), f0);
+    git(root, "add", "-A");
+    git(root, "commit", "-q", "-m", "meta");
+    put(root, ".kiro/specs/x/tasks.meta.json", '{"a":2}\n');
+    assert.equal(fingerprint(root), f0);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+test("fingerprint: tracked content change differs", () => {
+  const root = makeRepo();
+  try {
+    const f0 = fingerprint(root);
+    put(root, "b.txt", "b2\n");
+    assert.notEqual(fingerprint(root), f0);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+test("fingerprint: new untracked file differs", () => {
+  const root = makeRepo();
+  try {
+    const f0 = fingerprint(root);
+    put(root, "new.txt", "n\n");
+    assert.notEqual(fingerprint(root), f0);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

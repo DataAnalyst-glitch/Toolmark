@@ -31,7 +31,7 @@ function excluded(p) {
     p === ".toolmark" ||
     p.startsWith(".toolmark/") ||
     /^\.kiro\/specs\/[^/]+\/tasks\.md$/.test(p) ||
-    /^\.kiro\/specs\/.*\/tasks\.md$/.test(p)
+    /^\.kiro\/specs\/[^/]+\/tasks\.meta\.json$/.test(p)
   );
 }
 
@@ -75,17 +75,19 @@ function fileHash(root, rel) {
   }
 }
 
-/** Working-tree fingerprint, or null when git fails. */
+/**
+ * Content-based working-tree fingerprint, independent of HEAD. Hashes
+ * [path, sha256-or-null] for tracked + untracked files (excluded() applied).
+ * A tracked file deleted from disk keeps hash null. Null when git fails.
+ */
 export function fingerprint(root) {
-  const head = headSha(root);
-  if (head === null) return null;
-  const diff = git(root, ["diff", "--name-only", "--no-renames", "-z", "HEAD", "--"]);
-  if (diff === null) return null;
+  const tracked = git(root, ["ls-files", "-z"]);
+  if (tracked === null) return null;
   const untracked = untrackedFiles(root);
   if (untracked === null) return null;
-  const paths = [...new Set([...splitZ(diff).map(norm), ...untracked])]
+  const paths = [...new Set([...splitZ(tracked).map(norm), ...untracked])]
     .filter((p) => !excluded(p))
     .sort();
   const files = paths.map((p) => [p, fileHash(root, p)]);
-  return sha256Hex(canonicalize({ head, files }));
+  return sha256Hex(canonicalize({ files }));
 }

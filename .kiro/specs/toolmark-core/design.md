@@ -97,10 +97,10 @@ ChainResult = { intact: boolean, count: number, firstBrokenSeq: number|null, hea
 
 ### Tree_Match (decision 1)
 
-`fingerprint(root)` = `sha256Hex(canonicalize({ head, files }))` where:
-- `head` is `git rev-parse HEAD`.
-- `files` is the sorted list of `[path, sha256 of file bytes]` for every path in `git diff --name-only -z HEAD` (tracked changes, including deleted as `null`) plus `git ls-files --others --exclude-standard -z` (untracked, D5).
-- Excluded paths: `.toolmark/` and every `tasks.md` under `.kiro/specs/` (ticking changes them, and they are not part of the evidence).
+`fingerprint(root)` = `sha256Hex(canonicalize({ files }))`. It is content-based and independent of commits: HEAD is not part of the hash, so committing the same content leaves it unchanged.
+- `files` is the sorted, deduplicated list of `[path, sha256 of file bytes]` over every tracked path (`git ls-files -z`) plus every untracked path (`git ls-files --others --exclude-standard -z`, D5). Paths are normalized to `/`. A tracked file deleted from disk keeps the hash `null`.
+- Excluded paths: `.toolmark/`, `.kiro/specs/*/tasks.md` (ticking changes it) and `.kiro/specs/*/tasks.meta.json` (Kiro writes it on status change). Neither is part of the evidence.
+- Any git failure gives `null`. git runs with `shell: false`.
 
 The collector appends a `tree_snapshot` entry with this fingerprint on every `Stop` event. The Claim stores no fingerprint. `treeMatch(claim, entries, currentFp)` is true only if `currentFp` is non-null and equals the fingerprint of the most recent `tree_snapshot` entry whose `seq` is greater than `claim.seqAtTick`, and that fingerprint is non-null. If no such entry exists, `treeMatch` is false. `currentFp` is computed by `cli verify` just before the run. It uses only local git and file reads, so it is deterministic and needs no network.
 
