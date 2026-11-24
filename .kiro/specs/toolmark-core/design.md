@@ -169,7 +169,7 @@ File: `.toolmark/ledger.jsonl`, one canonical JSON object per line, UTF-8, `\n` 
 
 ### Sequencing under parallel hooks (decision 4)
 
-Probes showed parallel tool calls interleave, so hook processes can start at the same time. One lock protects "read last line, compute seq and prev, append" so the Event_Sequence_Number and the chain position are the same number.
+Probes showed parallel tool calls interleave, so hook processes can start at the same time. One lock protects "read last line, compute seq and prev, append" so the Event_Sequence_Number and the chain position are the same number. The collector also holds a separate `.toolmark/tasks.lock` around the whole read-tasks.md, diff and append step for a tasks.md, always taken before `ledger.lock`, so two hooks for the same tick produce one claim and one claim_source.
 
 `appendEntry(dir, type, payload)`:
 1. `withLock(ledger.lock)`: `fs.openSync(lockPath, "wx")` (exclusive create, atomic on NTFS and POSIX). On `EEXIST`, retry every 25 ms for up to 3 s. A lock file older than 10 s is treated as stale: it is deleted once and acquisition is retried.

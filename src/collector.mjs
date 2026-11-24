@@ -7,6 +7,7 @@ import { appendEntry, readLines } from "./append.mjs";
 import { sha256Hex } from "./canon.mjs";
 import { buildClaim, diffTicks } from "./extract.mjs";
 import { parseEntry } from "./ledger.mjs";
+import { withLock } from "./lock.mjs";
 import { parseTasks } from "./tasks.mjs";
 import { fingerprint, headSha } from "./tree.mjs";
 
@@ -84,6 +85,13 @@ const leadingId = (ref) => (typeof ref === "string" ? (ref.match(/^\d+(?:\.\d+)*
  * Appends claim, claim_source, tasks_snapshot, capture_error entries as needed.
  */
 function processTasksFile(ev, dir, file, hookSeq, source, env, lockOpts) {
+  // One lock around read, diff and append so two hooks for the same tick cannot both see the old snapshot.
+  // Order is always tasks.lock then ledger.lock (taken inside appendEntry).
+  mkdirSync(join(dir, ".toolmark"), { recursive: true });
+  withLock(join(dir, ".toolmark", "tasks.lock"), () => processTasksFileLocked(ev, dir, file, hookSeq, source, env, lockOpts), lockOpts);
+}
+
+function processTasksFileLocked(ev, dir, file, hookSeq, source, env, lockOpts) {
   let text = null;
   try {
     text = readFileSync(file.abs, "utf8");

@@ -196,3 +196,43 @@ test("held lock gives exit 1, a gaps record and a stderr message without payload
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("PostTaskExec and task_update for the same tick in parallel give one claim and one claim_source (10 runs)", async () => {
+  for (let i = 0; i < 10; i++) {
+    const dir = makeRepo("- [ ] 1. A\n- [ ] 2. B\n");
+    try {
+      // baseline snapshot from an in_progress update
+      const base = { hook_event_name: "PostToolUse", tool_name: "task_update", tool_input: { taskId: "1. A", status: "in_progress" } };
+      assert.equal(handleEvent(JSON.stringify(base), dir).exitCode, 0);
+      writeFileSync(tasksPath(dir), "- [x] 1. A\n- [ ] 2. B\n");
+      const exec = { hook_event_name: "PostTaskExec", spec_name: "probe-spec", task_name: "1. A", task_success: true };
+      const upd = { hook_event_name: "PostToolUse", tool_name: "task_update", tool_input: { taskId: "1. A", status: "completed" } };
+      const results = await Promise.all([runCollector(dir, JSON.stringify(exec)), runCollector(dir, JSON.stringify(upd))]);
+      assert.deepEqual(results.map((r) => r.code), [0, 0], `run ${i}: ${results.map((r) => r.err).join("|")}`);
+      const e = entriesOf(dir);
+      assert.equal(e.filter((x) => x.type === "claim").length, 1, `run ${i}: claims`);
+      assert.equal(e.filter((x) => x.type === "claim_source").length, 1, `run ${i}: claim_source`);
+      assert.equal(verifyChain(readLines(dir)).intact, true);
+      assert.ok(!existsSync(join(dir, ".toolmark", "gaps.jsonl")));
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+});
+
+test("held tasks.lock gives exit 1, a gaps record and a neutral stderr message", async () => {
+  const dir = makeRepo("- [ ] 1. A\n");
+  try {
+    mkdirSync(join(dir, ".toolmark"), { recursive: true });
+    writeFileSync(join(dir, ".toolmark", "tasks.lock"), "");
+    const ev = { hook_event_name: "PostTaskExec", spec_name: "probe-spec", task_name: "1. A" };
+    const r = await runCollector(dir, JSON.stringify(ev));
+    assert.equal(r.code, 1);
+    assert.match(r.err, /could not record PostTaskExec/);
+    const gaps = readFileSync(join(dir, ".toolmark", "gaps.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
+    assert.equal(gaps.length, 1);
+    assert.equal(gaps[0].event_name, "PostTaskExec");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
