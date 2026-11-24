@@ -2,8 +2,14 @@
 
 Wording follows `.kiro/steering/evidence-policy.md` (Framing section).
 
-## One-line pitch
-An agent's "done" is a claim, not evidence. Toolmark checks each ticked Kiro spec task with the owner's own test and says PROVEN, CONTRADICTED, NOT_PROVEN or UNKNOWN, with the reason and the evidence.
+## One-line pitch (J11: one-sentence identity)
+Use these two lines with the same words everywhere: the first 10 seconds of the video, the first line of the README, the Devpost tagline.
+- Hook (the problem): An agent's "done" is a claim, not evidence.
+- Identity (the product): Toolmark checks every ticked Kiro task with your own test.
+
+Longer form for the write-up: Toolmark checks each ticked Kiro spec task with the owner's own test and says PROVEN, CONTRADICTED, NOT_PROVEN or UNKNOWN, with the reason and the evidence.
+
+J11 test: after seeing the project, can a judge tell another judge what it is in one sentence? The hook makes it memorable; the identity line says what it does.
 
 ## Kiro framing
 - Kiro's site says its agents "plan, build, review, and verify" (https://kiro.dev/, read Nov 24, 2026). Toolmark adds owner-side evidence to that verify step.

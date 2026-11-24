@@ -76,6 +76,7 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] Nov 29: repo public (S4), then GitHub Pages demo report (D4) and Kiro feedback posts (T5, owner reviews and posts)
 - [ ] Dec 1: demo workspace examples/demo/ with one real Kiro run for the video (P6)
 - [ ] Dec 2: numbers card, every number linked to a repo file (P7)
+- [ ] J11 one-sentence identity: the hook and identity lines in docs/write-up-notes.md appear with the same words in the video (first 10 s), README line 1 and the Devpost tagline
 - [ ] T4: docs/submission-checklist.md (S1), docs/video-script.md (P1), docs/kiro-usage.md (T1), README top and adopt-in-5-minutes (D2, I2), Kiro-surprised-us section (T2)
 - [ ] Dec 2-3: video with split screen (P2) and the cell 6 moment (P3), English captions; blog post and social post (I3)
 - [ ] Category: Frankenstein (owner confirms at submission)
