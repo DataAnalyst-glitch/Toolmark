@@ -27,3 +27,4 @@
 | Nov 24 2026 | core task 11 | T2 | 4.47 | n/a | n/a | n/a | spec toolmark-core (commit 577ca2f message says 2.10, the example figure from the assistant; owner reported 4.47) |
 | Nov 24 2026 | run fix (process-tree kill on timeout, path normalize, redact before cut, start hint; outside tasks.md) | T2 | 0.49 | n/a | n/a | n/a | commit 92ddc3d, Default agent chat |
 | Nov 24 2026 | core task 12 | T2 | 8.22 | n/a | n/a | n/a | spec toolmark-core |
+| Nov 24 2026 | verdict fix (failure contradicts only on a matching tree; outside tasks.md) | T2 | 0.87 | n/a | n/a | n/a | commit 1c6f740, Default agent chat |
