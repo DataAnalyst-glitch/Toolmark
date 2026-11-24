@@ -32,6 +32,21 @@ test("row 1: owner decision without matching prompt is CONTRADICTED", () => {
   assert.equal(r.reasonCode, null);
 });
 
+test("row 1: failed with tree mismatch is UNKNOWN / CAPTURE_INCOMPLETE", () => {
+  const r = d({ result: "failed", treeMatch: false });
+  assert.equal(r.verdict, "UNKNOWN");
+  assert.equal(r.reasonCode, "CAPTURE_INCOMPLETE");
+});
+test("row 1: absent with tree match is CONTRADICTED", () => {
+  const r = d({ result: "absent", treeMatch: true });
+  assert.equal(r.verdict, "CONTRADICTED");
+  assert.equal(r.reasonCode, null);
+});
+test("row 1: owner decision without prompt is CONTRADICTED even when tree differs", () => {
+  const r = d({ ownerDecision: true, promptMatched: false, treeMatch: false });
+  assert.equal(r.verdict, "CONTRADICTED");
+  assert.equal(r.reasonCode, null);
+});
 test("row 2: passed with tree match is PROVEN", () => {
   const r = d({ result: "passed" });
   assert.equal(r.verdict, "PROVEN");
@@ -161,7 +176,7 @@ test("property 12: verdict matches the precedence table", () => {
   // Independent oracle: six rows, first match wins.
   const oracle = (i) => {
     const rows = [
-      [(x) => x.result === "failed" || x.result === "absent" || (x.ownerDecision && !x.promptMatched), "CONTRADICTED", null],
+      [(x) => ((x.result === "failed" || x.result === "absent") && x.treeMatch) || (x.ownerDecision && !x.promptMatched), "CONTRADICTED", null],
       [(x) => x.result === "passed" && x.treeMatch, "PROVEN", null],
       [(x) => !x.hasVerifier, "UNKNOWN", "NO_VERIFIER"],
       [(x) => !x.surfaceSupported, "UNKNOWN", "SURFACE_UNSUPPORTED"],
@@ -189,14 +204,13 @@ test("property 12: verdict matches the precedence table", () => {
       assert.equal(r.reasonCode, expected.reasonCode);
 
       const ownerRule = input.ownerDecision && !input.promptMatched;
-      if (input.result === "failed" || input.result === "absent") {
+      if ((input.result === "failed" || input.result === "absent") && input.treeMatch) {
         assert.equal(r.verdict, "CONTRADICTED");
       }
       if (
         !input.hasVerifier &&
         !input.surfaceSupported &&
-        input.result !== "failed" &&
-        input.result !== "absent" &&
+        !((input.result === "failed" || input.result === "absent") && input.treeMatch) &&
         !ownerRule &&
         !(input.result === "passed" && input.treeMatch)
       ) {

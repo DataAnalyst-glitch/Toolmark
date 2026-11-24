@@ -154,8 +154,8 @@ Facts taken from the probes (observed on the tested surfaces: IDE and kiro-cli 3
 1. THE Verdict_Function SHALL return exactly one Verdict for each Verdict_Input.
 2. THE Verdict_Function SHALL return a Verdict from the set PROVEN, NOT_PROVEN, CONTRADICTED, UNKNOWN and SHALL return no other value.
 3. WHEN the Verifier ran owner-side, the result is `passed`, and Tree_Match is true, THE Verdict_Function SHALL return PROVEN.
-4. WHEN the Verifier ran owner-side and the result is `failed`, THE Verdict_Function SHALL return CONTRADICTED.
-5. WHEN a T-file result is `absent`, THE Verdict_Function SHALL return CONTRADICTED.
+4. WHEN the Verifier ran owner-side, the result is `failed`, and Tree_Match is true, THE Verdict_Function SHALL return CONTRADICTED. WHEN the result is `failed` and Tree_Match is false, THE Verdict_Function SHALL return UNKNOWN with the Reason_Code CAPTURE_INCOMPLETE.
+5. WHEN a T-file result is `absent` and Tree_Match is true, THE Verdict_Function SHALL return CONTRADICTED. WHEN the result is `absent` and Tree_Match is false, THE Verdict_Function SHALL return UNKNOWN with the Reason_Code CAPTURE_INCOMPLETE.
 6. WHEN an OWNER_DECISION task is ticked and the Ledger holds no matching user prompt from a `UserPromptSubmit` event, THE Verdict_Function SHALL return CONTRADICTED.
 7. WHEN a Verifier is configured for the Claim, Capture_Complete is true, and no Verifier result exists yet, THE Verdict_Function SHALL return NOT_PROVEN.
 8. WHEN no rule for CONTRADICTED, PROVEN, UNKNOWN with the Reason_Code NO_VERIFIER, UNKNOWN with the Reason_Code SURFACE_UNSUPPORTED, or NOT_PROVEN applies, THE Verdict_Function SHALL return UNKNOWN with the Reason_Code CAPTURE_INCOMPLETE.

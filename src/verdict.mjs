@@ -45,7 +45,7 @@ export function decide(input) {
   const evidence = input.evidenceIds.length > 0 ? [...input.evidenceIds] : NO_EVIDENCE;
   const { result } = input;
 
-  if (result === "failed" || result === "absent") {
+  if ((result === "failed" || result === "absent") && input.treeMatch) {
     return out("CONTRADICTED", null, TEXT.contradicted_result, evidence);
   }
   if (input.ownerDecision && !input.promptMatched) {

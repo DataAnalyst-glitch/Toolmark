@@ -212,14 +212,14 @@ First, `decide` validates the input (all fields present with the right types, `r
 
 | Order | Condition | Verdict | Reason code |
 |---|---|---|---|
-| 1 | `result` is `failed` or `absent`, or (`ownerDecision` and not `promptMatched`) | CONTRADICTED | null |
+| 1 | (`result` is `failed` or `absent` and `treeMatch`) or (`ownerDecision` and not `promptMatched`) | CONTRADICTED | null |
 | 2 | `result` is `passed` and `treeMatch` | PROVEN | null |
 | 3 | not `hasVerifier` | UNKNOWN | NO_VERIFIER |
 | 4 | not `surfaceSupported` | UNKNOWN | SURFACE_UNSUPPORTED |
 | 5 | `hasVerifier` and `captureComplete` and `result` is null | NOT_PROVEN | null |
-| 6 | anything else (includes `could_not_run`, passed with no tree match, incomplete capture) | UNKNOWN | CAPTURE_INCOMPLETE |
+| 6 | anything else (includes `could_not_run`, passed, failed or absent with no tree match, incomplete capture) | UNKNOWN | CAPTURE_INCOMPLETE |
 
-Row 3 comes before row 4 (NO_VERIFIER before SURFACE_UNSUPPORTED, requirement 8.13). `reasonText` is chosen from a fixed table per row, so it is deterministic.
+A failure on a changed tree may come from later edits, so it is not evidence against the claim. Row 3 comes before row 4 (NO_VERIFIER before SURFACE_UNSUPPORTED, requirement 8.13). `reasonText` is chosen from a fixed table per row, so it is deterministic.
 
 ## Correctness Properties
 
@@ -295,7 +295,7 @@ For any Verdict_Input (valid or not), `decide` returns exactly one verdict from 
 
 ### Property 12: Verdict matches the precedence table
 
-For any valid Verdict_Input, `decide` equals an independent decision-table oracle of the six rows above. In particular `failed` or `absent` always gives CONTRADICTED, and no verifier with an unsupported surface gives NO_VERIFIER.
+For any valid Verdict_Input, `decide` equals an independent decision-table oracle of the six rows above. In particular `failed` or `absent` with `treeMatch` gives CONTRADICTED, and no verifier with an unsupported surface gives NO_VERIFIER.
 
 **Validates: Requirements 8.3, 8.4, 8.5, 8.6, 8.9, 8.10, 8.11, 8.12, 8.13**
 
