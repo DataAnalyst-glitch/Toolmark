@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
-import { isAbsolute, resolve, sep } from "node:path";
+import path, { isAbsolute, resolve, sep } from "node:path";
 import { redact } from "./redact.mjs";
 import { changedSince } from "./tree.mjs";
 
@@ -38,6 +38,28 @@ export function safePath(root, p) {
 }
 
 const nowIso = () => new Date().toISOString();
+const START_HINT =
+  'command not found or not runnable without a shell; on Windows use node directly (e.g. ["node","--test"]) instead of npm/.cmd files';
+const startFailure = (e) =>
+  `start failure: ${e && e.code ? e.code : "error"}` +
+  (e && (e.code === "ENOENT" || e.code === "EINVAL") ? `\n${START_HINT}` : "");
+
+function killTree(child) {
+  try {
+    if (process.platform === "win32") {
+      const k = spawn("taskkill", ["/pid", String(child.pid), "/T", "/F"], { shell: false, windowsHide: true, stdio: "ignore" });
+      k.on("error", () => {});
+    } else {
+      process.kill(-child.pid, "SIGKILL");
+    }
+  } catch {
+    try {
+      child.kill("SIGKILL");
+    } catch {
+      /* ignore */
+    }
+  }
+}
 
 /**
  * Run a T-test verifier. v = { argv, passExitCode }.
@@ -67,7 +89,7 @@ export function runTest(v, opts = {}) {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
-      done({ ...r, ...base, durationMs: Date.now() - t0, output: redact(out.slice(0, MAX_OUTPUT)) });
+      done({ ...r, ...base, durationMs: Date.now() - t0, output: redact(out).slice(0, MAX_OUTPUT) });
     };
     let child;
     let timer;
@@ -77,16 +99,21 @@ export function runTest(v, opts = {}) {
         shell: false,
         cwd: opts.cwd,
         windowsHide: true,
+        detached: process.platform !== "win32",
         stdio: ["ignore", "pipe", "pipe"],
       });
       // Own timer instead of spawn's `timeout` option: that internal timer is not
       // cleared when the process fails to start (ENOENT) and keeps Node alive.
       timer = setTimeout(() => {
         timedOut = true;
-        child.kill();
+        killTree(child);
+        child.stdout?.destroy();
+        child.stderr?.destroy();
+        out += "\ntimed out";
+        finish({ result: "could_not_run" });
       }, timeout);
     } catch (e) {
-      out = `start failure: ${e && e.code ? e.code : "error"}`;
+      out = startFailure(e);
       finish({ result: "could_not_run" });
       return;
     }
@@ -96,7 +123,7 @@ export function runTest(v, opts = {}) {
     child.stdout.on("data", collect);
     child.stderr.on("data", collect);
     child.on("error", (e) => {
-      out += `\nstart failure: ${e && e.code ? e.code : "error"}`;
+      out += `\n${startFailure(e)}`;
       child.stdout?.destroy();
       child.stderr?.destroy();
       finish({ result: "could_not_run" });
@@ -124,7 +151,7 @@ export function checkFile(root, sha, p) {
   if (full === null) return make("could_not_run", "path rejected: outside repository root or invalid");
   const changes = changedSince(root, sha);
   if (changes === null) return make("could_not_run", "git failure or bad baseline SHA");
-  const rel = p.replace(/\\/g, "/").split("/").filter((s) => s && s !== ".").join("/");
+  const rel = path.posix.normalize(p.replace(/\\/g, "/"));
   const tracked = changes.tracked.find((c) => c.path === rel);
   const listed = (tracked && tracked.status !== "D") || changes.untracked.includes(rel);
   if (listed && existsSync(full)) return make("passed", `path present: ${rel}`);

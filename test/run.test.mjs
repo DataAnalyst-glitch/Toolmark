@@ -168,3 +168,26 @@ test("Property 10: safePath returns a path inside root or null", () => {
   assert.equal(safePath(root, "src/a.txt"), resolve(root, "src", "a.txt"));
   for (const bad of [undefined, null, 5, "", {}, []]) assert.equal(safePath(root, bad), null);
 });
+
+test("runTest: timeout settles on time when a grandchild holds stdio", async () => {
+  const code = "require('node:child_process').spawn(process.execPath,['-e','setTimeout(()=>{},8000)'],{stdio:'inherit'});setTimeout(()=>{},8000)";
+  const t0 = Date.now();
+  const r = await runTest({ argv: [process.execPath, "-e", code], passExitCode: 0 }, { cwd: tmpdir(), timeoutMs: 1000 });
+  assert.equal(r.result, "could_not_run");
+  assert.ok(Date.now() - t0 < 3000, `took ${Date.now() - t0} ms`);
+});
+test("checkFile: a/../b.txt is normalized to b.txt", () => {
+  const { dir, sha } = makeRepo();
+  try {
+    writeFileSync(join(dir, "b.txt"), "x\n");
+    assert.equal(checkFile(dir, sha, "a/../b.txt").result, "passed");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+test("runTest: missing command output contains the hint", async () => {
+  const r = await runTest({ argv: ["toolmark-no-such-binary-xyz"], passExitCode: 0 }, { cwd: tmpdir() });
+  assert.equal(r.result, "could_not_run");
+  assert.ok(r.output.includes("command not found or not runnable without a shell"));
+  assert.ok(r.output.includes("use node directly"));
+});
