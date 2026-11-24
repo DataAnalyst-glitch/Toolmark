@@ -1,5 +1,14 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "5.2 Write property test for entry serialization round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1795485500487
+    },
+    "5.3 Write property test for tampering": {
+      "status": "passed",
+      "lastRunTimestamp": 1795485500826
+    }
+  },
   "executionHistory": {
     "1. Create `package.json` with zero runtime dependencies and test scripts": [
       {
@@ -85,6 +94,13 @@
         "executionId": "257e7364-18c2-495a-a26d-8a5981759deb",
         "chatSessionId": "sess_eb961a11-2e9a-43aa-b27b-5b841d83ecbc",
         "timestamp": 1795484879248
+      }
+    ],
+    "5. Implement `src/ledger.mjs`": [
+      {
+        "executionId": "f1e1414e-5d5e-4b0e-ada1-d85a5d443ab8",
+        "chatSessionId": "sess_c3b9c2ec-3761-4995-b40c-2770c615feb5",
+        "timestamp": 1795485438355
       }
     ]
   }

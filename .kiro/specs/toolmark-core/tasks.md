@@ -53,8 +53,8 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
     - Design section: Correctness Properties
     - Check: `node --test test/tasks.test.mjs`
 
-- [ ] 5. Implement `src/ledger.mjs`
-  - [ ] 5.1 Implement `buildEntry`, `serializeEntry`, `parseEntry`, `verifyChain`
+- [x] 5. Implement `src/ledger.mjs`
+  - [x] 5.1 Implement `buildEntry`, `serializeEntry`, `parseEntry`, `verifyChain`
     - Hash = SHA-256 over canonical `{seq, ts, type, payload, prev}`; genesis prev is 64 zeros
     - `verifyChain` reports the first failing `seq`; empty input is intact with count 0
     - Example tests in `test/ledger.test.mjs` (genesis, empty ledger, one example per tamper kind)
@@ -62,13 +62,13 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
     - Check: `node --test test/ledger.test.mjs`
     - _Requirements: 2.2, 10.2, 10.3, 10.6, 10.9, 10.14_
 
-  - [ ] 5.2 Write property test for entry serialization round trip
+  - [x] 5.2 Write property test for entry serialization round trip
     - **Property 3: Ledger entry serialization round trip**
     - **Validates: Requirements 10.8, 2.2**
     - Design section: Correctness Properties
     - Check: `node --test test/ledger.test.mjs`
 
-  - [ ] 5.3 Write property test for tampering
+  - [x] 5.3 Write property test for tampering
     - **Property 5: Tampering breaks the chain**
     - **Validates: Requirements 10.6, 10.7**
     - Design section: Correctness Properties
