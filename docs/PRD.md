@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.9 |
-| Status | LOCKED (owner-requested lock, Nov 19, 2026). Changes only through the Change Control section |
+| Version | 1.11 |
+| Status | LOCKED, final scope (v1.11, Nov 24, 2026). From here only fixes, the low-cost score items in section 10.1, and cuts for time. Any new feature needs the owner to unlock the PRD explicitly and a time check at the next stage gate |
 | Owner | Pathuri Venkateswara Rao |
 | Event | Kiroween 2026. Submit by Dec 3, 2026. Hard deadline Dec 4, 2026, 2:00 PM PT |
 | Build environment | Owner's Windows PC, Kiro IDE and Kiro CLI, Kiro-native |
@@ -123,8 +123,8 @@ There is no "safe" or "pass" state.
 **FR-13 MCP server (read-only).** A small local stdio MCP server exposing read-only tools: `toolmark_report` (returns the latest report) and `toolmark_verdicts` (returns verdicts for a task id). It MUST NOT run the verifier, write the ledger, or accept shell input (D1, D7). Registered in the workspace MCP config.
 - Acceptance: the agent can call the tool and read verdicts; a test shows the server has no write path. Behavior under sandbox `mcpSandboxing` is recorded in the probe results.
 
-**FR-14 Kiro Power.** Package Toolmark as a Kiro Power: steering, the hook guard config, the MCP config, and install instructions. Power format is checked in Kiro docs before building (not yet verified in this project).
-- Acceptance: a clean workspace can install the Power and gets the guard hook, the steering, and the MCP tools. Cut first if credits run short (see cut ladder).
+**FR-14 Kiro Power.** Package Toolmark as a Kiro Power in the Agent Plugins format that the Kiro docs describe ("Create powers", read Nov 24, 2026): `plugin.json` (required: `$schema`, `name`, `version`, `description`, `author`, `keywords`), `mcp.json` (the read-only MCP server of FR-13) and `skills/toolmark-setup/SKILL.md`. The docs list no place for hooks or steering in this format, so the setup skill (a) creates `.kiro/hooks/toolmark-collect.json` in the user workspace, which Kiro asks the user to approve because writes to `.kiro/hooks` always ask, (b) tells the user to create the Verifier_Config outside the repository or run `toolmark init` (FR-17), and (c) carries the evidence wording rules that the steering file holds in this repo. Install path: Kiro Powers panel, Add Custom Power, Import power from GitHub (needs the public repository) or Import power from a folder.
+- Acceptance: `plugin.json` validates against the schema URL; importing the Power from a folder in a clean workspace loads the MCP tools and the skill; running the skill creates the hook file only after the user approves; the steps and a screenshot are recorded in `docs/kiro-journal.md`. Cut first if time runs short (see cut ladder).
 
 **FR-15 Surface probes: Web and Crew (one small run each).** Add one Kiro Web session and one Kiro Crew chat to the probe matrix, only to record which hooks and task events each surface exposes. The results feed the coverage table (FR-6) and the Kiro write-up.
 - Web: only if the account can use Kiro Web (the docs say a paid tier is required) and the repository is public on GitHub with no secrets. One short session with the probe hook committed in the repo; record which hook triggers fire. The hooks docs list five triggers for Web (Prompt Submit, Agent Stop, Session Start, Pre Tool Use, Post Tool Use) and no task or file triggers.
@@ -218,6 +218,33 @@ Demo script (under 3 minutes): (0) opening line: "A sandbox limits the agent. Bu
 
 Ratings are estimates and not guarantees. Assistant estimate: about 7/10 (range 6.5 to 7.5).
 
+### 10.1 Low-cost score plan (locked in v1.11)
+Basis: the five equally weighted criteria (Devpost email, `docs/rules-summary.md`), what three named judges said they look for, and Devpost guidance that judges may score from the video, the text description and the repository alone (Devpost update for another hackathon, search snippet; the article page was not readable). The Kiroween 2025 grand prize went to a developer toolkit (Kiro InteractionKit, per its GitHub page), so a developer tool can win; it still has to look finished. Almost every item below is documentation, video work or a few lines of code.
+
+| ID | Criterion | Item | Cost | When |
+|---|---|---|---|---|
+| S1 | Stage One (pass/fail) | `docs/submission-checklist.md` from the Rules: public GitHub repo, license visible in About, `/.kiro` committed and not ignored, video under 3 minutes public on YouTube, category and bonus fields, write-up, pre-existing work disclosed, English. The smoke test also checks that `.gitignore` does not ignore `.kiro` and that `LICENSE` exists | Small | T2 smoke task, T4 |
+| S2 | Stage One, privacy | Before the repo goes public: review `docs/probes/*.events.jsonl` for personal data (prompts, `C:\Users\...` paths); redact or trim, keep the proof | Small | Dec 1 |
+| S3 | All | Category: Frankenstein (hooks, git, local sandbox, hash chain, MCP and a Power stitched into one tool). The owner confirms at submission | None | Locked |
+| P1 | Presentation | Video script in `docs/video-script.md`: the problem in the first 15 seconds, the working tool end to end, under 3 minutes (judges need not watch past 3), English captions | Small | Dec 1-2 |
+| P2 | Presentation, Innovation | Split screen: Kiro chat says the task is complete; the Toolmark report shows CONTRADICTED with its reason | Video only | Dec 2 |
+| P3 | Impact, Presentation | The real probe moment from cell 6: the agent said it had not checked the file and ran no tests, and `task_success` was still true | Video only | Dec 2 |
+| P4 | Innovation, Impact | Self-audit: Toolmark's verdicts on this project's own ticked tasks, numbers as they are (UNKNOWN included), captured by the probe recorder for the core tasks and by the collector from task 17 on | Small | Dec 1 |
+| P5 | Impact | The pull-request summary line (FR-9) shown on a real PR of this repo | Small | T3 |
+| D1 | Design, Presentation | Evidence-autopsy look for the HTML report (FR-9): dark theme, report sections styled like an autopsy form, CSS only, no scripts, readable without color (NFR-8). Verdict names and wording rules do not change | Small | T3 report spec |
+| D2 | Design | README top: one report screenshot, three lines (what, why, how), a 60-second quick start with `npm run demo`, and the Power import path | Small | T4 |
+| D3 | Design | Every error message says what happened and what to do next (config missing, git missing, lock busy, no verifier) | Small | T3 |
+| T1 | Technological Implementation | `docs/kiro-usage.md`: one row per feature the Rules ask about (IDE, CLI, Web, Crew, custom agents, hooks, specs vs vibe, steering, MCP, PBT, powers) with the file path and the proof; the write-up is built from it | Small | T4 |
+| T2 | Technological Implementation | "Kiro surprised us" section from the field guide: ticks come from `task_update`, hooks fired for sub-agent tool calls, exit code 0 under the sandbox | Small | T4 |
+| T3 | Technological Implementation | AI development log (`docs/ai-strategy-log.md`) kept current; the write-up quotes 3 to 5 entries | None | Ongoing |
+| T4 | Technological Implementation, Design | GitHub Actions workflow that runs `npm ci` and `npm test` on push, with a status badge in the README (no secrets, no deploy) | Small | T3 |
+| I1 | Impact | `docs/problems-solved.md` leads the write-up: the five strongly supported problems first | None | Done, keep current |
+| I2 | Impact | "Who it is for" and "adopt in 5 minutes" (Power import, `toolmark init`) in the README | Small | T4 |
+| I3 | Impact | Bonus prizes: public blog post saying it was written for Kiroween 2026 (Bonus Blog Prize); one social post that starts with #KiroweenHackathon26 (Social Blitz) | Small | Dec 2-3 |
+| I4 | Impact (optional, owner choice) | Two outside Kiro users try it once and give one quoted line each, with permission | None | If time |
+
+Not done, on purpose: auditing other entrants' repositories, a dashboard or web server, support for other coding agents, invented numbers.
+
 ## 11. Milestones (revised Nov 22, 2026 from the owner PC clock)
 
 | Tier | Window | Content | Exit |
@@ -264,6 +291,8 @@ Any change to sections 6 to 8 needs the owner's explicit "lock ok" and a new PRD
 
 | Version | Date | Change |
 |---|---|---|
+| 1.11 | Nov 24, 2026 | Owner request ("add all low-cost items that raise the score, then lock"): section 10.1 score plan (S1-S3, P1-P5, D1-D3, T1-T4, I1-I4), category Frankenstein, CI workflow, evidence-autopsy HTML look; PRD marked final scope |
+| 1.10 | Nov 24, 2026 | Owner "Ok for V1.10": FR-14 now follows the Agent Plugins power format from the Kiro docs (plugin.json, mcp.json, skills). Hooks and steering are not part of that format, so a setup skill creates the hook file with user approval and carries the wording rules. No other scope change |
 | 1.9 | Nov 24, 2026 | Owner request: added FR-17 (init suggests verifiers), FR-18 (advisory tick nudge, after probe P9), FR-19 (hook recorder as a community tool), FR-20 (audit mode, stretch), FR-21 (fail-before/pass-after, stretch), the AI development log, stage gates and time boxes; credits are not a reason to cut (the owner buys more if needed), time is; the cut ladder now applies to time only |
 | 1.8 | Nov 24, 2026 | Owner request ("add what we discussed that raises Potential Impact and Innovation"): headline changed to match the product (claim vs evidence; supply-chain wording removed); test-change warning (FR-2, FR-9); Open items list, pull-request summary line and zero-config report (FR-9); FR-16 read-only custom agent; own-build, case-study, field-guide and spec-vs-vibe items in section 10; cut ladder and risks updated; ticket-system integration and other-agent support added to non-goals. Credits ceiling unchanged |
 | 1.7 | Nov 24, 2026 | Owner request after the Devpost judging email: HTML report moved from COULD to SHOULD (FR-9) and npm run demo added; FR-15 added (one small Web run and one small Crew run, capped) |

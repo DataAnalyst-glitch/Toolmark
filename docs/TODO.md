@@ -58,3 +58,21 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] AI development log: docs/ai-strategy-log.md is seeded; add an entry every time review catches a Kiro error or Kiro does something well
 - [ ] Optional (not chosen yet): ask two outside Kiro users to try the tool and give one quoted line each, with permission
 - [ ] Order of work: toolmark-core tasks 2 to 19, then the report spec, guard and nudge, init, MCP, custom agent, probes (Web, Crew), then stretch (audit, before/after), then Power, field guide, case study, video, write-up, blog
+
+## Added Nov 24 (PRD v1.10 and review notes)
+- [x] PRD v1.10: FR-14 in the Agent Plugins power format (plugin.json, mcp.json, setup skill that creates the hook file with user approval)
+- [ ] Before core task 15: one probe session for P4 (does a non-zero PostTaskExec or Stop hook make the agent act again), P7 (read truncation) and P9 (task_update input fields; does PreToolUse stdout reach the agent), IDE and CLI
+- [ ] Dogfooding now: the probe recorder hook (.kiro/hooks/probe-record.json) is still on and writes every task_update and PostTaskExec of the core tasks to .toolmark-probe/events.jsonl on the owner PC. Do not delete that folder (git-ignored, contains prompts). Use it later as own-build evidence for the core tasks
+- [ ] Credit log: add the parser fix (0.83); confirm task 5 (commit says 2.56, owner said 2.86)
+- [ ] Write-up: lead with the five strongly supported problems in docs/problems-solved.md
+
+## Added Nov 24 (PRD v1.11, final scope)
+- [ ] PRD is final scope: only fixes, section 10.1 items and time cuts
+- [ ] T2 smoke task (core task 18): also check that .gitignore does not ignore .kiro and that LICENSE exists (S1)
+- [ ] T3: report spec includes the evidence-autopsy HTML look (D1), helpful error messages (D3), PR summary line on a real PR (P5)
+- [ ] T3: GitHub Actions workflow npm ci + npm test, README badge (T4)
+- [ ] Dec 1: privacy review of docs/probes/*.events.jsonl before going public (S2); self-audit numbers (P4)
+- [ ] T4: docs/submission-checklist.md (S1), docs/video-script.md (P1), docs/kiro-usage.md (T1), README top and adopt-in-5-minutes (D2, I2), Kiro-surprised-us section (T2)
+- [ ] Dec 2-3: video with split screen (P2) and the cell 6 moment (P3), English captions; blog post and social post (I3)
+- [ ] Category: Frankenstein (owner confirms at submission)
+

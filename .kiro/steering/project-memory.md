@@ -4,7 +4,7 @@ inclusion: always
 
 # Project memory: Toolmark (short on purpose: loaded every turn, costs credits)
 
-Source of truth: `docs/PRD.md` (v1.9). Build ONLY what the PRD says; changes need the owner's "lock ok" plus a PRD version row. Plan and steps: `docs/TODO.md`. Rules facts: `docs/rules-summary.md`. Kiro facts: `/kiro-facts` (manual). Run `/preflight` before every task.
+Source of truth: `docs/PRD.md` (v1.11, final scope; low-cost score plan in section 10.1). Build ONLY what the PRD says; changes need the owner's "lock ok" plus a PRD version row. Plan and steps: `docs/TODO.md`. Rules facts: `docs/rules-summary.md`. Kiro facts: `/kiro-facts` (manual). Run `/preflight` before every task.
 
 ## What
 Toolmark = evidence layer for Kiro agent sessions. An agent's "done" (`[x]` in tasks.md) is a claim. Toolmark checks each claim with an owner-side, deterministic verifier and reports coverage (what it could not see). Verdicts: PROVEN, NOT_PROVEN (only when capture is complete), CONTRADICTED, UNKNOWN (NO_VERIFIER, CAPTURE_INCOMPLETE, SURFACE_UNSUPPORTED). No "safe" state. Never say "Kiro is broken" or "nobody does this".

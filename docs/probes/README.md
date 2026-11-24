@@ -37,5 +37,5 @@ Evidence: `cell6-ide-spec-tasks.*`. A throwaway spec with three tiny tasks; Task
 - The agent reported it had not checked the file and ran no tests, yet `task_success` was true and the box was ticked. That is a completion claim without evidence.
 - P1 for spec sub-agents: YES, hooks fired for the `spec-task-execution` sub-agent's tool calls.
 - P5: with the marker `.toolmark-probe/block-pre`, a `PreTaskExec` hook that exits 2 stopped Task 2 before the sub-agent started (no sub-agent call, no file written). The task status had already changed to in progress (`[~]`) and stayed. What Kiro displayed in the chat was not captured.
-- P4 (non-zero `PostTaskExec` or `Stop` makes the agent act again): NOT TESTED. No requirement in the PRD depends on it.
-- P7 (read truncation): skipped; it only serves an idea outside the PRD.
+- P4 (non-zero `PostTaskExec` or `Stop` makes the agent act again): not tested yet. FR-10 requires it, and the collector design exits 1 when it cannot write the ledger, so it is scheduled together with P7 and P9 in one probe session before core task 15 (collector).
+- P7 (read truncation): not tested yet; FR-10 lists it. Scheduled with P4 and P9 before core task 15. The idea it serves (I-29) stays outside the PRD.
