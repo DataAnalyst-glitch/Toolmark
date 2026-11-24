@@ -46,4 +46,4 @@ Toolmark adds owner-side evidence to Kiro specs. It is not a complaint about Kir
 - Kiro's own site says its agents "plan, build, review, and verify" (kiro.dev, read Nov 24, 2026). Present Toolmark as owner-side evidence for that verify step.
 - The cell 6 moment is shown as recorded: what the agent said next to what the evidence shows. The narration stays on claim versus evidence, not on blame.
 - Feedback sent to Kiro (T5) has three parts: observation, probe file, suggestion. Neutral tone.
-- Difference from tools that check what an agent read: Toolmark checks whether the ticked work holds up under the owner's own test. Name another project only after its page has been read, with the link and date.
+- Never name, link or describe other projects or hackathon entries anywhere in the repo, the write-up, the video or posts (owner rule, Nov 24). Describe Toolmark on its own: what it captures, when, and how it decides.
