@@ -23,6 +23,14 @@
     "11.2 Write property test for exit code classification": {
       "status": "passed",
       "lastRunTimestamp": 1795496980952
+    },
+    "12.4 Write property test for NOT_PROVEN conditions": {
+      "status": "passed",
+      "lastRunTimestamp": 1795497893843
+    },
+    "12.5 Write property test for determinism and ignored extra fields": {
+      "status": "passed",
+      "lastRunTimestamp": 1795497957152
     }
   },
   "executionHistory": {
@@ -274,6 +282,90 @@
         "executionId": "6723f908-b3f4-495b-993b-8a9fbc6f9b3a",
         "chatSessionId": "sess_a7db3056-cd0a-4f23-a818-1d74aaa8a8b1",
         "timestamp": 1795497007014
+      }
+    ],
+    "12. Implement `src/verdict.mjs`": [
+      {
+        "executionId": "116239e4-2fe6-49de-9020-504e2b416270",
+        "chatSessionId": "sess_8b678cc3-54c5-4cc0-a0e8-e29dffd0366a",
+        "timestamp": 1795497635766
+      },
+      {
+        "executionId": "116239e4-2fe6-49de-9020-504e2b416270",
+        "chatSessionId": "sess_8b678cc3-54c5-4cc0-a0e8-e29dffd0366a",
+        "timestamp": 1795498034303
+      }
+    ],
+    "12.1 Implement `decide(input)`": [
+      {
+        "executionId": "116239e4-2fe6-49de-9020-504e2b416270",
+        "chatSessionId": "sess_8b678cc3-54c5-4cc0-a0e8-e29dffd0366a",
+        "timestamp": 1795497641265
+      },
+      {
+        "executionId": "116239e4-2fe6-49de-9020-504e2b416270",
+        "chatSessionId": "sess_8b678cc3-54c5-4cc0-a0e8-e29dffd0366a",
+        "timestamp": 1795497708808
+      }
+    ],
+    "12.2 Write property test for totality and closed output": [
+      {
+        "executionId": "116239e4-2fe6-49de-9020-504e2b416270",
+        "chatSessionId": "sess_8b678cc3-54c5-4cc0-a0e8-e29dffd0366a",
+        "timestamp": 1795497709753
+      },
+      {
+        "executionId": "116239e4-2fe6-49de-9020-504e2b416270",
+        "chatSessionId": "sess_8b678cc3-54c5-4cc0-a0e8-e29dffd0366a",
+        "timestamp": 1795497752517
+      }
+    ],
+    "12.3 Write property test against the decision-table oracle": [
+      {
+        "executionId": "116239e4-2fe6-49de-9020-504e2b416270",
+        "chatSessionId": "sess_8b678cc3-54c5-4cc0-a0e8-e29dffd0366a",
+        "timestamp": 1795497753446
+      },
+      {
+        "executionId": "116239e4-2fe6-49de-9020-504e2b416270",
+        "chatSessionId": "sess_8b678cc3-54c5-4cc0-a0e8-e29dffd0366a",
+        "timestamp": 1795497865473
+      }
+    ],
+    "12.4 Write property test for NOT_PROVEN conditions": [
+      {
+        "executionId": "116239e4-2fe6-49de-9020-504e2b416270",
+        "chatSessionId": "sess_8b678cc3-54c5-4cc0-a0e8-e29dffd0366a",
+        "timestamp": 1795497866400
+      },
+      {
+        "executionId": "116239e4-2fe6-49de-9020-504e2b416270",
+        "chatSessionId": "sess_8b678cc3-54c5-4cc0-a0e8-e29dffd0366a",
+        "timestamp": 1795497910516
+      }
+    ],
+    "12.5 Write property test for determinism and ignored extra fields": [
+      {
+        "executionId": "116239e4-2fe6-49de-9020-504e2b416270",
+        "chatSessionId": "sess_8b678cc3-54c5-4cc0-a0e8-e29dffd0366a",
+        "timestamp": 1795497911543
+      },
+      {
+        "executionId": "116239e4-2fe6-49de-9020-504e2b416270",
+        "chatSessionId": "sess_8b678cc3-54c5-4cc0-a0e8-e29dffd0366a",
+        "timestamp": 1795497977693
+      }
+    ],
+    "12.6 Write property test for invalid input": [
+      {
+        "executionId": "116239e4-2fe6-49de-9020-504e2b416270",
+        "chatSessionId": "sess_8b678cc3-54c5-4cc0-a0e8-e29dffd0366a",
+        "timestamp": 1795497983450
+      },
+      {
+        "executionId": "116239e4-2fe6-49de-9020-504e2b416270",
+        "chatSessionId": "sess_8b678cc3-54c5-4cc0-a0e8-e29dffd0366a",
+        "timestamp": 1795498034149
       }
     ]
   }

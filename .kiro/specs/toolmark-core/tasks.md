@@ -164,8 +164,8 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
     - Design section: Correctness Properties
     - Check: `node --test test/run.test.mjs`
 
-- [ ] 12. Implement `src/verdict.mjs`
-  - [ ] 12.1 Implement `decide(input)`
+- [x] 12. Implement `src/verdict.mjs`
+  - [x] 12.1 Implement `decide(input)`
     - No imports; input validation first, then the six-row table in order; fixed reason text per row; evidence list or `"no evidence exists"`
     - Extra input fields are ignored; no output label named "safe", "pass" or "clear"
     - Example tests in `test/verdict.test.mjs`: one example per row and per Reason_Code, invalid input
@@ -173,31 +173,31 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
     - Check: `node --test test/verdict.test.mjs`
     - _Requirements: 1.6, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.10, 8.11, 8.12, 8.13, 8.17, 8.18, 8.19, 8.20_
 
-  - [ ] 12.2 Write property test for totality and closed output
+  - [x] 12.2 Write property test for totality and closed output
     - **Property 11: Verdict is total, closed, and reason codes appear only with UNKNOWN**
     - **Validates: Requirements 8.1, 8.2, 8.15, 8.19, 8.20, 9.6**
     - Design section: Correctness Properties
     - Check: `node --test test/verdict.test.mjs`
 
-  - [ ] 12.3 Write property test against the decision-table oracle
+  - [x] 12.3 Write property test against the decision-table oracle
     - **Property 12: Verdict matches the precedence table**
     - **Validates: Requirements 8.3, 8.4, 8.5, 8.6, 8.9, 8.10, 8.11, 8.12, 8.13**
     - Design section: Correctness Properties
     - Check: `node --test test/verdict.test.mjs`
 
-  - [ ] 12.4 Write property test for NOT_PROVEN conditions
+  - [x] 12.4 Write property test for NOT_PROVEN conditions
     - **Property 13: NOT_PROVEN only with a verifier, complete capture and no result**
     - **Validates: Requirements 8.7, 8.14**
     - Design section: Correctness Properties
     - Check: `node --test test/verdict.test.mjs`
 
-  - [ ] 12.5 Write property test for determinism and ignored extra fields
+  - [x] 12.5 Write property test for determinism and ignored extra fields
     - **Property 14: Determinism and ignored extra fields**
     - **Validates: Requirements 8.16, 8.17, 6.4**
     - Design section: Correctness Properties
     - Check: `node --test test/verdict.test.mjs`
 
-  - [ ] 12.6 Write property test for invalid input
+  - [x] 12.6 Write property test for invalid input
     - **Property 15: Invalid input gives UNKNOWN**
     - **Validates: Requirements 8.18**
     - Design section: Correctness Properties
