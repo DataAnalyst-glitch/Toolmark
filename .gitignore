@@ -7,6 +7,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 coverage/
-# .toolmark/ (ledger output) is decided later.
+# Ledger output stays local (it holds redacted prompts); a reviewed sample can be committed later for the self-audit.
+.toolmark/
 # probe output (raw events stay local)
 .toolmark-probe/
