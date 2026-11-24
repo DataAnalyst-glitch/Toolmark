@@ -22,4 +22,4 @@
 | Nov 24 2026 | core task 9 | T2 | 1.79 | n/a | n/a | n/a | spec toolmark-core |
 | Nov 24 2026 | surface fix (CLI-only env names, outside tasks.md) | T2 | 0.69 | n/a | n/a | n/a | commit f22b7f3, Default agent chat |
 | Nov 24 2026 | tree fix (content-based fingerprint, outside tasks.md) | T2 | not reported | n/a | n/a | n/a | commit 5438087, Default agent chat |
-| Nov 24 2026 | core task 10 | T2 | X.XX | n/a | n/a | n/a | spec toolmark-core |
+| Nov 24 2026 | core task 10 | T2 | 2.95 | n/a | n/a | n/a | spec toolmark-core (commit 16372de message says X.XX; owner reported 2.95) |
