@@ -74,7 +74,7 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
     - Design section: Correctness Properties
     - Check: `node --test test/ledger.test.mjs`
 
-- [ ] 6. Implement `src/lock.mjs`
+- [x] 6. Implement `src/lock.mjs`
   - `withLock(lockPath, fn, opts)` using `openSync(..., "wx")`, 25 ms retry up to 3 s, stale lock (older than 10 s) deleted once, release in `finally`, throws `LockError` on timeout
   - Example tests in `test/lock.test.mjs`: lock released after success and after throw, held lock gives `LockError`, stale lock recovered
   - Design section: Sequencing under parallel hooks (decision 4)
