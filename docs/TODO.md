@@ -52,7 +52,7 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [x] PRD v1.9 applied (FR-17 init, FR-18 tick nudge, FR-19 hook recorder docs, FR-20 audit mode, FR-21 fail-before/pass-after, AI development log, credit policy, time boxes)
 - [ ] Credits: nothing is cut for credits; the owner buys more if needed; record the real balance at 240 and 120 remaining
 - [ ] Time is the real limit: checks on Nov 26 (Check A), Nov 28 (T2 demo, Check B) and Dec 1 (Check C); the owner decides what ships partial; stretch items (FR-20, FR-21) get one day each and ship partial with an honest label
-- [ ] Probe P9 before building FR-18: the task_update input fields (completion status field) and whether PreToolUse stdout reaches the agent in the IDE and the CLI
+- [x] Probe P9 before building FR-18: the task_update input fields (completion status field) and whether PreToolUse stdout reaches the agent in the IDE and the CLI
 - [ ] FR-17 init: proposals only, owner types YES; T-test proposals only for the exact form `node --test <relative path>`; label the source as agent-writable
 - [ ] FR-19: README section for the hook recorder with the privacy warning; .toolmark-probe/ stays git-ignored
 - [ ] AI development log: docs/ai-strategy-log.md is seeded; add an entry every time review catches a Kiro error or Kiro does something well
@@ -61,7 +61,7 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 
 ## Added Nov 24 (PRD v1.10 and review notes)
 - [x] PRD v1.10: FR-14 in the Agent Plugins power format (plugin.json, mcp.json, setup skill that creates the hook file with user approval)
-- [ ] Before core task 15: one probe session for P4 (does a non-zero PostTaskExec or Stop hook make the agent act again), P7 (read truncation) and P9 (task_update input fields; does PreToolUse stdout reach the agent), IDE and CLI
+- [x] Before core task 15: one probe session for P4 (does a non-zero PostTaskExec or Stop hook make the agent act again), P7 (read truncation) and P9 (task_update input fields; does PreToolUse stdout reach the agent), IDE and CLI
 - [ ] Dogfooding now: the probe recorder hook (.kiro/hooks/probe-record.json) is still on and writes every task_update and PostTaskExec of the core tasks to .toolmark-probe/events.jsonl on the owner PC. Do not delete that folder (git-ignored, contains prompts). Use it later as own-build evidence for the core tasks
 - [ ] Credit log: add the parser fix (0.83); confirm task 5 (commit says 2.56, owner said 2.86)
 - [ ] Write-up: lead with the five strongly supported problems in docs/problems-solved.md
