@@ -31,3 +31,30 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - I-32 Coverage row for the validation sub-agent ("not applicable" for Spec agents).
 - I-33 Read on-disk session and task records as a capture source if sub-agent hooks do not fire.
 - Autopsy-style HTML report as a Kiroween theme (COULD).
+## Added Nov 23 (from the judging email and Kiro videos)
+- [x] PRD v1.8 applied (includes v1.7): headline, HTML report, Open items, test-change warning, FR-15 Web and Crew probes, FR-16 custom agent
+- [x] Judging criteria saved in docs/rules-summary.md
+- [ ] Next build step: Task 2 (src/canon.mjs) in the toolmark-core spec, then one task at a time
+- [ ] Dogfooding: register .kiro/hooks/toolmark-collect.json as soon as Task 17 is done; from the second spec on, every tick in this repo is captured by Toolmark itself; ticks before that are tasks_md_diff and will show as UNKNOWN
+- [ ] T3: toolmark-report spec: FR-5, FR-6, FR-9 (Markdown, HTML, Open items, PR summary line, test-change warning, zero-config run); npm run demo
+- [ ] T3: FR-16 custom agent toolmark-reviewer (read-only); check the agent file format in the Kiro docs first
+- [ ] T3: spec vs vibe example: one function from a spec task, one from a plain prompt in a temp folder outside the repo; credits, first-try result, number of fixes; one example, not a statistic
+- [ ] T3: Web probe and Crew probe (FR-15), capped at 10 credits or 10 minutes each; "not tried" notes are fine
+- [ ] T4: docs/field-guide.md (observed hook behavior with proof files), one public blog post (Bonus Blog Prize), social post starting with #KiroweenHackathon26, case study of 2 to 3 real spec runs
+- [ ] Nov 29 decision: pay for a plan only if the Web probe needs it; read the price and cancel rules on the pricing page first; credits alone do not need it
+- [ ] Write-up: specs, steering and hooks used, and one real surprise (ticks come from task_update, not file-save hooks; sub-agent tool calls fired the workspace hooks)
+- [ ] Demo: clean HTML report, the problem in the first 15 seconds, the project working end to end, own-build report shown with its real numbers
+- [ ] Open: name search for "Toolmark"; Kiro IDE version; real credit balance on the usage page; Stage One text in the Rules
+- [ ] Parked (not in the PRD): fail-before/pass-after runs; ticket-system integration; other coding agents
+- [ ] Do not quote third-party company numbers from videos as our evidence; mention them only as someone else's claim, if at all
+
+## Added Nov 24 (PRD v1.9)
+- [x] PRD v1.9 applied (FR-17 init, FR-18 tick nudge, FR-19 hook recorder docs, FR-20 audit mode, FR-21 fail-before/pass-after, AI development log, credit policy, time boxes)
+- [ ] Credits: nothing is cut for credits; the owner buys more if needed; record the real balance at 240 and 120 remaining
+- [ ] Time is the real limit: checks on Nov 26 (Check A), Nov 28 (T2 demo, Check B) and Dec 1 (Check C); the owner decides what ships partial; stretch items (FR-20, FR-21) get one day each and ship partial with an honest label
+- [ ] Probe P9 before building FR-18: the task_update input fields (completion status field) and whether PreToolUse stdout reaches the agent in the IDE and the CLI
+- [ ] FR-17 init: proposals only, owner types YES; T-test proposals only for the exact form `node --test <relative path>`; label the source as agent-writable
+- [ ] FR-19: README section for the hook recorder with the privacy warning; .toolmark-probe/ stays git-ignored
+- [ ] AI development log: docs/ai-strategy-log.md is seeded; add an entry every time review catches a Kiro error or Kiro does something well
+- [ ] Optional (not chosen yet): ask two outside Kiro users to try the tool and give one quoted line each, with permission
+- [ ] Order of work: toolmark-core tasks 2 to 19, then the report spec, guard and nudge, init, MCP, custom agent, probes (Web, Crew), then stretch (audit, before/after), then Power, field guide, case study, video, write-up, blog

@@ -2,7 +2,7 @@
 inclusion: always
 ---
 
-# Credits guard (start balance 780 on Nov 22; no more credits are coming)
+# Credits guard (start balance 780 on Nov 22; the owner buys more if needed)
 
 Plan and numbers: `docs/credit-plan.md`. Shell hooks cost no credits; agent-prompt hooks do.
 
@@ -13,7 +13,7 @@ Plan and numbers: `docs/credit-plan.md`. Shell hooks cost no credits; agent-prom
 4. After every task, add a row to `docs/credit-log.md`: task id, "Est. Credits Used", tool calls, minutes, credits remaining.
 5. Stop and ask if a task runs over 10 minutes or costs over 3 times the median of the last five tasks.
 6. At most two retries of a failing check without a human decision.
-7. When 240 or fewer credits remain: stop stretch work. When 120 or fewer remain: feature freeze (fixes, tests, video, write-up). Never spend the last 120 on features.
+7. At 240 or fewer credits remaining: pause and tell the owner, who decides whether to buy more. At 120 or fewer: no new feature work until the owner has bought credits or chosen to stay on fixes, tests, video and write-up. Nothing is cut for credits.
 
 ## Kill switch
 Stop the turn in the IDE chat (CLI: Ctrl+C, to be verified). Then log it in `docs/friction-log.md`.
