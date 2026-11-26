@@ -26,6 +26,7 @@ GO only if a person who has not seen the project can do this from the README alo
 Toolmark checks its own claims too: its own spec ticks were verified by Toolmark (tasks 18 and 19 PROVEN, task 17 UNKNOWN), and every number in the README and write-up has a row in `docs/claims.md` with a check (P8).
 
 ## What makes Toolmark specific
+- Body text only, not a slogan: "Logs show what an agent did. Toolmark shows whether its 'done' holds up."
 - Evidence is captured live, at the moment of the tick, by Kiro hooks (`task_update`, `PostTaskExec`, `Stop`), into a hash-chained ledger.
 - The claim is the spec task tick itself, not free text.
 - The check is the owner's own test, run outside the agent, approved by the owner typing YES; piped input never counts as approval.
