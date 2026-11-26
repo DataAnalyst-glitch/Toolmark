@@ -48,6 +48,8 @@ Teams and solo developers who ship code written by an AI agent from Kiro specs, 
 
 ## README rules (judge-first)
 - Line 1: the hook line. Line 2: the identity line. Same words as the video and the Devpost tagline.
+- Line 3: "Judges, 60 seconds:" with the Pages report link and `npm run demo`.
+- Show, do not tell: real output blocks copied from repo files (self-verification, tamper demo, Exit Code 0 probe), never retyped.
 - Then one report screenshot and the one-click demo report link (D4).
 - "Try it in 60 seconds": `npm run demo`, no install step, no Kiro needed.
 - "How it works" in three steps (record, verify, report) with one small diagram.

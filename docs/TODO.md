@@ -95,3 +95,10 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] README first screen: locked hook line, identity line, real report screenshot, links to the 2-minute video and the Pages report, `npm run demo`; architecture and details below
 - [ ] Engineering proof section (README or write-up): test counts by category (unit, property, integration, smoke), the -0 example in three lines, three review fixes with before/after facts (collector race 6/10 to 40/40, timeout 8079 ms to 1005 ms, false CONTRADICTED after a tree change), CI badge, supported environments, limits. Quality of evidence over test counts
 - [ ] Report spec (FR-9 detail): per-claim evidence trail in seq order from the ledger (tick, PostTaskExec, Stop snapshot, run approved, test run, verdict), each step with its seq and UTC time; and the verifier run duration (finding `durationMs`) next to each result. Data already recorded; display only. First to shrink under the cut ladder item "HTML report detail"
+
+## Kiro proof plan (review notes, Nov 24; docs only)
+- [ ] T1 kiro-usage.md: add a "Without Kiro" column per feature (for hooks: without them the tick can only be seen later from a tasks.md diff, and the tick-time evidence is lost)
+- [ ] T1: one traced chain, for example Requirement 8.4 -> Property 12 -> src/verdict.mjs -> CI run link
+- [ ] README: a "Judges, 60 seconds" line at the top (Pages report link and `npm run demo`)
+- [ ] README: three real output blocks copied from files as they are: the first self-verification (docs/kiro-journal.md), the tamper demo (`Ledger chain broken at seq N`), the probe with `net blocked` and Exit Code 0 (docs/probes/)
+- [ ] Footage from now on: after each key moment save a screenshot or a short screen recording (Win+Shift+R) and add one line to docs/footage/README.md (date, what it shows, file name). First item: the verify output with tasks 18 and 19 PROVEN
