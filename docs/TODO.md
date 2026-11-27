@@ -108,3 +108,4 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] Report spec (UI/UX, option A): case-file cards with case number and verdict stamp, "Cause of verdict" heading, monospace hashes, `@media print` light theme, no animation or scripts (see project-memory "UI/UX decisions")
 - [ ] Report spec (FR-9): `verify` ends with the summary line (counts and `Open items before merge: N`) and one next-step hint; respect `NO_COLOR`
 - [ ] Before submit: read the Devpost Prizes section (two entries by one owner in Frankenstein: any limit?)
+- [ ] Report spec (FR-9 detail): claim history per task from the ledger: when a task has earlier claims, its card shows them (claim id, verdict, date) and "claim N for task X". Display only; fits the P6 arc (CONTRADICTED, fix, PROVEN). Shrinks first with "HTML report detail"
