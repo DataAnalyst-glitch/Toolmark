@@ -102,3 +102,6 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] README: a "Judges, 60 seconds" line at the top (Pages report link and `npm run demo`)
 - [ ] README: three real output blocks copied from files as they are: the first self-verification (docs/kiro-journal.md), the tamper demo (`Ledger chain broken at seq N`), the probe with `net blocked` and Exit Code 0 (docs/probes/)
 - [ ] Footage from now on: after each key moment save a screenshot or a short screen recording (Win+Shift+R) and add one line to docs/footage/README.md (date, what it shows, file name). First item: the verify output with tasks 18 and 19 PROVEN
+- [ ] docs/threat-model.md (one page): what an agent could do (edit the verifier config, edit the ledger, edit a test, write a fake prompt event, pipe YES), Toolmark's defence for each, and the known limits that remain (drop-last entries, stale-lock race, shell-written ledger lines)
+- [ ] Footage: after FR-8, record the guard blocking an agent write to `.toolmark/` (exit 2 and the message) for the video
+- [ ] T1: spec-mode proof line: specs written in Kiro spec mode and tasks run with "Start task" (`.kiro/specs/toolmark-core/tasks.meta.json`, probe cell 6 events)
