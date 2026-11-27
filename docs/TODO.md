@@ -109,3 +109,8 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] Report spec (FR-9): `verify` ends with the summary line (counts and `Open items before merge: N`) and one next-step hint; respect `NO_COLOR`
 - [ ] Before submit: read the Devpost Prizes section (two entries by one owner in Frankenstein: any limit?)
 - [ ] Report spec (FR-9 detail): claim history per task from the ledger: when a task has earlier claims, its card shows them (claim id, verdict, date) and "claim N for task X". Display only; fits the P6 arc (CONTRADICTED, fix, PROVEN). Shrinks first with "HTML report detail"
+
+## PRD v1.15 (Nov 24)
+- [ ] Probe P10 (scratch workspace, IDE and CLI): does PreToolUse exit 2 stop fs_write and execute_pwsh, for the main agent and a spec sub-agent; what the agent does next. Before building FR-8
+- [ ] FR-8 guard (extended): protect .toolmark/, the verifier config folder, .kiro/hooks/toolmark-*.json; best-effort shell match; block agent runs of verify and allow; never block src/ or test/
+- [ ] FR-22 evidence gate: PreTaskExec exit 2 on an open CONTRADICTED claim; `allow <claim id>` with YES; fail open on a broken ledger; one recorded run for the video (Nov 28)

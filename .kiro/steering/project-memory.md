@@ -17,7 +17,7 @@ Toolmark = evidence layer for Kiro agent sessions. An agent's "done" (`[x]` in t
 - Design: D1 verifier owner-side; D2 no verifier = UNKNOWN; D3 do not rely on PostTaskExec alone; D4 ledger in `.toolmark/`, agent writes denied; D5 snapshots include untracked files; D6 OWNER_DECISION ticks need a user prompt; D7 never auto-run agent code outside the sandbox; D8 probes as a sandbox on/off x IDE/CLI matrix.
 
 ## Now (Nov 24)
-T2 core spec toolmark-core: all 19 tasks done, 176 tests pass, first self-verification (tasks 18 and 19 PROVEN, task 17 UNKNOWN NO_VERIFIER). Probes P1 to P9 done; FR-18 cut (PRD v1.12). PRD at v1.14. Next: spec toolmark-report (FR-5, FR-6, FR-9, D1, D5, P9, evidence trail, coverage rows). Then init, guard, custom agent, MCP, Power, Web and Crew probes, demo workspace, README, video, write-up. Locked lines: hook "Every Kiro tick, backed by your own test."; supporting "An agent's 'done' is a claim, not evidence."
+T2 core spec toolmark-core: all 19 tasks done, 176 tests pass, first self-verification (tasks 18 and 19 PROVEN, task 17 UNKNOWN NO_VERIFIER). Probes P1 to P9 done; FR-18 cut (PRD v1.12). PRD at v1.15 (FR-22 evidence gate added, FR-8 extended with probe P10 first, FR-20 cut). Next: spec toolmark-report (FR-5, FR-6, FR-9, D1, D5, P9, evidence trail, coverage rows). Then init, guard, custom agent, MCP, Power, Web and Crew probes, demo workspace, README, video, write-up. Locked lines: hook "Every Kiro tick, backed by your own test."; supporting "An agent's 'done' is a claim, not evidence."
 
 ## Style
 Reply in Telugu with English technical terms; concise; one step at a time; honest critique with sources; ratings are estimates, never guarantees.
