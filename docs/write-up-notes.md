@@ -22,6 +22,9 @@ J11 test: after seeing the project, can a judge tell another judge what it is in
 A judge opens one link, sees a report where a ticked Kiro task is CONTRADICTED with its reason, then runs `npm run demo` and gets the same report in 60 seconds.
 GO only if a person who has not seen the project can do this from the README alone.
 
+## Theme (A+ forensic noir)
+A toolmark is the mark a tool leaves at a scene. Every Kiro tick leaves one too: Toolmark examines it with the owner's own test. Theme line for the report header and the video: "Every tick leaves a mark." Verdict words, reasons and numbers are never themed.
+
 ## Story line (supporting, not a third slogan)
 Toolmark checks its own claims too: its own spec ticks were verified by Toolmark (tasks 18 and 19 PROVEN, task 17 UNKNOWN), and every number in the README and write-up has a row in `docs/claims.md` with a check (P8).
 

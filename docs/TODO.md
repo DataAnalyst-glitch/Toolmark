@@ -105,7 +105,7 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] docs/threat-model.md (one page): what an agent could do (edit the verifier config, edit the ledger, edit a test, write a fake prompt event, pipe YES), Toolmark's defence for each, and the known limits that remain (drop-last entries, stale-lock race, shell-written ledger lines)
 - [ ] Footage: after FR-8, record the guard blocking an agent write to `.toolmark/` (exit 2 and the message) for the video
 - [ ] T1: spec-mode proof line: specs written in Kiro spec mode and tasks run with "Start task" (`.kiro/specs/toolmark-core/tasks.meta.json`, probe cell 6 events)
-- [ ] Report spec (UI/UX, option A): case-file cards with case number and verdict stamp, "Cause of verdict" heading, monospace hashes, `@media print` light theme, no animation or scripts (see project-memory "UI/UX decisions")
+- [ ] Report spec (UI/UX, option A+ forensic noir; inline SVG header, evidence-tape strip, theme line "Every tick leaves a mark."): case-file cards with case number and verdict stamp, "Cause of verdict" heading, monospace hashes, `@media print` light theme, no animation or scripts (see project-memory "UI/UX decisions")
 - [ ] Report spec (FR-9): `verify` ends with the summary line (counts and `Open items before merge: N`) and one next-step hint; respect `NO_COLOR`
 - [ ] Before submit: read the Devpost Prizes section (two entries by one owner in Frankenstein: any limit?)
 - [ ] Report spec (FR-9 detail): claim history per task from the ledger: when a task has earlier claims, its card shows them (claim id, verdict, date) and "claim N for task X". Display only; fits the P6 arc (CONTRADICTED, fix, PROVEN). Shrinks first with "HTML report detail"
@@ -118,3 +118,8 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 ## PRD v1.16 (Nov 24)
 - [ ] After FR-14: in a clean workspace, time Power import to the first verdict with a stopwatch; write the steps and the time in docs/kiro-journal.md; README "adopt in 5 minutes" uses the real time (P7)
 - [ ] T5: for each feedback post to Kiro, add a journal row (date, link, finding, probe file, any reply)
+
+## Theme A+ forensic noir (Nov 24)
+- [ ] Video: crime-scene narration in the opening ("the agent left a claim; Toolmark examines the evidence"), the name explained once ("a toolmark is the mark a tool leaves"), end card with the locked hook line
+- [ ] Devpost cover image and README screenshot in the same style (real report capture, not a mockup)
+- [ ] D5 contrast test includes the amber tape strip and the SVG colors that sit behind text
