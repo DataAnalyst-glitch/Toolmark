@@ -114,3 +114,7 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] Probe P10 (scratch workspace, IDE and CLI): does PreToolUse exit 2 stop fs_write and execute_pwsh, for the main agent and a spec sub-agent; what the agent does next. Before building FR-8
 - [ ] FR-8 guard (extended): protect .toolmark/, the verifier config folder, .kiro/hooks/toolmark-*.json; best-effort shell match; block agent runs of verify and allow; never block src/ or test/
 - [ ] FR-22 evidence gate: PreTaskExec exit 2 on an open CONTRADICTED claim; `allow <claim id>` with YES; fail open on a broken ledger; one recorded run for the video (Nov 28)
+
+## PRD v1.16 (Nov 24)
+- [ ] After FR-14: in a clean workspace, time Power import to the first verdict with a stopwatch; write the steps and the time in docs/kiro-journal.md; README "adopt in 5 minutes" uses the real time (P7)
+- [ ] T5: for each feedback post to Kiro, add a journal row (date, link, finding, probe file, any reply)
