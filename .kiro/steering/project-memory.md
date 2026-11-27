@@ -16,8 +16,8 @@ Toolmark = evidence layer for Kiro agent sessions. An agent's "done" (`[x]` in t
 - Judging (Devpost email): five equal criteria: Potential Impact, Technological Implementation, Design, Innovation, Presentation. Open list and next steps: docs/TODO.md.
 - Design: D1 verifier owner-side; D2 no verifier = UNKNOWN; D3 do not rely on PostTaskExec alone; D4 ledger in `.toolmark/`, agent writes denied; D5 snapshots include untracked files; D6 OWNER_DECISION ticks need a user prompt; D7 never auto-run agent code outside the sandbox; D8 probes as a sandbox on/off x IDE/CLI matrix.
 
-## Now
-T1 is done except the name search and the IDE version. T2 in progress: spec toolmark-core (requirements, design, tasks approved); tasks run one at a time (Task 1 done, next Task 2 canon.mjs). Later: report spec (FR-5, 6, 9), guard (FR-8; FR-18 cut in PRD v1.12 after probe P9), init (FR-17), MCP (FR-13), custom agent (FR-16), Web and Crew probes (FR-15), hook recorder docs (FR-19), stretch FR-20 and FR-21, Power (FR-14). Resume: git pull, open tasks.md, Start task, run node --test test/<module>.test.mjs, then scripts/task-done.ps1 -Task n -Credits x. Dates and priorities are in PRD section 11. GitHub: DataAnalyst-glitch/Toolmark (private); changes from the Kiro Web assistant come as pull requests.
+## Now (Nov 24)
+T2 core spec toolmark-core: all 19 tasks done, 176 tests pass, first self-verification (tasks 18 and 19 PROVEN, task 17 UNKNOWN NO_VERIFIER). Probes P1 to P9 done; FR-18 cut (PRD v1.12). PRD at v1.14. Next: spec toolmark-report (FR-5, FR-6, FR-9, D1, D5, P9, evidence trail, coverage rows). Then init, guard, custom agent, MCP, Power, Web and Crew probes, demo workspace, README, video, write-up. Locked lines: hook "Every Kiro tick, backed by your own test."; supporting "An agent's 'done' is a claim, not evidence."
 
 ## Style
 Reply in Telugu with English technical terms; concise; one step at a time; honest critique with sources; ratings are estimates, never guarantees.
