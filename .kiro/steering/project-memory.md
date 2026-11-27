@@ -28,3 +28,15 @@ Reply in Telugu with English technical terms; concise; one step at a time; hones
 - CLI `verify` ends with one summary line (verdict counts and `Open items before merge: N`, the FR-9 line) and one next-step hint; it respects `NO_COLOR`.
 - Setup (Power, init): three steps, each with "you should see"; always tell the user to reload the window and check the Agent Hooks panel.
 - Category stays Frankenstein for Toolmark. The owner's other entry is also Frankenstein; the two write-ups must not share text.
+
+## Locked decisions (owner, Nov 24; change only with the owner's explicit unlock)
+- PRD v1.15 is LOCKED. In scope since v1.13: D4 Pages demo report, P6 demo workspace, P7 numbers card, T5 findings to Kiro, S4 public on Nov 29, P8 claims table with value checks, P9 PR template with the generated line, D5 contrast test (AA ratio, 14px body, focus style), T1 format with an "Observed result" and a "Without Kiro" column, FR-16 file notes, FR-22 evidence gate, FR-8 extended (probe P10 first). Cut: FR-18 (P9 evidence), FR-20 (time box moved to FR-22).
+- Cut ladder (time only): FR-14, FR-13, FR-21, FR-15 (Crew, then Web), FR-16, FR-22, test-change warning, HTML report detail.
+- Lines: hook "Every Kiro tick, backed by your own test."; supporting "An agent's 'done' is a claim, not evidence."; identity "Toolmark checks every ticked Kiro task with your own test." Same words in README line 1 to 2, video first 10 s and end card, Devpost tagline.
+- Story: Toolmark guards three moments: before a write (FR-8, PreToolUse), at the tick (collector), before the next task (FR-22, PreTaskExec). Supporting story: Toolmark checks its own claims too (self-verification, P8).
+- Framing: additive to Kiro, never adversarial; never name or describe other projects anywhere; no uniqueness or compliance claims.
+- UI/UX: option A (see "UI/UX decisions"). Report extras (display only, first to shrink): evidence trail per claim, run durations, claim history, coverage rows for every surface ("Not tested in this project").
+- Category: Frankenstein. The owner's other entry is also Frankenstein, with its own calm UI; the write-ups share no text.
+- Judge journey (Dec 3 GO/NO-GO): a judge opens one link, sees a CONTRADICTED claim with its reason, runs `npm run demo` and gets the same report in 60 seconds.
+- Process: assistant reviews every task with adversarial sandbox tests and says what it could not test; owner commands one per block; `scripts/sync.ps1` for pull and push; credits budget for Toolmark 500 (IDE plus this Web chat), measured from Nov 25; review points at 240 and 120 remaining.
+
