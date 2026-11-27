@@ -123,3 +123,7 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] Video: crime-scene narration in the opening ("the agent left a claim; Toolmark examines the evidence"), the name explained once ("a toolmark is the mark a tool leaves"), end card with the locked hook line
 - [ ] Devpost cover image and README screenshot in the same style (real report capture, not a mockup)
 - [ ] D5 contrast test includes the amber tape strip and the SVG colors that sit behind text
+
+## CI (T4, Nov 24)
+- [ ] toolmark-report spec task 1: Kiro writes .github/workflows/ci.yml (ubuntu and windows, Node 24, npm ci, npm test, contents: read, no secrets); first run green; badge in README
+- [ ] After each pushed task: the assistant checks the CI run (gh run list) in addition to the sandbox review
