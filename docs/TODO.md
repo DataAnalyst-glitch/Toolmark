@@ -105,3 +105,6 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] docs/threat-model.md (one page): what an agent could do (edit the verifier config, edit the ledger, edit a test, write a fake prompt event, pipe YES), Toolmark's defence for each, and the known limits that remain (drop-last entries, stale-lock race, shell-written ledger lines)
 - [ ] Footage: after FR-8, record the guard blocking an agent write to `.toolmark/` (exit 2 and the message) for the video
 - [ ] T1: spec-mode proof line: specs written in Kiro spec mode and tasks run with "Start task" (`.kiro/specs/toolmark-core/tasks.meta.json`, probe cell 6 events)
+- [ ] Report spec (UI/UX, option A): case-file cards with case number and verdict stamp, "Cause of verdict" heading, monospace hashes, `@media print` light theme, no animation or scripts (see project-memory "UI/UX decisions")
+- [ ] Report spec (FR-9): `verify` ends with the summary line (counts and `Open items before merge: N`) and one next-step hint; respect `NO_COLOR`
+- [ ] Before submit: read the Devpost Prizes section (two entries by one owner in Frankenstein: any limit?)

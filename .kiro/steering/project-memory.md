@@ -21,3 +21,10 @@ T1 is done except the name search and the IDE version. T2 in progress: spec tool
 
 ## Style
 Reply in Telugu with English technical terms; concise; one step at a time; honest critique with sources; ratings are estimates, never guarantees.
+
+## UI/UX decisions (owner, Nov 24)
+- Theme: option A, subtle Kiroween. HTML report styled as an evidence autopsy: each claim is a "case file" card with a case number and a verdict stamp (word plus color), headings such as "Case file" and "Cause of verdict", hashes in monospace, charcoal background, restrained amber, green and red. No ghosts, tombstones, spooky fonts, animation or scripts. Light theme for print (`@media print`). Clarity before look.
+- Users are developers and PR reviewers, so the dark look fits; color is never the only signal (NFR-8, D5).
+- CLI `verify` ends with one summary line (verdict counts and `Open items before merge: N`, the FR-9 line) and one next-step hint; it respects `NO_COLOR`.
+- Setup (Power, init): three steps, each with "you should see"; always tell the user to reload the window and check the Agent Hooks panel.
+- Category stays Frankenstein for Toolmark. The owner's other entry is also Frankenstein; the two write-ups must not share text.
