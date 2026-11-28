@@ -23,7 +23,7 @@ A judge opens one link, sees a report where a ticked Kiro task is CONTRADICTED w
 GO only if a person who has not seen the project can do this from the README alone.
 
 ## Theme (A+ forensic noir)
-A toolmark is the mark a tool leaves at a scene. Every Kiro tick leaves one too: Toolmark examines it with the owner's own test. Theme line for the report header and the video: "Every tick leaves a mark." Verdict words, reasons and numbers are never themed.
+A toolmark is the mark a tool leaves at a scene. Report vocabulary: case file, examination, cause of verdict; never "autopsy". Every Kiro tick leaves one too: Toolmark examines it with the owner's own test. Theme line for the report header and the video: "Every tick leaves a mark." Verdict words, reasons and numbers are never themed.
 
 ## Story line (supporting, not a third slogan)
 Toolmark checks its own claims too: its own spec ticks were verified by Toolmark (tasks 18 and 19 PROVEN, task 17 UNKNOWN), and every number in the README and write-up has a row in `docs/claims.md` with a check (P8).

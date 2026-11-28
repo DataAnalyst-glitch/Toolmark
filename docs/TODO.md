@@ -30,7 +30,7 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 ## Parked ideas (not in the PRD; need "lock ok")
 - I-32 Coverage row for the validation sub-agent ("not applicable" for Spec agents).
 - I-33 Read on-disk session and task records as a capture source if sub-agent hooks do not fire.
-- Autopsy-style HTML report as a Kiroween theme (COULD).
+- Case-file style HTML report as a Kiroween theme (now D1).
 ## Added Nov 23 (from the judging email and Kiro videos)
 - [x] PRD v1.8 applied (includes v1.7): headline, HTML report, Open items, test-change warning, FR-15 Web and Crew probes, FR-16 custom agent
 - [x] Judging criteria saved in docs/rules-summary.md
@@ -69,7 +69,7 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 ## Added Nov 24 (PRD v1.11, final scope)
 - [ ] PRD is final scope: only fixes, section 10.1 items and time cuts
 - [ ] T2 smoke task (core task 18): also check that .gitignore does not ignore .kiro and that LICENSE exists (S1)
-- [ ] T3: report spec includes the evidence-autopsy HTML look (D1), helpful error messages (D3), PR summary line on a real PR (P5)
+- [ ] T3: report spec includes the case-file HTML look (D1), helpful error messages (D3), PR summary line on a real PR (P5)
 - [ ] T3: GitHub Actions workflow npm ci + npm test, README badge (T4)
 - [ ] Nov 28: privacy review of docs/probes/*.events.jsonl before going public (S2)
 - [ ] Dec 1: self-audit numbers (P4)
@@ -127,3 +127,11 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 ## CI (T4, Nov 24)
 - [ ] toolmark-report spec task 1: Kiro writes .github/workflows/ci.yml (ubuntu and windows, Node 24, npm ci, npm test, contents: read, no secrets); first run green; badge in README
 - [ ] After each pushed task: the assistant checks the CI run (gh run list) in addition to the sandbox review
+
+## Review notes (Nov 24, PRD v1.17)
+- [ ] README "Judges, 60 seconds" line carries one real number from repo files (P6 run or self-audit counts), linked
+- [ ] README credits claim, honest form: "No credits in normal operation (command hooks only, no model calls, no network); a capture failure gives the agent one extra reply (probe P4)"
+- [ ] P10 and the FR-22 run: record the agent's reply after the block word for word, for the README
+- [ ] README "Tested on": Kiro IDE version (still not recorded: Help > About), Kiro CLI version, Windows 11, Node 24, CI ubuntu and windows
+- [ ] P7: where two numbers count different things (credit log vs Kiro usage page), a small table says what each counts; small samples are called small
+- [ ] FR-8 and FR-22: latency test, median of 20 real hook starts under 200 ms
