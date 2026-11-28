@@ -137,3 +137,7 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] FR-8 and FR-22: latency test, median of 20 real hook starts under 200 ms
 
 - [ ] Self-audit: keep docs/self-audit.md current (numbers A, B, C); before the report spec starts, give its tasks a verifier in the owner config
+
+## Parked (not in the PRD; decide at the Dec 1 check only if every MUST and SHOULD item is done)
+- [ ] Idea: read-only Toolmark Crew app (agent and skill that read a project's report and ledger and explain verdicts; no verify, no writes), published to the Crew App Store registry. Only if probe FR-15 Crew shows what Crew exposes; Toolmark capture does not run in Crew (task and file events do not fire there, per the Crew hooks docs). Registry review time is unknown, so a listing before Dec 4 is not assumed. Needs the owner's "lock ok" and a PRD change
+- [ ] FR-14 day (Nov 30): check the Kiro docs for a community submission path to kiro.dev/powers; submit if one exists; "Import power from GitHub" stays the documented path either way
