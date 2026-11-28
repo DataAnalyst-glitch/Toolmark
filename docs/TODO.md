@@ -135,3 +135,5 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] README "Tested on": Kiro IDE version (still not recorded: Help > About), Kiro CLI version, Windows 11, Node 24, CI ubuntu and windows
 - [ ] P7: where two numbers count different things (credit log vs Kiro usage page), a small table says what each counts; small samples are called small
 - [ ] FR-8 and FR-22: latency test, median of 20 real hook starts under 200 ms
+
+- [ ] Self-audit: keep docs/self-audit.md current (numbers A, B, C); before the report spec starts, give its tasks a verifier in the owner config
