@@ -28,8 +28,8 @@ test('1.3 matrix has exactly ubuntu-latest and windows-latest', () => {
 });
 
 test('1.4 Node 24 via setup-node', () => {
-  assert.match(ci, /actions\/checkout@v4/);
-  assert.match(ci, /actions\/setup-node@v4/);
+  assert.match(ci, /actions\/checkout@v5/);
+  assert.match(ci, /actions\/setup-node@v5/);
   assert.match(ci, /node-version:\s*"?24"?\s*$/m);
 });
 

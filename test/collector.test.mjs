@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join, resolve, sep } from "node:path";
 import { handleEvent } from "../src/collector.mjs";
 import { parseEntry, verifyChain } from "../src/ledger.mjs";
 import { readLines } from "../src/append.mjs";
@@ -39,7 +39,13 @@ function fixtureEvents(dir) {
   const first = rows[0].data.session_id;
   return rows
     .filter((r) => r.data.session_id === first)
-    .map((r) => JSON.parse(JSON.stringify(r.data).split(JSON.stringify(orig).slice(1, -1)).join(JSON.stringify(dir).slice(1, -1))));
+    .map((r) => {
+      const esc = (s) => JSON.stringify(s).slice(1, -1);
+      const re = new RegExp(esc(orig).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '((?:\\\\\\\\[^"\\\\]+)*)', "g");
+      const json = JSON.stringify(r.data).replace(re, (_m, rest) =>
+        esc(dir) + rest.split("\\\\").join(esc(sep)));
+      return JSON.parse(json);
+    });
 }
 
 test("cell 6 events: one Claim from two sources, Stop snapshot, intact chain", () => {
