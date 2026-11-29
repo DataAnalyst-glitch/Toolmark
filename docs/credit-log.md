@@ -44,3 +44,4 @@
 | Nov 30 2026 | CI fix (collector test paths on Linux, fail-fast off, actions v5; outside tasks.md) | T2 | 0.52 | n/a | n/a | n/a | commit e9ad2ca, Default agent chat |
 | Nov 30 2026 | toolmark-report task 3 | T2 | 6.14 | n/a | n/a | n/a | spec toolmark-report |
 | Nov 30 2026 | toolmark-report task 4 | T2 | 2.83 | n/a | n/a | n/a | spec toolmark-report |
+| Nov 30 2026 | toolmark-report task 5 | T2 | 4.6 | n/a | n/a | n/a | spec toolmark-report |

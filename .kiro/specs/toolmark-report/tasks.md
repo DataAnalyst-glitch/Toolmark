@@ -69,8 +69,8 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
     - Design section: Correctness Properties
     - Check: `node --test test/report-palette.test.mjs`
 
-- [ ] 5. Implement `src/report/summary.mjs` (positions, Current_Claims, Open_Items, summary lines)
-  - [ ] 5.1 Implement `withPositions`, `currentClaims`, `summarize`, `nextStep`, `openItemsLine`, `verifySummaryLine`, `VERDICTS`, `REASON_CODES`
+- [x] 5. Implement `src/report/summary.mjs` (positions, Current_Claims, Open_Items, summary lines)
+  - [x] 5.1 Implement `withPositions`, `currentClaims`, `summarize`, `nextStep`, `openItemsLine`, `verifySummaryLine`, `VERDICTS`, `REASON_CODES`
     - Trust is by line position, never by the stored `seq` field; Task_Key is `specPath` plus `taskId`; Open_Item rule and the next-step table as in the design; a Claim without a verdict counts as UNKNOWN; this one function backs the report, the `report` output and the `verify` summary line
     - Create the shared test helper `test/report-arbitraries.mjs` (no top-level side effects): valid Ledger generator that serializes through the real `buildEntry` and `serializeEntry`, a `gapLines` generator, an `awfulString` generator
     - Example tests in `test/report-summary.test.mjs`: one example per row of the next-step table, same `taskId` in two specs gives two Current_Claims, PROVEN claim after a break counts as an Open_Item, zero-config claims give UNKNOWN NO_VERIFIER with "add a verifier", the Open_Items_Line has the four counts and the head hash, `Open items before merge: 0` has no Forbidden_State_Word
@@ -79,13 +79,13 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
     - Check: `node --test test/report-summary.test.mjs`
     - _Requirements: 3.2, 5.1, 5.12, 6.1, 6.2, 6.3, 6.5, 6.6, 6.7, 6.8, 2.9, 15.3, 16.2, 16.3_
 
-  - [ ] 5.2 Write property test for the Open_Items count
+  - [x] 5.2 Write property test for the Open_Items count
     - **Property 3: Open_Items count is consistent under an intact or a broken chain**
     - **Validates: Requirements 2.9, 6.1, 6.2, 6.5, 6.6, 21.3**
     - Design section: Correctness Properties
     - Check: `node --test test/report-summary.test.mjs`
 
-  - [ ] 5.3 Write property test for Current_Claim selection and case numbering
+  - [x] 5.3 Write property test for Current_Claim selection and case numbering
     - **Property 10: Current_Claim selection and case numbering are correct for any claim set**
     - **Validates: Requirements 3.2, 5.1, 5.12**
     - Design section: Correctness Properties
