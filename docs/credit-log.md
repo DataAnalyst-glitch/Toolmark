@@ -37,3 +37,7 @@
 | Nov 24 2026 | core task 18 | T2 | 1.44 | n/a | n/a | n/a | spec toolmark-core |
 | Nov 30 2026 | core task 19 | T2 | 1.19 | n/a | n/a | n/a | spec toolmark-core |
 | Nov 30 2026 | toolmark-report task 1 | T2 | 2.73 | n/a | n/a | n/a | spec toolmark-report |
+| Nov 29 2026 | build start balance | - | 0 | n/a | n/a | 397 | owner reported the Kiro balance before the report spec build |
+| Nov 30 2026 | verify crash fix (null instead of undefined in findings; outside tasks.md) | T2 | 1.58 | n/a | n/a | n/a | commit e7ba259, Default agent chat |
+| Nov 30 2026 | task-done -Spec parameter and staging paths (outside tasks.md) | T2 | 0.29 | n/a | n/a | n/a | commit 1e21686, Default agent chat |
+| Nov 30 2026 | CI fix (collector test paths on Linux, fail-fast off, actions v5; outside tasks.md) | T2 | 0.52 | n/a | n/a | n/a | commit e9ad2ca, Default agent chat |
