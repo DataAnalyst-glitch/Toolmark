@@ -244,7 +244,7 @@ NOTE (owner action, not a task): the dev dependency `fast-check` is added by the
   - Check: `node --test test/smoke.test.mjs`
   - _Requirements: 1.2, 1.5, 1.6, 8.19, 11.4_
 
-- [ ] 19. Final checkpoint - Ensure all tests pass
+- [x] 19. Final checkpoint - Ensure all tests pass
   - Run `npm test` (runs `node --test`). Ensure all tests pass, ask the user if questions arise.
 
 ## Notes
