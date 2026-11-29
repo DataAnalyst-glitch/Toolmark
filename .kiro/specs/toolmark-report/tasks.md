@@ -123,28 +123,29 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
   - Check: `node --test test/report-coverage.test.mjs`
   - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 7.10, 15.2_
 
-- [ ] 8. Implement `src/report/model.mjs` (Report_Model)
-  - [ ] 8.1 Implement `buildModel`, `buildCase`, `linkEntriesForClaim`
+- [x] 8. Implement `src/report/model.mjs` (Report_Model)
+  - [x] 8.1 Implement `buildModel`, `buildCase`, `linkEntriesForClaim`
     - `buildModel(lines, coverageData, gaps)` has no I/O; copies Verdict, reason and evidence ids verbatim from `verdict` entries and never imports `verdict.mjs`; run data from linked `finding` entries; tree fingerprint from the first `tree_snapshot` after the Claim position; the three `testsChanged` renderings (list, `missing`, `null` with reason); surface and `(inferred)`; Evidence_Trail with unknown entry types kept under their type name; Claim_History; defensive "not recorded" for absent `exitCode`, `argv`, `durationMs`; every Ledger string wrapped as a `["v", ...]` segment; empty Ledger gives `cases: []`, head hash of 64 zeros
+    - Entries passed to terminationStatus carry the ledger entry ts (withPositions drops it today), so gap records older than a claim do not block COMPLETED or PARTIAL; add an example test for an old gap record.
     - Example tests in `test/report-model.test.mjs`: verbatim copy, empty Ledger, broken chain flags, unknown entry type in the trail, the three `testsChanged` renderings (22.6), superseded-then-PROVEN claim history, a `[REDACTED]` value unchanged
     - Reuses unchanged: `src/ledger.mjs`, `src/append.mjs` (`readLines`, by the caller only), `src/redact.mjs`, `src/report/summary.mjs`, `gaps.mjs`, `termination.mjs`, `coverage.mjs`
     - Design section: model.mjs: Report_Model, Report_Model construction rules
     - Check: `node --test test/report-model.test.mjs`
     - _Requirements: 2.8, 2.9, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 5.2, 5.5, 5.6, 5.7, 5.8, 5.9, 5.10, 5.11, 5.12, 13.7, 13.8, 13.9, 22.6_
 
-  - [ ] 8.2 Write property test for tree fingerprint selection
+  - [x] 8.2 Write property test for tree fingerprint selection
     - **Property 11: Tree fingerprint selection picks the first snapshot after the tick**
     - **Validates: Requirements 3.5**
     - Design section: Correctness Properties
     - Check: `node --test test/report-model.test.mjs`
 
-  - [ ] 8.3 Write property test for the Evidence_Trail
+  - [x] 8.3 Write property test for the Evidence_Trail
     - **Property 12: Evidence_Trail membership and ordering**
     - **Validates: Requirements 3.10, 5.10, 5.11**
     - Design section: Correctness Properties
     - Check: `node --test test/report-model.test.mjs`
 
-  - [ ] 8.4 Write property test for the test-change rendering
+  - [x] 8.4 Write property test for the test-change rendering
     - **Property 15: The test-change rendering is one of three shapes and never changes the Verdict**
     - **Validates: Requirements 3.6, 3.7, 22.4, 22.7**
     - Design section: Correctness Properties

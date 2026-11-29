@@ -23,6 +23,7 @@ export function withPositions(lines) {
     entries.push({
       pos,
       trusted: chain.intact || pos < chain.firstBrokenSeq,
+      ts: e.ts,
       type: e.type,
       payload: e.payload,
     });

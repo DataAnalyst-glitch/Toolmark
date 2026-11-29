@@ -11,6 +11,18 @@
     "6.3 Write property test for gap file parsing": {
       "status": "passed",
       "lastRunTimestamp": 1795990152297
+    },
+    "8.2 Write property test for tree fingerprint selection": {
+      "status": "passed",
+      "lastRunTimestamp": 1795991197041
+    },
+    "8.3 Write property test for the Evidence_Trail": {
+      "status": "passed",
+      "lastRunTimestamp": 1795991198044
+    },
+    "8.4 Write property test for the test-change rendering": {
+      "status": "passed",
+      "lastRunTimestamp": 1795991198469
     }
   },
   "executionHistory": {
@@ -171,6 +183,46 @@
         "executionId": "d1e61f4e-64cf-4793-ab5d-799f8671a7b0",
         "chatSessionId": "sess_9f081f2e-dbc4-4846-8d7a-a0fbd7dc96c9",
         "timestamp": 1795990616803
+      }
+    ],
+    "8. Implement `src/report/model.mjs` (Report_Model)": [
+      {
+        "executionId": "e696cd07-15ff-400b-9c9b-95ff38b6e4a8",
+        "chatSessionId": "sess_41ecb477-c6ea-4595-aa74-fe2ab43b489a",
+        "timestamp": 1795990965538
+      },
+      {
+        "executionId": "e696cd07-15ff-400b-9c9b-95ff38b6e4a8",
+        "chatSessionId": "sess_41ecb477-c6ea-4595-aa74-fe2ab43b489a",
+        "timestamp": 1795991256340
+      }
+    ],
+    "8.1 Implement `buildModel`, `buildCase`, `linkEntriesForClaim`": [
+      {
+        "executionId": "4db5db3d-d6ef-4d7b-805a-f5a201beac13",
+        "chatSessionId": "sess_41ecb477-c6ea-4595-aa74-fe2ab43b489a",
+        "timestamp": 1795991321582
+      }
+    ],
+    "8.2 Write property test for tree fingerprint selection": [
+      {
+        "executionId": "4db5db3d-d6ef-4d7b-805a-f5a201beac13",
+        "chatSessionId": "sess_41ecb477-c6ea-4595-aa74-fe2ab43b489a",
+        "timestamp": 1795991322450
+      }
+    ],
+    "8.3 Write property test for the Evidence_Trail": [
+      {
+        "executionId": "4db5db3d-d6ef-4d7b-805a-f5a201beac13",
+        "chatSessionId": "sess_41ecb477-c6ea-4595-aa74-fe2ab43b489a",
+        "timestamp": 1795991323190
+      }
+    ],
+    "8.4 Write property test for the test-change rendering": [
+      {
+        "executionId": "4db5db3d-d6ef-4d7b-805a-f5a201beac13",
+        "chatSessionId": "sess_41ecb477-c6ea-4595-aa74-fe2ab43b489a",
+        "timestamp": 1795991323829
       }
     ]
   }
