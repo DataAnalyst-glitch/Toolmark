@@ -114,8 +114,8 @@ export const T = Object.freeze({
   // coverage
   coverageLine: (n, m) => `verification coverage ${n} of ${m} tasks`,
   zeroConfig: (m) => `coverage 0 of ${m}: no verifier configured`,
-  unknownReasons: (a, b, c) =>
-    `NO_VERIFIER ${a}, CAPTURE_INCOMPLETE ${b}, SURFACE_UNSUPPORTED ${c}`,
+  unknownReasons: (a, b, c, d) =>
+    `NO_VERIFIER ${a}, CAPTURE_INCOMPLETE ${b}, SURFACE_UNSUPPORTED ${c}, no verdict yet ${d}`,
   notTested: "Not tested in this project",
   coverageNote:
     "A listed row is a record of what a probe observed, not a claim that the surface is supported.",
@@ -194,7 +194,7 @@ const SAMPLE_ARGS = {
   verifyHintNone: ["node src/cli.mjs report"],
   reportWrote: ["a.md", "a.html"],
   chainBrokenAt: [3],
-  unknownReasons: [1, 2, 3],
+  unknownReasons: [1, 2, 3, 4],
 };
 
 function collect(value, out) {

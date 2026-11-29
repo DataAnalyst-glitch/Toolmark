@@ -69,7 +69,7 @@ export function loadCoverageData(path = DEFAULT_COVERAGE_PATH) {
 
 /**
  * data: validated coverage data. summary: the result of summarize().
- * Returns { rows, n, m, countLine, zeroConfig, zeroConfigText, reasonCounts, reasonLine, otherSurfaceClaims }.
+ * Returns { rows, n, m, countLine, zeroConfig, zeroConfigText, reasonCounts, noVerdict, reasonLine, otherSurfaceClaims }.
  */
 export function buildCoverage(data, summary) {
   const items = summary.items;
@@ -106,8 +106,8 @@ export function buildCoverage(data, summary) {
       reasonCounts[it.reasonCode]++;
     }
   }
-  // A Claim without a verdict counts as UNKNOWN with no verifier result (zero-config case).
-  for (const it of items) if (!hasVerdict(it)) reasonCounts.NO_VERIFIER++;
+  // A Claim without a verdict is counted apart from NO_VERIFIER: no verdict has been written yet.
+  const noVerdict = items.filter((it) => !hasVerdict(it)).length;
 
   return {
     rows,
@@ -117,10 +117,12 @@ export function buildCoverage(data, summary) {
     zeroConfig,
     zeroConfigText: zeroConfig ? T.zeroConfig(m) : null,
     reasonCounts,
+    noVerdict,
     reasonLine: T.unknownReasons(
       reasonCounts.NO_VERIFIER,
       reasonCounts.CAPTURE_INCOMPLETE,
       reasonCounts.SURFACE_UNSUPPORTED,
+      noVerdict,
     ),
     otherSurfaceClaims: other,
   };

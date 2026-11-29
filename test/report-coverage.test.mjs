@@ -97,7 +97,8 @@ test("zero-config: no verdicts gives 0 of M and the fixed text", () => {
   assert.equal(cov.m, 2);
   assert.equal(cov.countLine, "verification coverage 0 of 2 tasks");
   assert.equal(cov.zeroConfigText, "coverage 0 of 2: no verifier configured");
-  assert.equal(cov.reasonCounts.NO_VERIFIER, 2);
+  assert.equal(cov.reasonCounts.NO_VERIFIER, 0);
+  assert.equal(cov.noVerdict, 2);
 });
 
 test("zero-config text is absent when M is 0 or a verifier ran", () => {
@@ -128,7 +129,25 @@ test("reason-code counts over Current_Claims", () => {
     ]),
   );
   assert.deepEqual(cov.reasonCounts, { NO_VERIFIER: 1, CAPTURE_INCOMPLETE: 2, SURFACE_UNSUPPORTED: 1 });
-  assert.equal(cov.reasonLine, "NO_VERIFIER 1, CAPTURE_INCOMPLETE 2, SURFACE_UNSUPPORTED 1");
+  assert.equal(cov.reasonLine, "NO_VERIFIER 1, CAPTURE_INCOMPLETE 2, SURFACE_UNSUPPORTED 1, no verdict yet 0");
+  assert.equal(cov.noVerdict, 0);
   assert.equal(cov.n, 4);
   assert.equal(cov.m, 5);
+});
+
+test("one unverified claim next to a verifier-configured claim: NO_VERIFIER 0, no verdict yet 1", () => {
+  const cov = buildCoverage(data, sum([claim("1"), verdict(0, 0), claim("2")]));
+  assert.equal(cov.reasonCounts.NO_VERIFIER, 0);
+  assert.equal(cov.noVerdict, 1);
+  assert.equal(cov.reasonLine, "NO_VERIFIER 0, CAPTURE_INCOMPLETE 0, SURFACE_UNSUPPORTED 0, no verdict yet 1");
+  assert.equal(cov.n, 1);
+  assert.equal(cov.m, 2);
+});
+
+test("CLI row: task hook Unknown, sub-agent hooks Captured", () => {
+  const cli = buildCoverage(data, emptySummary).rows[1];
+  assert.equal(cli.sources["task hook"], "Unknown");
+  assert.equal(cli.sources["sub-agent hooks"], "Captured");
+  assert.equal(cli.sources["tool hook"], "Captured");
+  assert.equal(cli.sources.git, "Captured");
 });
