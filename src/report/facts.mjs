@@ -1,8 +1,8 @@
 // Fact registry, the fixed Markdown layout table and the Markdown fact extractor
 // (design: facts.mjs: fact-set extraction design). Pure. The Markdown_Report has no markers:
 // a fact is identified by heading text, row label and column name, all taken from MD_LAYOUT.
-// The HTML extractor is added in task 10.
-import { T, f, v, visibleMd, normalizeNl } from "./text.mjs";
+// The HTML extractor reads data-fact and data-scope attributes with built-in regular expressions.
+import { T, f, v, visibleMd, normalizeNl, unescapeHtml } from "./text.mjs";
 import { nextStep, VERDICTS } from "./summary.mjs";
 
 export const FACTS = Object.freeze([
@@ -274,5 +274,43 @@ export function extractFactsMd(md) {
     }
   }
   flushCause();
+  return out;
+}
+
+// ---- HTML extractor ----
+
+const START_TAG = /<([a-zA-Z][a-zA-Z0-9]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/g;
+const stripTags = (s) => s.replace(/<[^>]*>/g, "");
+const htmlText = (s) => normalizeNl(unescapeHtml(stripTags(s)));
+
+/**
+ * Returns a Set of factKey strings read from an HTML_Report by its data-fact and data-scope
+ * attributes. A table row carries the fact: its cells are joined with one space, except a
+ * terminationStatus row, whose status and positions cells are joined as "status: positions".
+ */
+export function extractFactsHtml(html) {
+  const out = new Set();
+  const src = String(html);
+  START_TAG.lastIndex = 0;
+  let m;
+  while ((m = START_TAG.exec(src)) !== null) {
+    const tag = m[1];
+    const fm = /\sdata-fact="([^"]*)"/.exec(m[2]);
+    if (!fm) continue;
+    const sm = /\sdata-scope="([^"]*)"/.exec(m[2]);
+    const kind = fm[1];
+    const scope = sm ? htmlText(sm[1]) : "";
+    const end = src.indexOf(`</${tag}>`, START_TAG.lastIndex);
+    if (end < 0) continue;
+    const inner = src.slice(START_TAG.lastIndex, end);
+    let value;
+    if (tag === "tr") {
+      const cells = [...inner.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g)].map((c) => htmlText(c[1]));
+      value = kind === "terminationStatus" ? `${cells[1] ?? ""}: ${cells[2] ?? ""}` : cells.join(" ");
+    } else {
+      value = htmlText(inner);
+    }
+    out.add(factKey(kind, scope, value));
+  }
   return out;
 }

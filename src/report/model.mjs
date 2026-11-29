@@ -5,6 +5,7 @@
 import { withPositions, summarize } from "./summary.mjs";
 import { terminationStatus } from "./termination.mjs";
 import { buildCoverage, SURFACES } from "./coverage.mjs";
+import { layoutBoard } from "./board.mjs";
 import { T, f, v } from "./text.mjs";
 
 const EMPTY_COVERAGE = Object.freeze({ version: 1, surfaces: Object.freeze({}) });
@@ -175,6 +176,6 @@ export function buildModel(lines, coverageData, gaps) {
         reasonSeg: [r.reason],
       })),
     },
-    board: null, // filled by the board task (design: board.mjs)
+    board: cases.length > 0 ? layoutBoard(cases, entries) : null,
   };
 }

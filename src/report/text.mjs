@@ -180,6 +180,18 @@ export const T = Object.freeze({
   boardDesc: (items, lines) => `Evidence board with ${items} items and ${lines} lines`,
   boardLineCurrent: "superseded by",
   boardLineNext: "then",
+  boardStepTick: "tick",
+  boardStepTestRun: "test run",
+  boardStepVerdict: "verdict",
+  boardStepSnapshot: "snapshot",
+  boardStepSource: "claim source",
+  boardStepFix: "fix",
+  boardTo: " to ",
+  boardStart: "start",
+  boardItemSeq: (n) => `seq ${n}`,
+  boardLineLabel: (step, a, b) => `${step} (seq ${a} to ${b})`,
+  colLabel: "Label",
+  testsChangedNote: "The test-change record does not change the Verdict.",
 });
 
 // Neutral sample arguments, so tests can render every template function.

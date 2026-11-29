@@ -160,42 +160,45 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
   - Check: `node --test test/report-markdown.test.mjs`
   - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.7, 4.8, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 5.10, 5.12, 5.13, 6.4, 7.6, 7.7, 7.8, 13.5, 14.2, 14.3, 2.12, 2.13, 2.14_
 
-- [ ] 10. Implement `src/report/board.mjs` and `src/report/html.mjs`
-  - [ ] 10.1 Implement `layoutBoard`, `renderBoardSvg`, `renderHtml` and `extractFactsHtml`
+- [x] 10. Implement `src/report/board.mjs` and `src/report/html.mjs`
+  - [x] 10.1 Implement `layoutBoard`, `renderBoardSvg`, `renderHtml` and `extractFactsHtml`
     - `board.mjs`: deterministic lane layout, labelled red-string lines between consecutive items, history-to-current line, 60-item cap with the "left out" count, `<title>` and `<desc>` with counts, Board_Table rows for every item (never truncated), all colors from `PALETTE`
     - `html.mjs`: one self-contained file, inline `<style>` from `buildCss`, `lang`, `<title>`, ordered headings; header with the one inline SVG (fog and moon, text alternative) and the line "Every tick leaves a mark."; one amber evidence-tape strip; sections in the same order as the Markdown_Report with the board and Board_Table after the cards and before the coverage table; `data-fact` and `data-scope` on every fact element; coverage bar labelled `N of M tasks`; Verdict_Stamp with word text and a different border style per Verdict; headings "Case file", "Examination", "Cause of verdict"; escape every Ledger value through `renderSegs`; no `<script`, no `on*` attribute, no `<link`, no `@import`, no `url(`, no external URL, no web font, no animation
     - Add `extractFactsHtml` to `facts.mjs` (additive; built-in regular expression only)
+    - The Open items bullet in the HTML_Report reuses `openItemSegs` from `src/report/facts.mjs`, so the Markdown and HTML bullet text are the same.
+    - The HTML tags exactly the fact set that `facts.mjs` `MD_LAYOUT` defines (Summary: only Ledger head hash; coverage: only the four capture-source columns, not Probe file or Claims).
+    - Task text and every plain string from the model (`claimId`, `specPath`, `taskId`, `baselineSha`, `evidenceIds`) are escaped; a task text `<script>x</script>` shows as text and adds no element.
     - Example tests in `test/report-html.test.mjs`: the generated file contains none of the banned constructs, a task text of `<script>alert(1)</script>` is shown as characters, each Verdict stamp has its word, every color in the generated CSS and SVG is a Palette color, no `font-size` below 14px, link focus rule present even with no link, print block present, board holds the item and line counts, a 70-entry Ledger shows 60 plus the left-out text with 70 table rows
     - Reuses unchanged: `src/report/palette.mjs`, `text.mjs`, `model.mjs`, `facts.mjs`
     - Design section: Evidence board layout algorithm, html.mjs, Palette, facts.mjs
     - Check: `node --test test/report-html.test.mjs`
     - _Requirements: 4.6, 7.7, 9.1, 9.2, 9.3, 9.5, 9.7, 9.8, 9.9, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.10, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 11.9, 12.3, 12.4, 12.5, 12.6, 14.3_
 
-  - [ ] 10.2 Write property test for the Evidence_Board
+  - [x] 10.2 Write property test for the Evidence_Board
     - **Property 14: The Evidence_Board shows only Ledger-derived or Fixed_Text values and respects the 60-item cap**
     - **Validates: Requirements 11.2, 11.8**
     - Design section: Correctness Properties
     - Check: `node --test test/report-html.test.mjs`
 
-  - [ ] 10.3 Write property test for fact-set parity
+  - [x] 10.3 Write property test for fact-set parity
     - **Property 1: Fact-set parity between Markdown and HTML**
     - **Validates: Requirements 14.1, 14.2, 14.3, 14.4, 21.1**
     - Design section: Correctness Properties
     - Check: `node --test test/report-html.test.mjs`
 
-  - [ ] 10.4 Write property test for wording in both files
+  - [x] 10.4 Write property test for wording in both files
     - **Property 2: Fixed_Text and generated output carry no forbidden wording**
     - **Validates: Requirements 10.9, 13.1, 13.2, 13.3, 13.4, 19.5, 21.2**
     - Design section: Correctness Properties
     - Check: `node --test test/report-html.test.mjs`
 
-  - [ ] 10.5 Write property test for HTML safety
+  - [x] 10.5 Write property test for HTML safety
     - **Property 4: The HTML report contains no executable or external content for any Ledger value**
     - **Validates: Requirements 9.2, 9.4, 9.5, 21.4**
     - Design section: Correctness Properties
     - Check: `node --test test/report-html.test.mjs`
 
-  - [ ] 10.6 Write property test for Palette closure on generated output
+  - [x] 10.6 Write property test for Palette closure on generated output
     - **Property 7: The contrast function is correct and the Palette is closed** (the generated-HTML half; the contrast math half is task 4.2)
     - **Validates: Requirements 12.2, 12.3, 12.5, 10.10, 11.9**
     - Design section: Correctness Properties

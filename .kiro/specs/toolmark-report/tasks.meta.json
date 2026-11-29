@@ -23,6 +23,26 @@
     "8.4 Write property test for the test-change rendering": {
       "status": "passed",
       "lastRunTimestamp": 1795991198469
+    },
+    "10.2 Write property test for the Evidence_Board": {
+      "status": "passed",
+      "lastRunTimestamp": 1795992713475
+    },
+    "10.4 Write property test for wording in both files": {
+      "status": "passed",
+      "lastRunTimestamp": 1795992713718
+    },
+    "10.5 Write property test for HTML safety": {
+      "status": "passed",
+      "lastRunTimestamp": 1795992714370
+    },
+    "10.6 Write property test for Palette closure on generated output": {
+      "status": "passed",
+      "lastRunTimestamp": 1795992714559
+    },
+    "10.3 Write property test for fact-set parity": {
+      "status": "passed",
+      "lastRunTimestamp": 1795992720606
     }
   },
   "executionHistory": {
@@ -235,6 +255,65 @@
         "executionId": "d5addbff-b133-46a9-b0af-e98c8334f132",
         "chatSessionId": "sess_ca0f817d-53ce-46f8-b331-f28032285cb8",
         "timestamp": 1795991916632
+      }
+    ],
+    "10. Implement `src/report/board.mjs` and `src/report/html.mjs`": [
+      {
+        "executionId": "9aaf10ec-3890-4d65-9ed6-359727cf3151",
+        "chatSessionId": "sess_d85e31fd-7e63-4a76-bd8f-f9601552b49e",
+        "timestamp": 1795992188425
+      },
+      {
+        "executionId": "9aaf10ec-3890-4d65-9ed6-359727cf3151",
+        "chatSessionId": "sess_d85e31fd-7e63-4a76-bd8f-f9601552b49e",
+        "timestamp": 1795992753792
+      }
+    ],
+    "10.1 Implement `layoutBoard`, `renderBoardSvg`, `renderHtml` and `extractFactsHtml`": [
+      {
+        "executionId": "9aaf10ec-3890-4d65-9ed6-359727cf3151",
+        "chatSessionId": "sess_d85e31fd-7e63-4a76-bd8f-f9601552b49e",
+        "timestamp": 1795992193847
+      },
+      {
+        "executionId": "9aaf10ec-3890-4d65-9ed6-359727cf3151",
+        "chatSessionId": "sess_d85e31fd-7e63-4a76-bd8f-f9601552b49e",
+        "timestamp": 1795992750106
+      }
+    ],
+    "10.2 Write property test for the Evidence_Board": [
+      {
+        "executionId": "9aaf10ec-3890-4d65-9ed6-359727cf3151",
+        "chatSessionId": "sess_d85e31fd-7e63-4a76-bd8f-f9601552b49e",
+        "timestamp": 1795992750935
+      }
+    ],
+    "10.3 Write property test for fact-set parity": [
+      {
+        "executionId": "9aaf10ec-3890-4d65-9ed6-359727cf3151",
+        "chatSessionId": "sess_d85e31fd-7e63-4a76-bd8f-f9601552b49e",
+        "timestamp": 1795992752328
+      }
+    ],
+    "10.4 Write property test for wording in both files": [
+      {
+        "executionId": "9aaf10ec-3890-4d65-9ed6-359727cf3151",
+        "chatSessionId": "sess_d85e31fd-7e63-4a76-bd8f-f9601552b49e",
+        "timestamp": 1795992752640
+      }
+    ],
+    "10.5 Write property test for HTML safety": [
+      {
+        "executionId": "9aaf10ec-3890-4d65-9ed6-359727cf3151",
+        "chatSessionId": "sess_d85e31fd-7e63-4a76-bd8f-f9601552b49e",
+        "timestamp": 1795992753475
+      }
+    ],
+    "10.6 Write property test for Palette closure on generated output": [
+      {
+        "executionId": "9aaf10ec-3890-4d65-9ed6-359727cf3151",
+        "chatSessionId": "sess_d85e31fd-7e63-4a76-bd8f-f9601552b49e",
+        "timestamp": 1795992753646
       }
     ]
   }
