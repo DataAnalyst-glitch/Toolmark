@@ -26,7 +26,7 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
   - Check: `node --test test/report-ci.test.mjs`
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 1.10, 1.11, 1.12, 1.13, 20.1_
 
-- [ ] 2. Record `testsChanged` in `verify` findings
+- [x] 2. Record `testsChanged` in `verify` findings
   - Add `collectTestsChanged(root, baselineSha)` in `src/cli.mjs` (not in `src/report/`, because it calls `changedSince`): returns `{ testsChanged: string[] }` or `{ testsChanged: null, testsChangedReason: "git could not report changed files for this baseline" }`; it reuses the same `TEST_OR_CONFIG` filter, the same `changedSince` call and the same per-baseline `cache` Map as the Dry_Run_Preview, so the preview and the stored field come from one git call
   - Spread the return value into each `finding` payload in `runVerify`; never `undefined`; `testsChangedReason` present if and only if `testsChanged` is `null`
   - No change to Verdict lines, exit codes or approval behavior; the Verdict function is not touched

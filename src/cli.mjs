@@ -95,7 +95,23 @@ async function confirm(stdin, write) {
   return answer.trim() === "YES";
 }
 
-function preview(plan, root, timeoutSeconds, write) {
+const TESTS_CHANGED_REASON = "git could not report changed files for this baseline";
+
+function cachedChangedSince(root, sha, cache) {
+  if (!cache.has(sha)) cache.set(sha, changedSince(root, sha));
+  return cache.get(sha);
+}
+
+/** Test and config files changed since the baseline, from the same git call as the preview. */
+export function collectTestsChanged(root, baselineSha, cache = new Map()) {
+  const ch = cachedChangedSince(root, baselineSha, cache);
+  if (ch === null) return { testsChanged: null, testsChangedReason: TESTS_CHANGED_REASON };
+  const tracked = ch.tracked.filter((c) => TEST_OR_CONFIG.test(c.path)).map((c) => c.path);
+  const untracked = ch.untracked.filter((u) => TEST_OR_CONFIG.test(u));
+  return { testsChanged: [...tracked, ...untracked] };
+}
+
+function preview(plan, root, timeoutSeconds, write, changedCache = new Map()) {
   write("Dry run preview (nothing has run yet)");
   const shown = new Set();
   for (const p of plan) {
@@ -106,7 +122,7 @@ function preview(plan, root, timeoutSeconds, write) {
     const sha = p.claim.baselineSha;
     if (!sha || shown.has(sha)) continue;
     shown.add(sha);
-    const ch = changedSince(root, sha);
+    const ch = cachedChangedSince(root, sha, changedCache);
     if (ch === null) {
       write(`  changes since ${sha}: unknown (git failed)`);
       continue;
@@ -146,11 +162,12 @@ export async function runVerify(opts = {}) {
     write("No claims without a verdict.");
     return 0;
   }
+  const changedCache = new Map();
   const plan = claims.map((claim) => ({ claim, verifier: resolveVerifier(config, claim.taskId) }));
   const toRun = plan.filter((p) => p.verifier !== null);
 
   if (toRun.length > 0) {
-    preview(toRun, root, config.timeoutSeconds, write);
+    preview(toRun, root, config.timeoutSeconds, write, changedCache);
     const approved = isTTY ? await confirm(stdin, (s) => process.stdout.write(s)) : false;
     if (!approved) {
       appendEntry(root, "run_not_approved", {
@@ -201,6 +218,7 @@ export async function runVerify(opts = {}) {
         exitCode: run.exitCode ?? null,
         durationMs: run.durationMs ?? null,
         output: run.output ?? null,
+        ...collectTestsChanged(root, claim.baselineSha, changedCache),
       });
     }
     const od = config.tasks && Object.hasOwn(config.tasks, claim.taskId) ? config.tasks[claim.taskId] : null;

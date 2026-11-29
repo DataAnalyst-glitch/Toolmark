@@ -12,6 +12,18 @@
         "chatSessionId": "sess_f962171c-716c-4ac7-9bbb-ec894ae16c88",
         "timestamp": 1795985982393
       }
+    ],
+    "2. Record `testsChanged` in `verify` findings": [
+      {
+        "executionId": "96dc254a-5b30-4c6f-a1fb-efeda9d48199",
+        "chatSessionId": "sess_4feb1e5b-12d8-4d71-bb24-a24fa4c8814f",
+        "timestamp": 1795986946500
+      },
+      {
+        "executionId": "96dc254a-5b30-4c6f-a1fb-efeda9d48199",
+        "chatSessionId": "sess_4feb1e5b-12d8-4d71-bb24-a24fa4c8814f",
+        "timestamp": 1795987066304
+      }
     ]
   }
 }
