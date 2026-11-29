@@ -204,8 +204,8 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
     - Design section: Correctness Properties
     - Check: `node --test test/report-html.test.mjs`
 
-- [ ] 11. Implement `src/report/write.mjs` and `src/report/command.mjs`
-  - [ ] 11.1 Implement `assertLf`, `writeFilesAtomic` and `runReport`
+- [x] 11. Implement `src/report/write.mjs` and `src/report/command.mjs`
+  - [x] 11.1 Implement `assertLf`, `writeFilesAtomic` and `runReport`
     - `writeFilesAtomic`: LF check, `mkdirSync` recursive, temp file in the same directory, fsync, rename; on failure delete the temp file and leave the target unchanged
     - `runReport({ root, write })`: reads the Ledger through `readLines`, the optional `.toolmark/gaps.jsonl` (read-only; a missing file gives `present: false`, an unreadable file gives `unreadableFile: true`) and `probe-coverage.json`; builds one model; renders both files from that one model; writes `.toolmark/report.md` and `.toolmark/report.html`; prints both paths and the Open_Items_Line on its own line; exit 0, or exit 1 after writing both files when the chain is broken; a write failure prints what happened and what to do next and exits non-zero; invalid coverage data prints the message from the design Error Handling table and exits 1 without writing; it does not read the Verifier_Config
     - Import discipline: only `node:` built-ins and the allowed existing modules (`ledger`, `append`, `redact`); no `tree.mjs`, `run.mjs`, `config.mjs`, `child_process` or network module
@@ -215,25 +215,25 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
     - Check: `node --test test/report-command.test.mjs`
     - _Requirements: 2.1, 2.3, 2.4, 2.5, 2.6, 2.8, 2.9, 2.10, 2.11, 2.12, 2.14, 15.1, 15.4, 20.2, 20.3, 20.4, 20.5_
 
-  - [ ] 11.2 Write property test for byte-identical rendering
+  - [x] 11.2 Write property test for byte-identical rendering
     - **Property 5: Rendering the same Ledger twice is byte-identical**
     - **Validates: Requirements 2.7, 21.5**
     - Design section: Correctness Properties
     - Check: `node --test test/report-command.test.mjs`
 
-  - [ ] 11.3 Write property test that the report command never mutates the Ledger
+  - [x] 11.3 Write property test that the report command never mutates the Ledger
     - **Property 6: The report command never mutates the Ledger**
     - **Validates: Requirements 2.3, 21.6**
     - Design section: Correctness Properties
     - Check: `node --test test/report-command.test.mjs`
 
-  - [ ] 11.4 Write property test for LF-only files
+  - [x] 11.4 Write property test for LF-only files
     - **Property 9: Report files contain no CR character**
     - **Validates: Requirements 2.12, 21.11**
     - Design section: Correctness Properties
     - Check: `node --test test/report-command.test.mjs`
 
-  - [ ] 11.5 Write property test for gap files in the report
+  - [x] 11.5 Write property test for gap files in the report
     - **Property 16: `gaps.jsonl` handling never crashes and counts every unreadable line** (the report half; the `parseGaps` half is task 6.3)
     - **Validates: Requirements 2.13, 2.14, 14.2, 21.12**
     - Design section: Correctness Properties

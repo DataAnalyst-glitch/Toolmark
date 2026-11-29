@@ -328,7 +328,7 @@ test("Property 4: no executable or external content for any Ledger value", () =>
         }
       }
       // the values are present, escaped
-      for (const x of [s[3], s[9]]) assert.ok(html.includes(escapeHtml(plain([v(x)]))));
+      for (const x of [s[3], s[9]]) assert.ok(html.includes(escapeHtml(plain([v(x)]).replace(/\r\n|\r|\n/g, " "))));
     }),
     { numRuns: 80 },
   );

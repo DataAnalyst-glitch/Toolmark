@@ -9,13 +9,13 @@ import { VERDICTS, openItemsLine } from "./summary.mjs";
 import { layoutBoard, renderBoardSvg } from "./board.mjs";
 
 const pl = (x) => plain([v(x)]); // redacted plain text of one Ledger string
-const E = (x) => escapeHtml(pl(x)); // escaped Ledger string
+const E = (x) => escapeHtml(normalizeNl(pl(x))); // escaped Ledger string
 const S = (segs) => renderSegs(segs, "html");
 const scopeAttr = (s) => escapeHtml(normalizeNl(pl(s)));
 
 /** A fact element. text is plain (already redacted) text, escaped here. */
 const fact = (tag, kind, scope, text, cls) =>
-  `<${tag}${cls ? ` class="${cls}"` : ""} data-fact="${kind}" data-scope="${scopeAttr(scope)}">${escapeHtml(text)}</${tag}>`;
+  `<${tag}${cls ? ` class="${cls}"` : ""} data-fact="${kind}" data-scope="${scopeAttr(scope)}">${escapeHtml(normalizeNl(text))}</${tag}>`;
 const ftd = (kind, scope, text, cls) => fact("td", kind, scope, text, cls);
 const td = (html) => `<td>${html}</td>`;
 const th = (text) => `<th scope="col">${text}</th>`;

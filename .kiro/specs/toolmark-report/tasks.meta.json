@@ -315,6 +315,53 @@
         "chatSessionId": "sess_d85e31fd-7e63-4a76-bd8f-f9601552b49e",
         "timestamp": 1795992753646
       }
+    ],
+    "11. Implement `src/report/write.mjs` and `src/report/command.mjs`": [
+      {
+        "executionId": "e9270c4c-8738-4d97-a3a3-deb1849fb76a",
+        "chatSessionId": "sess_b52dea6e-cbc5-438f-9227-ac0b76301f80",
+        "timestamp": 1795993257678
+      },
+      {
+        "executionId": "e9270c4c-8738-4d97-a3a3-deb1849fb76a",
+        "chatSessionId": "sess_b52dea6e-cbc5-438f-9227-ac0b76301f80",
+        "timestamp": 1795993498777
+      }
+    ],
+    "11.2 Write property test for byte-identical rendering": [
+      {
+        "executionId": "e99b534d-9d96-4799-8b02-eeeea51a7998",
+        "chatSessionId": "sess_b52dea6e-cbc5-438f-9227-ac0b76301f80",
+        "timestamp": 1795993601445
+      }
+    ],
+    "11.1 Implement `assertLf`, `writeFilesAtomic` and `runReport`": [
+      {
+        "executionId": "e99b534d-9d96-4799-8b02-eeeea51a7998",
+        "chatSessionId": "sess_b52dea6e-cbc5-438f-9227-ac0b76301f80",
+        "timestamp": 1795993601690
+      }
+    ],
+    "11.3 Write property test that the report command never mutates the Ledger": [
+      {
+        "executionId": "e99b534d-9d96-4799-8b02-eeeea51a7998",
+        "chatSessionId": "sess_b52dea6e-cbc5-438f-9227-ac0b76301f80",
+        "timestamp": 1795993602477
+      }
+    ],
+    "11.4 Write property test for LF-only files": [
+      {
+        "executionId": "e99b534d-9d96-4799-8b02-eeeea51a7998",
+        "chatSessionId": "sess_b52dea6e-cbc5-438f-9227-ac0b76301f80",
+        "timestamp": 1795993603596
+      }
+    ],
+    "11.5 Write property test for gap files in the report": [
+      {
+        "executionId": "e99b534d-9d96-4799-8b02-eeeea51a7998",
+        "chatSessionId": "sess_b52dea6e-cbc5-438f-9227-ac0b76301f80",
+        "timestamp": 1795993603778
+      }
     ]
   }
 }

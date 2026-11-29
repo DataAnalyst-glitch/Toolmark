@@ -362,7 +362,7 @@ export function renderSegs(segs, target) {
     .map(([kind, text]) => {
       if (kind !== "v") return text;
       const value = redactedValue(text);
-      if (target === "html") return escapeHtml(value);
+      if (target === "html") return escapeHtml(normalizeNl(value));
       return escapeMd(value, { cell: target === "mdCell" });
     })
     .join("");
