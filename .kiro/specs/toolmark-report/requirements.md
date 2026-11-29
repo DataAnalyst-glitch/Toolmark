@@ -7,18 +7,19 @@ Toolmark is an evidence layer for Kiro agent sessions. An agent's "done" (`[x]` 
 Source of truth: `docs/PRD.md` v1.18 (FR-5, FR-6, FR-9, D1, D5, D6, P9, T4, and the "Presentation plan" and "UI/UX decisions" items), `docs/TODO.md`, `.kiro/steering/project-memory.md`, `.kiro/steering/evidence-policy.md` and the design of `toolmark-core`.
 
 In scope:
-- CI workflow (PRD T4), first task of this spec.
+- CI workflow (PRD T4), first task of this spec, including a check that the committed demo files match the Demo_Command output.
 - `report` command: Markdown and HTML case file, termination status, coverage table, Open items, pull request line (FR-5, FR-6, FR-9).
 - Evidence board (D6), forensic noir theme (D1), contrast test (D5).
 - `verify` summary line and next-step hint (FR-9).
+- One additive field `testsChanged` that `verify` records in each `finding` entry (Requirement 22).
 - `npm run demo` with a tamper step.
 - Pull request template (P9) and a `fileMatch` steering file.
 
-Out of scope (separate specs or cut): the hook guard (FR-8), the evidence gate (FR-22), the MCP server (FR-13), `toolmark init` (FR-17), the Power (FR-14), the custom agent (FR-16), probes for Web and Crew (FR-15), fail-before/pass-after (FR-21), GitHub Pages publishing (D4, an owner action after this spec), the claims table (P8). Existing modules (`ledger`, `append`, `inputs`, `verdict`, `config`, `tree`, `redact`) keep their current behavior. No new dependencies.
+Out of scope (separate specs or cut): the hook guard (FR-8), the evidence gate (FR-22), the MCP server (FR-13), `toolmark init` (FR-17), the Power (FR-14), the custom agent (FR-16), probes for Web and Crew (FR-15), fail-before/pass-after (FR-21), GitHub Pages publishing (D4, an owner action after this spec), the claims table (P8). Existing modules (`ledger`, `append`, `inputs`, `verdict`, `config`, `tree`, `redact`, `collector`, `extract`, `run`) keep their current behavior. The only change to an existing module is that `verify` in `src/cli.mjs` appends the additive field `testsChanged` to each `finding` entry (Requirement 22); the Verdict_Function ignores extra fields, so no Verdict changes, and the existing tests pass without change. No new dependencies.
 
 Facts the report relies on, from the toolmark-core design:
 - Ledger entry types: `hook_event`, `capture_error`, `tasks_snapshot`, `tree_snapshot`, `claim`, `claim_source`, `finding`, `verdict`, `run_not_approved`, `run_refused`. Later specs may add more types (for example a gate block or an owner allow).
-- A `verdict` entry carries `claimId`, `taskId`, `verdict`, `reasonCode`, `reasonText` and `evidence`. A `finding` entry carries `evidenceId`, `source`, `argv`, `exitCode`, `durationMs`, `output` (redacted) and the claim id.
+- A `verdict` entry carries `claimId`, `taskId`, `verdict`, `reasonCode`, `reasonText` and `evidence`. A `finding` entry carries `evidenceId`, `source`, `argv`, `exitCode`, `durationMs`, `output` (redacted) and the claim id; since Requirement 22 it also carries `testsChanged`. A `claim` entry carries `claimId`, `specPath` (the path of the `tasks.md` file, relative to the repository root), `taskId`, `taskText` and `seqAtTick`.
 - `verifyChain` reports the first broken sequence number. `ledger-verify` prints `Ledger chain broken at seq N.`.
 - `task_success` is a hint and never proof.
 
@@ -26,24 +27,28 @@ Facts the report relies on, from the toolmark-core design:
 
 - **Toolmark**: The evidence layer described in the PRD.
 - **Report_Command**: The owner command `node src/cli.mjs report`.
-- **Report_Model**: The in-memory structure built from the Ledger (and the read-only inputs named in Requirement 3) from which both report files are rendered.
+- **Report_Model**: The in-memory structure built from the Ledger only, with no git call and no other read-only input, from which both report files are rendered.
 - **Markdown_Report**: The file `.toolmark/report.md`.
 - **HTML_Report**: The file `.toolmark/report.html`.
-- **Report_Files**: The Markdown_Report and the HTML_Report together.
+- **Report_Files**: The Markdown_Report and the HTML_Report together. Both are always written with LF line endings.
+- **Demo_Files**: The files `docs/demo/report.md` and `docs/demo/report.html` written by the Demo_Command and committed to the repository.
 - **Ledger**: The append-only hash-chained JSONL file `.toolmark/ledger.jsonl` defined by toolmark-core.
 - **Ledger_Head_Hash**: The `hash` of the last Ledger entry, or 64 zeros when the Ledger is empty.
 - **Claim**: A record that a task was ticked `[x]`, as defined by toolmark-core.
-- **Current_Claim**: For each task id, the Claim with the highest sequence number. Earlier Claims of the same task are Superseded_Claims.
-- **Superseded_Claim**: A Claim that has a later Claim for the same task id.
+- **Task_Key**: The pair of the `specPath` recorded in the Claim and the `taskId` of the Claim. The same `taskId` in two different specs gives two different Task_Keys.
+- **Current_Claim**: For each Task_Key, the Claim with the highest sequence number. Earlier Claims with the same Task_Key are Superseded_Claims.
+- **Superseded_Claim**: A Claim that has a later Claim with the same Task_Key.
 - **Claim_Verdict**: The latest `verdict` entry for a Claim. A Claim without one is shown as UNKNOWN with the reason text "no verdict recorded yet".
 - **Verdict**: One of PROVEN, NOT_PROVEN, CONTRADICTED, UNKNOWN.
-- **Open_Item**: A Current_Claim whose Claim_Verdict is not PROVEN.
+- **Open_Item**: A Current_Claim whose Claim_Verdict is not PROVEN, or, WHEN the Ledger chain is broken, a Current_Claim whose Claim entry or Claim_Verdict entry has a sequence number greater than or equal to the first broken sequence number (Requirement 2 criterion 9). Open_Items are counted per Task_Key, so the same `taskId` in two specs gives two Current_Claims and can give two Open_Items.
 - **Case_File_Card**: The block that presents one Current_Claim in the HTML_Report (and the equivalent section in the Markdown_Report).
 - **Case_Number**: The text `Case N`, where N is the position of the Current_Claim in ascending order of Claim sequence number, starting at 1.
 - **Verdict_Stamp**: The visible mark of a Verdict, made of the Verdict word and a color.
 - **Cause_Of_Verdict**: The `reasonText` of the Claim_Verdict, shown under the heading "Cause of verdict".
 - **Evidence_Trail**: The list of Ledger entries that relate to one Current_Claim, in ascending Ledger sequence number, each with its sequence number and UTC time.
-- **Claim_History**: The list of Superseded_Claims of the same task, each with claim id, Verdict and date.
+- **Claim_History**: The list of Superseded_Claims with the same Task_Key, each with claim id, Verdict and date.
+- **Dry_Run_Preview**: The output that `verify` prints before any run, as defined by toolmark-core; it includes the test and config paths changed since the Baseline_SHA, untracked files included.
+- **Tests_Changed_Field**: The additive field `testsChanged` in a `finding` entry (Requirement 22). Its value is the list of paths printed in the Dry_Run_Preview, or `null` together with a reason when git could not answer.
 - **Coverage_Count**: The pair "N of M tasks": M is the number of Current_Claims, N is the number of Current_Claims whose Claim_Verdict exists and does not have the reason code NO_VERIFIER.
 - **Surface_Row**: One row of the coverage table for one Kiro surface: IDE, CLI, sub-agent, Web, Crew.
 - **Not_Tested_Label**: The exact text "Not tested in this project".
@@ -56,7 +61,7 @@ Facts the report relies on, from the toolmark-core design:
 - **Forbidden_State_Words**: The whole words `ready`, `safe`, `safely`, `pass` and `clear`, compared case-insensitively.
 - **Fixed_Text**: All report text that Toolmark writes itself: headings, labels, notes, hints and templates. It excludes values copied from the Ledger (task text, command output, reasons from `verdict` entries).
 - **Fixture_Ledger**: A Ledger under `test/fixtures/` that is built from valid entries with fixed timestamps and passes `verifyChain`.
-- **Demo_Command**: The command `npm run demo`.
+- **Demo_Command**: The command `npm run demo`, which writes the Demo_Files.
 - **Owner**: The human who starts Toolmark commands.
 - **CI_Workflow**: The GitHub Actions workflow file `.github/workflows/ci.yml`.
 
@@ -76,8 +81,11 @@ Facts the report relies on, from the toolmark-core design:
 6. THE CI_Workflow SHALL declare `permissions` with `contents: read` and no other permission.
 7. THE CI_Workflow SHALL reference no `secrets` context and SHALL contain no deploy, publish or release step.
 8. THE CI_Workflow SHALL set a git `user.name` and a git `user.email` on each matrix entry before `npm test` starts, so that tests that create temporary git repositories can commit.
-9. THE Toolmark SHALL include a smoke test that parses `.github/workflows/ci.yml` as text and checks criteria 2 to 8.
+9. THE Toolmark SHALL include a smoke test that parses `.github/workflows/ci.yml` as text and checks criteria 2 to 8, 11 and 12, and that reads `.gitattributes` and checks criterion 13.
 10. WHEN the repository README exists, THE README SHALL show a CI status badge that links to the CI_Workflow runs.
+11. THE CI_Workflow SHALL run a demo check step on each matrix entry after the `npm test` step; the step runs `npm run demo`.
+12. IF `git diff --exit-code -- docs/demo` reports a difference or `git ls-files --others --exclude-standard -- docs/demo` lists a file after `npm run demo`, THEN THE demo check step SHALL fail the job.
+13. THE repository SHALL contain a `.gitattributes` file with the rule `docs/demo/** text eol=lf`.
 
 ### Requirement 2: Report command and read-only behavior
 
@@ -90,12 +98,13 @@ Facts the report relies on, from the toolmark-core design:
 3. THE Report_Command SHALL run no Verifier, SHALL run no command from the Verifier_Config, and SHALL append no entry to the Ledger.
 4. THE Report_Command SHALL make no network connection.
 5. WHEN the Report_Command finishes writing, THE Report_Command SHALL print the two file paths and the Open_Items_Line, and SHALL exit with code 0.
-6. THE Report_Command SHALL derive the Report_Model only from the Ledger and from the read-only inputs named in Requirement 3 criteria 5 and 6.
-7. THE Report_Command SHALL produce byte-identical Report_Files when run twice on the same Ledger and the same read-only inputs; the report time shown SHALL be the UTC time of the last Ledger entry and SHALL NOT be the clock time.
+6. THE Report_Command SHALL derive the Report_Model only from the Ledger, including the tree fingerprint data and the Tests_Changed_Field recorded in it, and SHALL run no git command.
+7. THE Report_Command SHALL produce byte-identical Report_Files when run twice on the same Ledger; the report time shown SHALL be the UTC time of the last Ledger entry and SHALL NOT be the clock time.
 8. IF the Ledger file is missing or empty, THEN THE Report_Command SHALL write both Report_Files stating "no claims recorded", with Coverage_Count "0 of 0", and SHALL exit with code 0.
-9. IF `verifyChain` reports a broken chain, THEN THE Report_Command SHALL still write both Report_Files, SHALL show in the first section of each file the text `Ledger chain broken at seq N` with the first broken sequence number, and SHALL exit with code 1.
+9. IF `verifyChain` reports a broken chain, THEN THE Report_Command SHALL still write both Report_Files, SHALL show in the first section of each file the text `Ledger chain broken at seq N` with the first broken sequence number, SHALL show every entry with a sequence number greater than or equal to N with the text "after the break: not trusted", SHALL count each Current_Claim whose Claim entry or Claim_Verdict entry has a sequence number greater than or equal to N as an Open_Item regardless of its recorded Verdict (the displayed Verdict stays as recorded and is labelled "not trusted"), and SHALL exit with code 1.
 10. IF a Report_File cannot be written, THEN THE Report_Command SHALL print what happened and what the Owner can do next, and SHALL exit with a non-zero code.
 11. THE Report_Command SHALL write each Report_File completely or leave the previous file unchanged.
+12. THE Report_Command and THE Demo_Command SHALL write every Report_File and every Demo_File with LF line endings and no CR character, regardless of the operating system.
 
 ### Requirement 3: Report model from the Ledger
 
@@ -104,12 +113,12 @@ Facts the report relies on, from the toolmark-core design:
 #### Acceptance Criteria
 
 1. THE Report_Model SHALL contain one entry per Current_Claim.
-2. WHEN a task has several Claims, THE Report_Model SHALL mark the one with the highest sequence number as the Current_Claim and SHALL list the others in its Claim_History.
+2. WHEN several Claims have the same Task_Key, THE Report_Model SHALL mark the one with the highest sequence number as the Current_Claim and SHALL list the others in its Claim_History; Claims with the same `taskId` and different `specPath` values SHALL be separate Current_Claims.
 3. THE Report_Model SHALL take each Verdict, reason code, reason text and evidence id list verbatim from the `verdict` entry and SHALL NOT recompute a Verdict.
 4. THE Report_Model SHALL take the command, the exit code and the run duration of a Claim from the `finding` entries that carry the evidence ids of its Claim_Verdict.
-5. THE Report_Model SHALL take the Baseline_SHA from the Claim and the tree fingerprint from the first `tree_snapshot` entry whose sequence number is greater than the Claim's `seqAtTick`; WHEN no such entry exists, THE Report_Model SHALL record "no snapshot recorded".
-6. THE Report_Model SHALL take the test-change warning (`tests_changed_since_baseline`) from a read-only comparison of the Baseline_SHA with the current tree, using the same path filter as the Dry_Run_Preview of `verify` and including untracked files, and SHALL label the value "observed at report time".
-7. IF the comparison in criterion 6 cannot be made (git missing, unknown SHA, not a repository), THEN THE Report_Model SHALL record "not determined" with the reason, and SHALL NOT record "no test changes".
+5. THE Report_Model SHALL take the Baseline_SHA from the Claim and the tree fingerprint from the first `tree_snapshot` entry whose sequence number is greater than the Claim's `seqAtTick`, both from the Ledger; WHEN no such entry exists, THE Report_Model SHALL record "no snapshot recorded".
+6. THE Report_Model SHALL take the test-change warning from the Tests_Changed_Field of the `finding` entries of the Claim_Verdict, from the Ledger only, and SHALL label the value "recorded at verify time".
+7. IF a `finding` entry has no Tests_Changed_Field, THEN THE Report_Model SHALL record "not recorded (finding predates this field)"; IF the Tests_Changed_Field is `null`, THEN THE Report_Model SHALL record "not determined" with the recorded reason; in neither case SHALL THE Report_Model record "no test changes".
 8. THE Report_Model SHALL treat the test-change warning as display data and SHALL NOT pass it to the Verdict_Function or change any Verdict.
 9. THE Report_Model SHALL record for each displayed fact whether the Ledger marks it as observed or inferred, and SHALL carry the Claim's `surfaceBasis` so that an inferred Surface is shown as inferred.
 10. WHEN the Ledger holds an entry type that this spec does not name, THE Report_Model SHALL include that entry in the Evidence_Trail under its type name and SHALL NOT fail.
@@ -137,17 +146,17 @@ Facts the report relies on, from the toolmark-core design:
 #### Acceptance Criteria
 
 1. THE Report_Files SHALL contain exactly one Case_File_Card per Current_Claim, in ascending order of Claim sequence number.
-2. THE Case_File_Card SHALL show the Case_Number, the claim id, the task id and the task text.
+2. THE Case_File_Card SHALL show the Case_Number, the claim id, the specPath recorded in the Claim, the task id and the task text.
 3. THE Case_File_Card SHALL show a Verdict_Stamp that contains the Verdict word in text, and SHALL show the reason code next to the word WHEN the Verdict is UNKNOWN.
 4. THE Case_File_Card SHALL show the Cause_Of_Verdict under the heading "Cause of verdict".
 5. THE Case_File_Card SHALL show the evidence ids of the Claim_Verdict, or the text "no evidence exists" WHEN the list is empty.
 6. THE Case_File_Card SHALL show, WHEN a verifier run exists, the command as an argument list, the exit code and the run duration in milliseconds, and SHALL show "no run recorded" otherwise.
 7. THE Case_File_Card SHALL show the Baseline_SHA and the tree fingerprint, in a monospace style in the HTML_Report.
 8. THE Case_File_Card SHALL show the Surface of the Claim, followed by "(inferred)" WHEN the `surfaceBasis` is inferred.
-9. WHEN the test-change warning lists files, THE Case_File_Card SHALL show the warning with the file paths next to the Verdict_Stamp, and SHALL state that the warning does not change the Verdict.
+9. THE Case_File_Card SHALL show the test-change warning next to the Verdict_Stamp, labelled "recorded at verify time" and not "observed at report time": the recorded list of file paths WHEN the Tests_Changed_Field is a list, the text "not recorded (finding predates this field)" WHEN the field is absent, and the text "not determined" with the recorded reason WHEN the field is `null`; THE Case_File_Card SHALL state that the warning does not change the Verdict.
 10. THE Case_File_Card SHALL show the Evidence_Trail under the heading "Examination", each item with its Ledger sequence number and its UTC time, in ascending sequence number.
 11. THE Evidence_Trail SHALL include the entry that carried the tick, every `claim_source`, `finding`, `verdict`, `run_not_approved` and `run_refused` entry that names the Claim, and the first `tree_snapshot` after the tick.
-12. WHEN a Current_Claim has Superseded_Claims, THE Case_File_Card SHALL show the Claim_History with claim id, Verdict and date for each, and the text `claim N for task X` where N is the position of the Current_Claim among the Claims of that task.
+12. WHEN a Current_Claim has Superseded_Claims, THE Case_File_Card SHALL show the Claim_History with claim id, Verdict and date for each, and the text `claim N for task X in spec S`, where N is the position of the Current_Claim among the Claims with the same Task_Key in ascending sequence order, X is the `taskId` and S is the `specPath`.
 13. THE Case_File_Card SHALL use the heading "Case file" for the card and SHALL NOT use the word "autopsy" anywhere.
 
 ### Requirement 6: Open items and pull request line
@@ -160,7 +169,7 @@ Facts the report relies on, from the toolmark-core design:
 2. THE line of an Open_Item SHALL contain the Verdict, the reason (the reason code and reason text), the evidence id or the text "no evidence exists", and a suggested next step.
 3. THE suggested next step SHALL be "fix the failure and run verify" for CONTRADICTED, "add a verifier" for UNKNOWN with the reason code NO_VERIFIER, "run verify" for a Claim without a Claim_Verdict, and a fixed text per remaining Verdict and reason code.
 4. THE Open items section SHALL contain no HTML markup in the Markdown_Report, so that the Owner can copy each line into an issue tracker.
-5. THE number N in the Open_Items_Line SHALL equal the number of Open_Items.
+5. THE number N in the Open_Items_Line SHALL equal the number of Open_Items, counted per Task_Key; WHEN the Ledger chain is valid, N SHALL equal the number of Current_Claims whose Claim_Verdict is not PROVEN, and WHEN the chain is broken, N SHALL equal the number of non-PROVEN Current_Claims plus the number of PROVEN Current_Claims whose Claim entry or Claim_Verdict entry lies at or after the first broken sequence number.
 6. THE Open_Items_Line SHALL contain the count of Current_Claims for each of the four Verdicts and the Ledger_Head_Hash.
 7. THE Report_Command SHALL print the Open_Items_Line on its own line so that the Owner can paste it unchanged.
 8. WHEN there are no Open_Items, THE Report_Files SHALL show `Open items before merge: 0` and SHALL NOT use the words in the Forbidden_State_Words.
@@ -206,7 +215,7 @@ Facts the report relies on, from the toolmark-core design:
 3. THE HTML_Report SHALL use no web font and no animation or transition property.
 4. THE HTML_Report SHALL escape every value taken from the Ledger (task text, command, output, reason text, paths) for HTML text and attribute contexts.
 5. WHEN a task text, a reason text or a command output contains `<script>alert(1)</script>`, THE HTML_Report SHALL show the text as characters and SHALL NOT contain a `<script` element.
-6. THE Markdown_Report SHALL escape values taken from the Ledger so that they cannot start a heading, close a table cell or inject a link.
+6. THE Markdown_Report SHALL escape values taken from the Ledger so that they cannot start a heading, close a table cell or inject a link, and SHALL escape `<` as `&lt;` and `>` as `&gt;` in those values, so that no raw HTML renders on GitHub.
 7. THE HTML_Report SHALL use the `lang` attribute, a `<title>` and heading elements in order, so that the document is readable without CSS.
 8. THE HTML_Report SHALL include one `@media print` block with a light theme.
 9. WHERE a hash or a commit SHA is shown, THE HTML_Report SHALL set it in a monospace font family.
@@ -281,7 +290,7 @@ Facts the report relies on, from the toolmark-core design:
 #### Acceptance Criteria
 
 1. THE Report_Command SHALL render both Report_Files from one Report_Model instance.
-2. THE Markdown_Report and THE HTML_Report SHALL contain the same set of facts: Case_Numbers, claim ids, Verdicts, reason codes, reason texts, evidence ids, commands, exit codes, durations, Baseline_SHAs, tree fingerprints, test-change warnings, Evidence_Trail items, Claim_History items, Surface_Row statuses, Termination_Statuses, Open_Items, the Open_Items_Line and the Ledger_Head_Hash.
+2. THE Markdown_Report and THE HTML_Report SHALL contain the same set of facts: Case_Numbers, claim ids, specPaths, Verdicts, reason codes, reason texts, evidence ids, commands, exit codes, durations, Baseline_SHAs, tree fingerprints, test-change warnings (recorded value, "not recorded (finding predates this field)" or "not determined" with reason), the "after the break: not trusted" labels, Evidence_Trail items, Claim_History items, Surface_Row statuses, Termination_Statuses, Open_Items, the Open_Items_Line and the Ledger_Head_Hash.
 3. THE Toolmark SHALL provide a function that extracts the fact set from each Report_File, so that a test can compare the two sets.
 4. FOR ALL valid Ledgers, the fact set extracted from the Markdown_Report SHALL equal the fact set extracted from the HTML_Report.
 
@@ -304,7 +313,7 @@ Facts the report relies on, from the toolmark-core design:
 #### Acceptance Criteria
 
 1. WHEN `node src/cli.mjs verify` finishes a run that produced Verdicts, THE `verify` command SHALL print as its last two lines one summary line and one next-step hint.
-2. THE summary line SHALL contain the count of each of the four Verdicts and the text `Open items before merge: N`, where N is computed by the same function as in Requirement 6.
+2. THE summary line SHALL contain the count of each of the four Verdicts and the text `Open items before merge: N`, where N is computed per Task_Key by the same function as in Requirement 6.
 3. WHEN at least one Open_Item exists, THE next-step hint SHALL name the fix for the first Open_Item in ascending Case_Number order and the command `node src/cli.mjs report`; WHEN there are no Open_Items, THE next-step hint SHALL state that `node src/cli.mjs report` writes the report files.
 4. WHEN the environment variable `NO_COLOR` is set to any non-empty value, THE `verify` command SHALL print no ANSI escape sequence.
 5. WHEN stdout is not a terminal, THE `verify` command SHALL print no ANSI escape sequence.
@@ -321,14 +330,14 @@ Facts the report relies on, from the toolmark-core design:
 1. THE package.json SHALL define a `demo` script that runs a Node script from this repository, and SHALL add no dependency.
 2. WHEN a user runs `npm run demo` on a clean clone that has had no `npm install`, THE Demo_Command SHALL succeed.
 3. THE Demo_Command SHALL read a Fixture_Ledger and its related fixture files from `test/fixtures/`, and SHALL need no Kiro installation, no network and no Verifier_Config.
-4. THE Demo_Command SHALL write both Report_Files to a folder outside `.toolmark/`, so that a real Ledger and real reports are never overwritten, and SHALL print the paths.
+4. THE Demo_Command SHALL write the Markdown_Report to `docs/demo/report.md` and the HTML_Report to `docs/demo/report.html`, SHALL overwrite only those two files, SHALL NOT touch `.toolmark/`, and SHALL print the paths; both Demo_Files are committed to the repository so that GitHub Pages can serve the HTML_Report.
 5. THE Fixture_Ledger SHALL contain at least one Current_Claim of each Verdict, one UNKNOWN for each of the three reason codes, one task with a Superseded_Claim that was CONTRADICTED and then PROVEN, one verifier run with a command, an exit code and a duration, and one value that shows `[REDACTED]`.
 6. THE Fixture_Ledger SHALL pass `verifyChain` and SHALL use fake data only and file names that do not start with `.env`.
 7. THE Demo_Command SHALL then copy the Fixture_Ledger to a temporary folder, change one byte in one entry of the copy, run the same chain check as `ledger-verify` on the copy, and print the line `Ledger chain broken at seq N.` with the first broken sequence number.
-8. THE Demo_Command SHALL change only the copy and SHALL leave the Fixture_Ledger and the written Report_Files unchanged.
+8. THE Demo_Command SHALL change only the copy and SHALL leave the Fixture_Ledger and the written Demo_Files unchanged.
 9. THE Demo_Command SHALL print the Open_Items_Line of the demo report and SHALL print the path of the HTML_Report as the last line.
 10. THE Demo_Command SHALL complete in under 10 seconds on the Owner's machine.
-11. THE HTML_Report written by the Demo_Command SHALL be byte-identical on every run, so that it can be published as one static file.
+11. THE Demo_Files SHALL be byte-identical on every run and on every operating system, with LF line endings, so that the HTML_Report can be published as one static file and the CI check of Requirement 1 criterion 12 passes on `windows-latest`.
 
 ### Requirement 18: Pull request template (P9)
 
@@ -365,8 +374,8 @@ Facts the report relies on, from the toolmark-core design:
 3. THE report modules SHALL call `spawn` or `exec` with `shell: false` or not at all.
 4. THE report modules SHALL make no model call and no network call.
 5. THE Report_Command SHALL complete in under 2 seconds for a Ledger of 2,000 entries.
-6. THE existing tests of the toolmark-core modules SHALL pass without change.
-7. THE report spec tasks SHALL be ordered so that the CI_Workflow comes first, each following module is one task with its own tests, and a checkpoint task comes after the report generation and again after the demo.
+6. THE existing tests of the toolmark-core modules SHALL pass without change, and the only change to an existing module SHALL be the additive Tests_Changed_Field appended by `verify` (Requirement 22).
+7. THE report spec tasks SHALL be ordered so that the CI_Workflow comes first, each following module is one task with its own tests, and a checkpoint task comes after the report generation and again after the demo; the task for Requirement 22 comes before the report model task.
 
 ### Requirement 21: Property-based and example tests
 
@@ -376,10 +385,26 @@ Facts the report relies on, from the toolmark-core design:
 
 1. THE Toolmark SHALL include a property test: FOR ALL valid Ledgers, the fact set of the Markdown_Report equals the fact set of the HTML_Report (Requirement 14).
 2. THE Toolmark SHALL include a property test: FOR ALL valid Ledgers, the Fixed_Text of both Report_Files contains no Forbidden_State_Word and no word listed in Requirement 13 criteria 3 and 4 (the Fixed_Text is tested through a Ledger with neutral values), and the Report_Files contain no "autopsy".
-3. THE Toolmark SHALL include a property test: FOR ALL valid Ledgers, the number N in the Open_Items_Line equals the number of Current_Claims whose Claim_Verdict is not PROVEN, equals the number of lines in the Open items section, and the four Verdict counts sum to M.
+3. THE Toolmark SHALL include a property test: FOR ALL valid Ledgers, including Ledgers where the same `taskId` occurs in two different `specPath` values, the number N in the Open_Items_Line equals the number of Current_Claims per Task_Key whose Claim_Verdict is not PROVEN, equals the number of lines in the Open items section, and the four Verdict counts sum to M; FOR ALL Ledgers with a broken chain, N equals the number of non-PROVEN Current_Claims plus the number of PROVEN Current_Claims whose Claim entry or Claim_Verdict entry has a sequence number greater than or equal to the first broken sequence number.
 4. THE Toolmark SHALL include a property test: FOR ALL strings used as task text, reason text, command output and path, the HTML_Report contains no `<script` element and no `on*` attribute that is not in the Fixed_Text.
 5. THE Toolmark SHALL include a property test: FOR ALL valid Ledgers, rendering the same Ledger twice gives byte-identical Report_Files.
 6. THE Toolmark SHALL include a property test: FOR ALL valid Ledgers, the Report_Command appends no entry to the Ledger and `verifyChain` gives the same result before and after.
 7. THE Toolmark SHALL include a property test: FOR ALL Palette pairs generated by the test, the contrast function is symmetric in luminance order and returns a ratio between 1 and 21.
-8. THE Toolmark SHALL include example tests for the Fixture_Ledger: each Verdict stamp appears with its word; the superseded-then-PROVEN claim shows its Claim_History; zero-config shows `coverage 0 of M: no verifier configured`; an empty Ledger shows "no claims recorded"; a broken chain shows `Ledger chain broken at seq N`; `NO_COLOR` removes ANSI sequences from `verify`; the demo prints the broken sequence number of the tampered copy.
+8. THE Toolmark SHALL include example tests, among them one with a PROVEN Current_Claim after the break that is counted as an Open_Item and shown with "after the break: not trusted", for the Fixture_Ledger: each Verdict stamp appears with its word; the superseded-then-PROVEN claim shows its Claim_History; zero-config shows `coverage 0 of M: no verifier configured`; an empty Ledger shows "no claims recorded"; a broken chain shows `Ledger chain broken at seq N`; `NO_COLOR` removes ANSI sequences from `verify`; the demo prints the broken sequence number of the tampered copy.
 9. THE property tests SHALL use `fast-check` with at least 100 runs each and SHALL use `node:test`, as the toolmark-core tests do.
+10. THE Toolmark SHALL include a property test: FOR ALL strings used as ledger values (task text, reason text, command output, path, specPath), the Markdown_Report contains no raw `<` and no raw `>` that comes from a ledger value; the Fixed_Text of the Markdown_Report contains no `<` and no `>` outside code fences defined by the design.
+11. THE Toolmark SHALL include a property test: FOR ALL valid Ledgers, the Report_Files contain no CR character.
+
+### Requirement 22: `verify` records the test-change warning
+
+**User Story:** As a reviewer, I want the test-change warning stored in the Ledger when the verifier ran, so that the report shows what `verify` showed the Owner and never asks git later.
+
+#### Acceptance Criteria
+
+1. WHEN `node src/cli.mjs verify` appends a `finding` entry, THE `verify` command SHALL include the Tests_Changed_Field in that entry.
+2. THE value of the Tests_Changed_Field SHALL equal the list of test and config paths, untracked files included, that the Dry_Run_Preview of the same run printed.
+3. IF git could not answer (git missing, unknown Baseline_SHA, not a repository), THEN THE value of the Tests_Changed_Field SHALL be `null` and the `finding` entry SHALL carry a reason text for it.
+4. THE Verdict_Function SHALL ignore the Tests_Changed_Field, so that no Verdict changes because of it.
+5. THE `verify` command SHALL keep its existing Verdict lines, exit codes and approval behavior, and the existing toolmark-core tests SHALL pass without change.
+6. THE Toolmark SHALL include example tests: a `finding` with a list renders the list labelled "recorded at verify time"; a `finding` without the field renders "not recorded (finding predates this field)"; a `finding` with `null` and a reason renders "not determined" with the reason.
+7. THE Toolmark SHALL include a property test: FOR ALL `finding` entries with a generated Tests_Changed_Field (list, `null` with reason, or absent), the Report_Model shows exactly one of the three renderings of criterion 6, and the Verdict of the Claim is the same as for the same `finding` without the field.
