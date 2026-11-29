@@ -147,3 +147,8 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] FR-8 and FR-22 tests use real hook payloads from docs/probes/*.events.jsonl, not hand-made JSON (task 8 surface bug came from hand-made env)
 - [ ] "Kiro surprised us" story from a real run, word for word: what Kiro did, what the hook did, what Kiro did next (P4 Stop reply now; FR-22 gate run later)
 - [ ] T1: specs vs vibe paragraph with data: 10 of 19 spec tasks needed a fix after the tick (docs/self-audit.md); vibe-built items (probe kit, scripts) and how they were checked
+
+## PRD v1.18 closed loop (Nov 29)
+- [ ] FR-13: `toolmark_verdicts` returns reason, evidence id, command, exit code and redacted output for a CONTRADICTED claim; redaction test
+- [ ] Record one closed-loop run (gate block, MCP read, fix, owner verify PROVEN, next task starts) for the journal and the video
+- [ ] P6 measured run: same 3-task spec twice, gate off and on; count tasks started on an open CONTRADICTED claim, verdicts, credits
