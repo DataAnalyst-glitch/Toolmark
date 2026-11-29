@@ -160,6 +160,18 @@
         "chatSessionId": "sess_31be1615-bc4d-45fd-854d-9cfb3506a10c",
         "timestamp": 1795990200589
       }
+    ],
+    "7. Implement `src/report/coverage.mjs` and `src/report/probe-coverage.json`": [
+      {
+        "executionId": "d1e61f4e-64cf-4793-ab5d-799f8671a7b0",
+        "chatSessionId": "sess_9f081f2e-dbc4-4846-8d7a-a0fbd7dc96c9",
+        "timestamp": 1795990454867
+      },
+      {
+        "executionId": "d1e61f4e-64cf-4793-ab5d-799f8671a7b0",
+        "chatSessionId": "sess_9f081f2e-dbc4-4846-8d7a-a0fbd7dc96c9",
+        "timestamp": 1795990616803
+      }
     ]
   }
 }

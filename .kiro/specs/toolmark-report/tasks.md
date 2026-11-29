@@ -113,7 +113,7 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
     - Design section: Correctness Properties
     - Check: `node --test test/report-termination.test.mjs`
 
-- [ ] 7. Implement `src/report/coverage.mjs` and `src/report/probe-coverage.json`
+- [x] 7. Implement `src/report/coverage.mjs` and `src/report/probe-coverage.json`
   - `SURFACES` in the fixed order IDE, CLI, sub-agent, Web, Crew; `STATUSES`; `loadCoverageData`, `validateCoverageData` (rejects an unknown surface, an unknown status or a missing `version`), `buildCoverage`
   - Data file with IDE, CLI and sub-agent classifications citing `docs/probes/README.md`, and empty objects for Web and Crew so those rows show "Not tested in this project"; no Surface_Row is labelled with a Forbidden_State_Word
   - Coverage_Count, the `coverage 0 of M: no verifier configured` condition and the UNKNOWN reason-code counts are computed here from the summary result
