@@ -197,10 +197,10 @@ export async function runVerify(opts = {}) {
         explanation: `owner-side ${verifier.type} run for task ${claim.taskId}: result ${run.result}`,
         claimId: claim.claimId,
         result: run.result,
-        argv: run.argv ?? (verifier.argv ?? undefined),
-        exitCode: run.exitCode,
-        durationMs: run.durationMs,
-        output: run.output,
+        argv: run.argv ?? verifier.argv ?? null,
+        exitCode: run.exitCode ?? null,
+        durationMs: run.durationMs ?? null,
+        output: run.output ?? null,
       });
     }
     const od = config.tasks && Object.hasOwn(config.tasks, claim.taskId) ? config.tasks[claim.taskId] : null;
