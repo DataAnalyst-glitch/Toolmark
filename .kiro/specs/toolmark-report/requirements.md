@@ -22,12 +22,15 @@ Facts the report relies on, from the toolmark-core design:
 - A `verdict` entry carries `claimId`, `taskId`, `verdict`, `reasonCode`, `reasonText` and `evidence`. A `finding` entry carries `evidenceId`, `source`, `argv`, `exitCode`, `durationMs`, `output` (redacted) and the claim id; since Requirement 22 it also carries `testsChanged`. A `claim` entry carries `claimId`, `specPath` (the path of the `tasks.md` file, relative to the repository root), `taskId`, `taskText` and `seqAtTick`.
 - `verifyChain` reports the first broken sequence number. `ledger-verify` prints `Ledger chain broken at seq N.`.
 - `task_success` is a hint and never proof.
+- `.toolmark/gaps.jsonl` holds one unhashed JSON line `{ ts, event_name, reason }` for each collector failure (lock timeout or Ledger write failure); it is not part of the hash chain.
 
 ## Glossary
 
 - **Toolmark**: The evidence layer described in the PRD.
 - **Report_Command**: The owner command `node src/cli.mjs report`.
-- **Report_Model**: The in-memory structure built from the Ledger only, with no git call and no other read-only input, from which both report files are rendered.
+- **Report_Model**: The in-memory structure built from the Ledger (including the tree fingerprint data and the Tests_Changed_Field recorded in it) and from the optional read-only file `.toolmark/gaps.jsonl`, with no git call and no other input, from which both report files are rendered.
+- **Gap_File**: The optional file `.toolmark/gaps.jsonl`, written by the collector outside the hash chain when the lock or the Ledger write fails. It is not hash-chained, so `ledger-verify` cannot detect a change to it.
+- **Gap_Record**: One valid line of the Gap_File: a JSON object `{ "ts", "event_name", "reason" }` where `ts` is a UTC time in the form `YYYY-MM-DDTHH:mm:ss.sssZ` and `event_name` and `reason` are strings. A non-empty line that is not a Gap_Record is an unreadable gap line.
 - **Markdown_Report**: The file `.toolmark/report.md`.
 - **HTML_Report**: The file `.toolmark/report.html`.
 - **Report_Files**: The Markdown_Report and the HTML_Report together. Both are always written with LF line endings.
@@ -95,16 +98,18 @@ Facts the report relies on, from the toolmark-core design:
 
 1. WHEN the Owner runs `node src/cli.mjs report`, THE Report_Command SHALL write the Markdown_Report to `.toolmark/report.md` and the HTML_Report to `.toolmark/report.html` under the repository root.
 2. WHERE the `--root <path>` option is given, THE Report_Command SHALL use that path as the repository root, as the existing commands do.
-3. THE Report_Command SHALL run no Verifier, SHALL run no command from the Verifier_Config, and SHALL append no entry to the Ledger.
+3. THE Report_Command SHALL run no Verifier, SHALL run no command from the Verifier_Config, SHALL append no entry to the Ledger, and SHALL write nothing to the Gap_File.
 4. THE Report_Command SHALL make no network connection.
 5. WHEN the Report_Command finishes writing, THE Report_Command SHALL print the two file paths and the Open_Items_Line, and SHALL exit with code 0.
-6. THE Report_Command SHALL derive the Report_Model only from the Ledger, including the tree fingerprint data and the Tests_Changed_Field recorded in it, and SHALL run no git command.
-7. THE Report_Command SHALL produce byte-identical Report_Files when run twice on the same Ledger; the report time shown SHALL be the UTC time of the last Ledger entry and SHALL NOT be the clock time.
+6. THE Report_Command SHALL derive the Report_Model only from the Ledger, including the tree fingerprint data and the Tests_Changed_Field recorded in it, and from the Gap_File, which it SHALL read and never modify, and SHALL run no git command.
+7. THE Report_Command SHALL produce byte-identical Report_Files when run twice on the same Ledger and the same Gap_File; the report time shown SHALL be the UTC time of the last Ledger entry and SHALL NOT be the clock time.
 8. IF the Ledger file is missing or empty, THEN THE Report_Command SHALL write both Report_Files stating "no claims recorded", with Coverage_Count "0 of 0", and SHALL exit with code 0.
 9. IF `verifyChain` reports a broken chain, THEN THE Report_Command SHALL still write both Report_Files, SHALL show in the first section of each file the text `Ledger chain broken at seq N` with the first broken sequence number, SHALL show every entry with a sequence number greater than or equal to N with the text "after the break: not trusted", SHALL count each Current_Claim whose Claim entry or Claim_Verdict entry has a sequence number greater than or equal to N as an Open_Item regardless of its recorded Verdict (the displayed Verdict stays as recorded and is labelled "not trusted"), and SHALL exit with code 1.
 10. IF a Report_File cannot be written, THEN THE Report_Command SHALL print what happened and what the Owner can do next, and SHALL exit with a non-zero code.
 11. THE Report_Command SHALL write each Report_File completely or leave the previous file unchanged.
 12. THE Report_Command and THE Demo_Command SHALL write every Report_File and every Demo_File with LF line endings and no CR character, regardless of the operating system.
+13. IF a non-empty line of the Gap_File is not a Gap_Record, THEN THE Report_Command SHALL ignore that line, SHALL count it, SHALL show the count in both Report_Files as `n unreadable gap lines`, and SHALL NOT fail.
+14. IF the Gap_File is missing, THEN THE Report_Command SHALL write Report_Files that state "no gaps.jsonl file found" and are otherwise the same as without the Gap_File; IF the Gap_File exists and cannot be read, THEN THE Report_Command SHALL state "gaps.jsonl could not be read", SHALL still write both Report_Files, and SHALL NOT treat the file as "no gaps"; each Gap_Record fact in the Report_Files SHALL be labelled "from gaps.jsonl (not chain-checked)".
 
 ### Requirement 3: Report model from the Ledger
 
@@ -198,11 +203,11 @@ Facts the report relies on, from the toolmark-core design:
 #### Acceptance Criteria
 
 1. THE Report_Files SHALL show one Termination_Status for each group of Current_Claims that share a Surface.
-2. THE Termination_Status SHALL be derived only from Ledger entries by a pure function with a documented rule per value.
-3. THE Termination_Status SHALL be UNKNOWN WHEN the Ledger data does not allow another value.
+2. THE Termination_Status SHALL be derived only from Ledger entries and Gap_Records by a pure function with a documented rule per value.
+3. THE Termination_Status SHALL be TERMINATED or FAILED only WHEN a Ledger entry records it, and SHALL be UNKNOWN WHEN the Ledger data does not allow another value.
 4. THE Termination_Status function SHALL NOT use the `task_success` hint as the only basis for COMPLETED.
-5. THE Report_Files SHALL show next to each Termination_Status the Ledger sequence numbers it was derived from, or the text "no event recorded".
-6. WHEN a `capture_error` entry or a gap record lies within the window of a group, THE Termination_Status function SHALL NOT return COMPLETED for that group.
+5. THE Report_Files SHALL show next to each Termination_Status the Ledger sequence numbers it was derived from, and SHALL show the text "no event recorded" next to every UNKNOWN.
+6. WHEN a `capture_error` entry or a Gap_Record lies within the window of a group (from the earliest Claim of the group onward), THE Termination_Status function SHALL NOT return COMPLETED for that group.
 
 ### Requirement 9: HTML report format and safety
 
@@ -215,7 +220,7 @@ Facts the report relies on, from the toolmark-core design:
 3. THE HTML_Report SHALL use no web font and no animation or transition property.
 4. THE HTML_Report SHALL escape every value taken from the Ledger (task text, command, output, reason text, paths) for HTML text and attribute contexts.
 5. WHEN a task text, a reason text or a command output contains `<script>alert(1)</script>`, THE HTML_Report SHALL show the text as characters and SHALL NOT contain a `<script` element.
-6. THE Markdown_Report SHALL escape values taken from the Ledger so that they cannot start a heading, close a table cell or inject a link, and SHALL escape `<` as `&lt;` and `>` as `&gt;` in those values, so that no raw HTML renders on GitHub.
+6. THE Markdown_Report SHALL escape values taken from the Ledger so that they cannot start a heading, close a table cell or inject a link, and SHALL escape `<` and `>` with a backslash so that no raw HTML renders on GitHub.
 7. THE HTML_Report SHALL use the `lang` attribute, a `<title>` and heading elements in order, so that the document is readable without CSS.
 8. THE HTML_Report SHALL include one `@media print` block with a light theme.
 9. WHERE a hash or a commit SHA is shown, THE HTML_Report SHALL set it in a monospace font family.
@@ -290,7 +295,7 @@ Facts the report relies on, from the toolmark-core design:
 #### Acceptance Criteria
 
 1. THE Report_Command SHALL render both Report_Files from one Report_Model instance.
-2. THE Markdown_Report and THE HTML_Report SHALL contain the same set of facts: Case_Numbers, claim ids, specPaths, Verdicts, reason codes, reason texts, evidence ids, commands, exit codes, durations, Baseline_SHAs, tree fingerprints, test-change warnings (recorded value, "not recorded (finding predates this field)" or "not determined" with reason), the "after the break: not trusted" labels, Evidence_Trail items, Claim_History items, Surface_Row statuses, Termination_Statuses, Open_Items, the Open_Items_Line and the Ledger_Head_Hash.
+2. THE Markdown_Report and THE HTML_Report SHALL contain the same set of facts: Case_Numbers, claim ids, specPaths, Verdicts, reason codes, reason texts, evidence ids, commands, exit codes, durations, Baseline_SHAs, tree fingerprints, test-change warnings (recorded value, "not recorded (finding predates this field)" or "not determined" with reason), the "after the break: not trusted" labels, Evidence_Trail items, Claim_History items, Surface_Row statuses, Termination_Statuses, Gap_Record fields with their label "from gaps.jsonl (not chain-checked)", the count of unreadable gap lines, Open_Items, the Open_Items_Line and the Ledger_Head_Hash.
 3. THE Toolmark SHALL provide a function that extracts the fact set from each Report_File, so that a test can compare the two sets.
 4. FOR ALL valid Ledgers, the fact set extracted from the Markdown_Report SHALL equal the fact set extracted from the HTML_Report.
 
@@ -387,13 +392,15 @@ Facts the report relies on, from the toolmark-core design:
 2. THE Toolmark SHALL include a property test: FOR ALL valid Ledgers, the Fixed_Text of both Report_Files contains no Forbidden_State_Word and no word listed in Requirement 13 criteria 3 and 4 (the Fixed_Text is tested through a Ledger with neutral values), and the Report_Files contain no "autopsy".
 3. THE Toolmark SHALL include a property test: FOR ALL valid Ledgers, including Ledgers where the same `taskId` occurs in two different `specPath` values, the number N in the Open_Items_Line equals the number of Current_Claims per Task_Key whose Claim_Verdict is not PROVEN, equals the number of lines in the Open items section, and the four Verdict counts sum to M; FOR ALL Ledgers with a broken chain, N equals the number of non-PROVEN Current_Claims plus the number of PROVEN Current_Claims whose Claim entry or Claim_Verdict entry has a sequence number greater than or equal to the first broken sequence number.
 4. THE Toolmark SHALL include a property test: FOR ALL strings used as task text, reason text, command output and path, the HTML_Report contains no `<script` element and no `on*` attribute that is not in the Fixed_Text.
-5. THE Toolmark SHALL include a property test: FOR ALL valid Ledgers, rendering the same Ledger twice gives byte-identical Report_Files.
-6. THE Toolmark SHALL include a property test: FOR ALL valid Ledgers, the Report_Command appends no entry to the Ledger and `verifyChain` gives the same result before and after.
+5. THE Toolmark SHALL include a property test: FOR ALL valid Ledgers and all Gap_File contents, rendering the same Ledger and Gap_File twice gives byte-identical Report_Files.
+6. THE Toolmark SHALL include a property test: FOR ALL valid Ledgers and all Gap_File contents, the Report_Command appends no entry to the Ledger, leaves the Gap_File bytes unchanged, and `verifyChain` gives the same result before and after.
 7. THE Toolmark SHALL include a property test: FOR ALL Palette pairs generated by the test, the contrast function is symmetric in luminance order and returns a ratio between 1 and 21.
 8. THE Toolmark SHALL include example tests, among them one with a PROVEN Current_Claim after the break that is counted as an Open_Item and shown with "after the break: not trusted", for the Fixture_Ledger: each Verdict stamp appears with its word; the superseded-then-PROVEN claim shows its Claim_History; zero-config shows `coverage 0 of M: no verifier configured`; an empty Ledger shows "no claims recorded"; a broken chain shows `Ledger chain broken at seq N`; `NO_COLOR` removes ANSI sequences from `verify`; the demo prints the broken sequence number of the tampered copy.
 9. THE property tests SHALL use `fast-check` with at least 100 runs each and SHALL use `node:test`, as the toolmark-core tests do.
-10. THE Toolmark SHALL include a property test: FOR ALL strings used as ledger values (task text, reason text, command output, path, specPath), the Markdown_Report contains no raw `<` and no raw `>` that comes from a ledger value; the Fixed_Text of the Markdown_Report contains no `<` and no `>` outside code fences defined by the design.
+10. THE Toolmark SHALL include a property test: FOR ALL strings used as ledger values (task text, reason text, command output, path, specPath), every `<` and `>` in the Markdown_Report that comes from a ledger value is preceded by a backslash or lies inside a code span, and the visible text of the escaped value (backslash escapes and code spans resolved by the GFM rules, no zero-width character present) equals the original value after each newline is replaced by a single space; the Fixed_Text of the Markdown_Report contains no `<` and no `>` outside code fences defined by the design.
 11. THE Toolmark SHALL include a property test: FOR ALL valid Ledgers, the Report_Files contain no CR character.
+12. THE Toolmark SHALL include a property test: FOR ALL lines of a Gap_File (valid records, malformed lines, empty lines), the Report_Command does not fail, shows every valid Gap_Record, and shows the exact count of unreadable gap lines.
+13. THE Toolmark SHALL include a property test: FOR ALL generated Termination_Status inputs, the Termination_Status function never returns COMPLETED or PARTIAL when a `capture_error` entry or a Gap_Record lies in the window, and returns TERMINATED or FAILED only when a Ledger entry records it.
 
 ### Requirement 22: `verify` records the test-change warning
 
