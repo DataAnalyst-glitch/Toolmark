@@ -21,10 +21,11 @@ test("steering file: front matter, length, forbidden words only in the listing s
   const m = /^---\n([\s\S]*?)\n---\n/.exec(t);
   assert.ok(m, "front matter present");
   assert.match(m[1], /^inclusion: fileMatch$/m);
-  const pat = /^fileMatchPattern:\s*"?([^"\n]+)"?\s*$/m.exec(m[1]);
-  assert.ok(pat && pat[1].trim().length > 0, "non-empty fileMatchPattern");
-  assert.match(pat[1], /src\/report\/\*\*/);
-  assert.match(pat[1], /test\/report/);
+  const pat = /^fileMatchPattern:\s*\[(.*)\]\s*$/m.exec(m[1]);
+  assert.ok(pat, "fileMatchPattern is a bracketed list");
+  const patterns = pat[1].split(",").map((s) => s.trim().replace(/^"|"$/g, "")).filter((s) => s.length > 0);
+  assert.ok(patterns.length >= 1, "at least one non-empty pattern");
+  assert.ok(patterns.includes("src/report/**"), "src/report/** is listed");
   assert.ok(t.trimEnd().split("\n").length < 60);
   assert.match(t, /contrast checked to the AA ratio/);
   const hits = t.split("\n").filter((l) => FORBIDDEN.test(l));

@@ -1,6 +1,6 @@
 ---
 inclusion: fileMatch
-fileMatchPattern: "src/report/**|test/report*.test.mjs|test/*report*.test.mjs"
+fileMatchPattern: ["src/report/**", "test/report*.test.mjs", "test/*report*.test.mjs"]
 ---
 
 # Report wording (Toolmark)
