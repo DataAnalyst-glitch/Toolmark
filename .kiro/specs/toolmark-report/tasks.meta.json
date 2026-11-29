@@ -398,6 +398,18 @@
         "chatSessionId": "sess_805c34d7-7103-43f5-8d63-f6aaabfd674b",
         "timestamp": 1795994957939
       }
+    ],
+    "15. Add the demo: fixtures, `scripts/demo.mjs`, `docs/demo/` and the CI guard removal": [
+      {
+        "executionId": "487ae241-6f15-438d-aa37-7908cd205ee0",
+        "chatSessionId": "sess_39258303-b373-47b9-be22-09622371197e",
+        "timestamp": 1795995764064
+      },
+      {
+        "executionId": "487ae241-6f15-438d-aa37-7908cd205ee0",
+        "chatSessionId": "sess_39258303-b373-47b9-be22-09622371197e",
+        "timestamp": 1795995969565
+      }
     ]
   }
 }

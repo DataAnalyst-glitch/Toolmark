@@ -64,7 +64,7 @@ test('1.11 demo check step after npm test runs npm run demo', () => {
   const t = idx(/run:\s*npm test\s*$/);
   const d = idx(/^\s+npm run demo\s*$/);
   assert.ok(d > t);
-  assert.match(ci, /if:\s*hashFiles\('scripts\/demo\.mjs'\) != ''/);
+  assert.doesNotMatch(ci, /^\s*if:/m);
   assert.match(ci, /shell:\s*bash/);
 });
 

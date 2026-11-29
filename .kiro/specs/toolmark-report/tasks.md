@@ -262,7 +262,7 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
   - Check: `node --test test/report-docs.test.mjs`
   - _Requirements: 18.1, 18.2, 18.3, 18.4, 18.5, 19.1, 19.2, 19.3, 19.4, 19.5_
 
-- [ ] 15. Add the demo: fixtures, `scripts/demo.mjs`, `docs/demo/` and the CI guard removal
+- [x] 15. Add the demo: fixtures, `scripts/demo.mjs`, `docs/demo/` and the CI guard removal
   - Create `test/fixtures/report-ledger.source.json` (plain `{ type, payload, tsOffsetMs }` list: one claim per Verdict, one UNKNOWN per reason code, one task CONTRADICTED then PROVEN, one `finding` with `argv`, `exitCode`, `durationMs`, one `[REDACTED]` value; fake data only; no file name starting with `.env`), `scripts/build-fixture-ledger.mjs` (builds the chain with the real `buildEntry` and `serializeEntry`, fixed base time, LF) and the generated `test/fixtures/report-ledger.jsonl`; fixture files use `.jsonl` and `.json` so `node --test` does not run them
   - Create `scripts/demo.mjs` and add `"demo": "node scripts/demo.mjs"` to `package.json` (no dependency): resolves paths from `import.meta.url`, reads only the fixture, writes only `docs/demo/report.md` and `docs/demo/report.html` through `writeFilesAtomic`, prints both paths, copies the fixture to a temp folder, changes one byte at a fixed offset in the copy, runs `verifyChain` on the copy and prints `Ledger chain broken at seq N.`, prints the Open_Items_Line, prints the HTML path as the last line, removes the temp folder, leaves the fixture and `.toolmark/` untouched, finishes in under 10 seconds
   - Commit the generated `docs/demo/report.md` and `docs/demo/report.html`

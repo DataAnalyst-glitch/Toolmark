@@ -5,7 +5,8 @@
   "description": "Evidence layer for Kiro agent sessions",
   "type": "module",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "demo": "node scripts/demo.mjs"
   },
   "license": "MIT",
   "devDependencies": {

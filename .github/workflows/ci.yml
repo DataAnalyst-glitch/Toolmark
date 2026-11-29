@@ -21,7 +21,6 @@ jobs:
       - run: npm ci
       - run: npm test
       - name: check demo output is committed
-        if: hashFiles('scripts/demo.mjs') != ''
         shell: bash
         run: |
           npm run demo

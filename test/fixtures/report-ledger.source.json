@@ -1,0 +1,291 @@
+[
+    {
+        "type":  "claim",
+        "payload":  {
+                        "claimId":  "c1",
+                        "specPath":  ".kiro/specs/demo/tasks.md",
+                        "taskId":  "1",
+                        "taskText":  "Add the parser",
+                        "surface":  "IDE",
+                        "surfaceBasis":  "observed",
+                        "baselineSha":  "1111111111111111111111111111111111111111",
+                        "seqAtTick":  0
+                    },
+        "tsOffsetMs":  1000
+    },
+    {
+        "type":  "finding",
+        "payload":  {
+                        "evidenceId":  "e-c1",
+                        "claimId":  "c1",
+                        "argv":  [
+                                     "node",
+                                     "--test",
+                                     "test/demo.test.mjs"
+                                 ],
+                        "exitCode":  0,
+                        "durationMs":  120,
+                        "testsChanged":  [
+
+                                         ],
+                        "env":  "[REDACTED]"
+                    },
+        "tsOffsetMs":  2000
+    },
+    {
+        "type":  "verdict",
+        "payload":  {
+                        "claimId":  "c1",
+                        "verdict":  "PROVEN",
+                        "reasonCode":  null,
+                        "reasonText":  "Owner test exited 0.",
+                        "evidence":  [
+                                         "e-c1"
+                                     ]
+                    },
+        "tsOffsetMs":  3000
+    },
+    {
+        "type":  "claim",
+        "payload":  {
+                        "claimId":  "c2",
+                        "specPath":  ".kiro/specs/demo/tasks.md",
+                        "taskId":  "2",
+                        "taskText":  "Add the formatter",
+                        "surface":  "IDE",
+                        "surfaceBasis":  "observed",
+                        "baselineSha":  "1111111111111111111111111111111111111111",
+                        "seqAtTick":  0
+                    },
+        "tsOffsetMs":  4000
+    },
+    {
+        "type":  "verdict",
+        "payload":  {
+                        "claimId":  "c2",
+                        "verdict":  "NOT_PROVEN",
+                        "reasonCode":  null,
+                        "reasonText":  "Capture was complete and no verifier result exists.",
+                        "evidence":  [
+
+                                     ]
+                    },
+        "tsOffsetMs":  5000
+    },
+    {
+        "type":  "claim",
+        "payload":  {
+                        "claimId":  "c3",
+                        "specPath":  ".kiro/specs/demo/tasks.md",
+                        "taskId":  "3",
+                        "taskText":  "Add the exporter",
+                        "surface":  "CLI",
+                        "surfaceBasis":  "observed",
+                        "baselineSha":  "1111111111111111111111111111111111111111",
+                        "seqAtTick":  0
+                    },
+        "tsOffsetMs":  6000
+    },
+    {
+        "type":  "finding",
+        "payload":  {
+                        "evidenceId":  "e-c3",
+                        "claimId":  "c3",
+                        "argv":  [
+                                     "node",
+                                     "--test",
+                                     "test/demo.test.mjs"
+                                 ],
+                        "exitCode":  1,
+                        "durationMs":  127,
+                        "testsChanged":  [
+
+                                         ]
+                    },
+        "tsOffsetMs":  7000
+    },
+    {
+        "type":  "verdict",
+        "payload":  {
+                        "claimId":  "c3",
+                        "verdict":  "CONTRADICTED",
+                        "reasonCode":  null,
+                        "reasonText":  "Owner test exited 1 after the task was ticked.",
+                        "evidence":  [
+                                         "e-c3"
+                                     ]
+                    },
+        "tsOffsetMs":  8000
+    },
+    {
+        "type":  "claim",
+        "payload":  {
+                        "claimId":  "c4",
+                        "specPath":  ".kiro/specs/demo/tasks.md",
+                        "taskId":  "4",
+                        "taskText":  "Add the logger",
+                        "surface":  "IDE",
+                        "surfaceBasis":  "observed",
+                        "baselineSha":  "1111111111111111111111111111111111111111",
+                        "seqAtTick":  0
+                    },
+        "tsOffsetMs":  9000
+    },
+    {
+        "type":  "verdict",
+        "payload":  {
+                        "claimId":  "c4",
+                        "verdict":  "UNKNOWN",
+                        "reasonCode":  "NO_VERIFIER",
+                        "reasonText":  "No verifier is configured for this task.",
+                        "evidence":  [
+
+                                     ]
+                    },
+        "tsOffsetMs":  10000
+    },
+    {
+        "type":  "claim",
+        "payload":  {
+                        "claimId":  "c5",
+                        "specPath":  ".kiro/specs/demo/tasks.md",
+                        "taskId":  "5",
+                        "taskText":  "Add the cache",
+                        "surface":  "IDE",
+                        "surfaceBasis":  "observed",
+                        "baselineSha":  "1111111111111111111111111111111111111111",
+                        "seqAtTick":  0
+                    },
+        "tsOffsetMs":  11000
+    },
+    {
+        "type":  "verdict",
+        "payload":  {
+                        "claimId":  "c5",
+                        "verdict":  "UNKNOWN",
+                        "reasonCode":  "CAPTURE_INCOMPLETE",
+                        "reasonText":  "Capture for this window is incomplete.",
+                        "evidence":  [
+
+                                     ]
+                    },
+        "tsOffsetMs":  12000
+    },
+    {
+        "type":  "claim",
+        "payload":  {
+                        "claimId":  "c6",
+                        "specPath":  ".kiro/specs/demo/tasks.md",
+                        "taskId":  "6",
+                        "taskText":  "Add the web view",
+                        "surface":  "Web",
+                        "surfaceBasis":  "observed",
+                        "baselineSha":  "1111111111111111111111111111111111111111",
+                        "seqAtTick":  0
+                    },
+        "tsOffsetMs":  13000
+    },
+    {
+        "type":  "verdict",
+        "payload":  {
+                        "claimId":  "c6",
+                        "verdict":  "UNKNOWN",
+                        "reasonCode":  "SURFACE_UNSUPPORTED",
+                        "reasonText":  "This surface is not supported.",
+                        "evidence":  [
+
+                                     ]
+                    },
+        "tsOffsetMs":  14000
+    },
+    {
+        "type":  "claim",
+        "payload":  {
+                        "claimId":  "c7a",
+                        "specPath":  ".kiro/specs/demo/tasks.md",
+                        "taskId":  "7",
+                        "taskText":  "Add the scheduler",
+                        "surface":  "IDE",
+                        "surfaceBasis":  "observed",
+                        "baselineSha":  "1111111111111111111111111111111111111111",
+                        "seqAtTick":  0
+                    },
+        "tsOffsetMs":  15000
+    },
+    {
+        "type":  "finding",
+        "payload":  {
+                        "evidenceId":  "e-c7a",
+                        "claimId":  "c7a",
+                        "argv":  [
+                                     "node",
+                                     "--test",
+                                     "test/demo.test.mjs"
+                                 ],
+                        "exitCode":  1,
+                        "durationMs":  127,
+                        "testsChanged":  [
+
+                                         ]
+                    },
+        "tsOffsetMs":  16000
+    },
+    {
+        "type":  "verdict",
+        "payload":  {
+                        "claimId":  "c7a",
+                        "verdict":  "CONTRADICTED",
+                        "reasonCode":  null,
+                        "reasonText":  "Owner test exited 1 after the task was ticked.",
+                        "evidence":  [
+                                         "e-c7a"
+                                     ]
+                    },
+        "tsOffsetMs":  17000
+    },
+    {
+        "type":  "claim",
+        "payload":  {
+                        "claimId":  "c7b",
+                        "specPath":  ".kiro/specs/demo/tasks.md",
+                        "taskId":  "7",
+                        "taskText":  "Add the scheduler",
+                        "surface":  "IDE",
+                        "surfaceBasis":  "observed",
+                        "baselineSha":  "1111111111111111111111111111111111111111",
+                        "seqAtTick":  0
+                    },
+        "tsOffsetMs":  18000
+    },
+    {
+        "type":  "finding",
+        "payload":  {
+                        "evidenceId":  "e-c7b",
+                        "claimId":  "c7b",
+                        "argv":  [
+                                     "node",
+                                     "--test",
+                                     "test/demo.test.mjs"
+                                 ],
+                        "exitCode":  0,
+                        "durationMs":  120,
+                        "testsChanged":  [
+
+                                         ]
+                    },
+        "tsOffsetMs":  19000
+    },
+    {
+        "type":  "verdict",
+        "payload":  {
+                        "claimId":  "c7b",
+                        "verdict":  "PROVEN",
+                        "reasonCode":  null,
+                        "reasonText":  "Owner test exited 0.",
+                        "evidence":  [
+                                         "e-c7b"
+                                     ]
+                    },
+        "tsOffsetMs":  20000
+    }
+]

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolmark case file report</title>
+<style>
+html{background:#1b1d20;color:#e8e6e1}
+body{margin:0;padding:16px;background:#1b1d20;color:#e8e6e1;font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.5}
+code,pre,.hash{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:14px}
+.case{background:#25282c;color:#e8e6e1;border:1px solid #b9bcc1;padding:12px;margin:12px 0}
+.muted{color:#b9bcc1}
+.tape{background:#e0a030;color:#1b1d20;padding:4px 8px;font-size:14px}
+.stamp{display:inline-block;padding:2px 8px;font-size:14px;font-weight:bold;color:#101214}
+.stamp-PROVEN{background:#6fcf8a}
+.stamp-NOT_PROVEN{background:#e0a030}
+.stamp-CONTRADICTED{background:#ff8a80}
+.stamp-UNKNOWN{background:#b9bcc1}
+svg text{fill:#e8e6e1;font-size:14px}
+svg rect{fill:#25282c;stroke:#e0a030}
+svg line,svg path{stroke:#e0a030}
+a{color:#e0a030}
+a:focus-visible{outline:2px solid #e0a030;outline-offset:2px}
+@media print{html,body{background:#ffffff;color:#111111}
+.case{background:#ffffff;color:#111111;border-color:#111111}
+.muted{color:#444444}a{color:#111111}}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #b9bcc1;padding:4px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.stamp{border:3px solid #101214}
+.stamp-PROVEN{border-style:solid}
+.stamp-NOT_PROVEN{border-style:dashed}
+.stamp-CONTRADICTED{border-style:double}
+.stamp-UNKNOWN{border-style:dotted}
+svg line.string{stroke:#ff8a80}
+.board{overflow-x:auto}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+@media print{th,td{border-color:#111111}.stamp{border-color:#111111}}
+</style>
+</head>
+<body>
+<header><svg role="img" width="160" height="60" viewBox="0 0 160 60"><title>Fog over a moon</title><desc>Decorative header picture: fog and a moon.</desc><circle cx="122" cy="22" r="14" fill="#e8e6e1"/><ellipse cx="62" cy="44" rx="56" ry="8" fill="#b9bcc1"/><ellipse cx="92" cy="52" rx="60" ry="6" fill="#b9bcc1"/></svg><p class="theme">Every tick leaves a mark.</p></header>
+<div class="tape">Evidence: handle with care</div>
+<main>
+<h1>What could not be verified: verification coverage 6 of 7 tasks</h1>
+<p class="coverage"><progress value="6" max="7">6 of 7 tasks</progress> <span>6 of 7 tasks</span></p>
+<h2>Summary</h2>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Report time (UTC)</th><td>2026-01-01T00:00:20.000Z</td></tr>
+<tr><th scope="row">Ledger chain</th><td>intact</td></tr>
+<tr><th scope="row">Ledger entries</th><td>20</td></tr>
+<tr><th scope="row">Ledger head hash</th><td class="hash" data-fact="headHash" data-scope="root">2a517e010b77b7fe90427084fa9d5e22c9400780ad23761e2c60485b4cbc011e</td></tr>
+<tr><th scope="row">Verification coverage</th><td>verification coverage 6 of 7 tasks</td></tr>
+<tr><th scope="row">Coverage note</th><td>none</td></tr>
+<tr><th scope="row">Unknown reasons</th><td>NO_VERIFIER 1, CAPTURE_INCOMPLETE 1, SURFACE_UNSUPPORTED 1, no verdict yet 0</td></tr>
+<tr><th scope="row">Claims</th><td>7</td></tr>
+</tbody></table>
+<section class="case" id="case-1">
+<h2>Case file 1</h2>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Case number</th><td data-fact="caseNumber" data-scope="1">Case 1</td></tr>
+<tr><th scope="row">Claim id</th><td data-fact="claimId" data-scope="1">c1</td></tr>
+<tr><th scope="row">Spec path</th><td data-fact="specPath" data-scope="1">.kiro/specs/demo/tasks.md</td></tr>
+<tr><th scope="row">Task id</th><td>1</td></tr>
+<tr><th scope="row">Task text</th><td>Add the parser</td></tr>
+<tr><th scope="row">Verdict</th><td><span class="stamp stamp-PROVEN" data-fact="verdict" data-scope="1">PROVEN</span></td></tr>
+<tr><th scope="row">Reason code</th><td data-fact="reasonCode" data-scope="1">none recorded</td></tr>
+<tr><th scope="row">Evidence ids</th><td data-fact="evidenceId" data-scope="1">e-c1</td></tr>
+<tr><th scope="row">Command</th><td data-fact="command" data-scope="1">node --test test/demo.test.mjs</td></tr>
+<tr><th scope="row">Exit code</th><td data-fact="exitCode" data-scope="1">0</td></tr>
+<tr><th scope="row">Duration (ms)</th><td data-fact="durationMs" data-scope="1">120</td></tr>
+<tr><th scope="row">Baseline SHA</th><td class="hash" data-fact="baselineSha" data-scope="1">1111111111111111111111111111111111111111</td></tr>
+<tr><th scope="row">Tree fingerprint</th><td data-fact="treeFingerprint" data-scope="1">no snapshot recorded</td></tr>
+<tr><th scope="row">Surface</th><td>IDE</td></tr>
+<tr><th scope="row">Tests changed</th><td data-fact="testsChanged" data-scope="1">recorded at verify time: none</td></tr>
+<tr><th scope="row">Chain check</th><td>chain intact</td></tr>
+</tbody></table>
+<p class="muted">The test-change record does not change the Verdict.</p>
+<h3>Cause of verdict</h3>
+<p data-fact="reasonText" data-scope="1">Owner test exited 0.</p>
+<h3>Examination</h3>
+<table><thead><tr><th scope="col">Seq</th><th scope="col">UTC time</th><th scope="col">Type</th><th scope="col">Chain check</th></tr></thead><tbody>
+<tr data-fact="evidenceTrailItem" data-scope="1"><td>1</td><td>2026-01-01T00:00:01.000Z</td><td>claim</td><td>chain intact</td></tr>
+<tr data-fact="evidenceTrailItem" data-scope="1"><td>2</td><td>2026-01-01T00:00:02.000Z</td><td>finding</td><td>chain intact</td></tr>
+<tr data-fact="evidenceTrailItem" data-scope="1"><td>3</td><td>2026-01-01T00:00:03.000Z</td><td>verdict</td><td>chain intact</td></tr>
+</tbody></table>
+<h3>Claim history</h3>
+<p>no earlier claims</p>
+</section>
+<section class="case" id="case-2">
+<h2>Case file 2</h2>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Case number</th><td data-fact="caseNumber" data-scope="2">Case 2</td></tr>
+<tr><th scope="row">Claim id</th><td data-fact="claimId" data-scope="2">c2</td></tr>
+<tr><th scope="row">Spec path</th><td data-fact="specPath" data-scope="2">.kiro/specs/demo/tasks.md</td></tr>
+<tr><th scope="row">Task id</th><td>2</td></tr>
+<tr><th scope="row">Task text</th><td>Add the formatter</td></tr>
+<tr><th scope="row">Verdict</th><td><span class="stamp stamp-NOT_PROVEN" data-fact="verdict" data-scope="2">NOT_PROVEN</span></td></tr>
+<tr><th scope="row">Reason code</th><td data-fact="reasonCode" data-scope="2">none recorded</td></tr>
+<tr><th scope="row">Evidence ids</th><td data-fact="evidenceId" data-scope="2"></td></tr>
+<tr><th scope="row">Command</th><td data-fact="command" data-scope="2">no run recorded</td></tr>
+<tr><th scope="row">Exit code</th><td data-fact="exitCode" data-scope="2">no run recorded</td></tr>
+<tr><th scope="row">Duration (ms)</th><td data-fact="durationMs" data-scope="2">no run recorded</td></tr>
+<tr><th scope="row">Baseline SHA</th><td class="hash" data-fact="baselineSha" data-scope="2">1111111111111111111111111111111111111111</td></tr>
+<tr><th scope="row">Tree fingerprint</th><td data-fact="treeFingerprint" data-scope="2">no snapshot recorded</td></tr>
+<tr><th scope="row">Surface</th><td>IDE</td></tr>
+<tr><th scope="row">Tests changed</th><td data-fact="testsChanged" data-scope="2">no run recorded</td></tr>
+<tr><th scope="row">Chain check</th><td>chain intact</td></tr>
+</tbody></table>
+<p class="muted">The test-change record does not change the Verdict.</p>
+<h3>Cause of verdict</h3>
+<p data-fact="reasonText" data-scope="2">Capture was complete and no verifier result exists.</p>
+<h3>Examination</h3>
+<table><thead><tr><th scope="col">Seq</th><th scope="col">UTC time</th><th scope="col">Type</th><th scope="col">Chain check</th></tr></thead><tbody>
+<tr data-fact="evidenceTrailItem" data-scope="2"><td>4</td><td>2026-01-01T00:00:04.000Z</td><td>claim</td><td>chain intact</td></tr>
+<tr data-fact="evidenceTrailItem" data-scope="2"><td>5</td><td>2026-01-01T00:00:05.000Z</td><td>verdict</td><td>chain intact</td></tr>
+</tbody></table>
+<h3>Claim history</h3>
+<p>no earlier claims</p>
+</section>
+<section class="case" id="case-3">
+<h2>Case file 3</h2>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Case number</th><td data-fact="caseNumber" data-scope="3">Case 3</td></tr>
+<tr><th scope="row">Claim id</th><td data-fact="claimId" data-scope="3">c3</td></tr>
+<tr><th scope="row">Spec path</th><td data-fact="specPath" data-scope="3">.kiro/specs/demo/tasks.md</td></tr>
+<tr><th scope="row">Task id</th><td>3</td></tr>
+<tr><th scope="row">Task text</th><td>Add the exporter</td></tr>
+<tr><th scope="row">Verdict</th><td><span class="stamp stamp-CONTRADICTED" data-fact="verdict" data-scope="3">CONTRADICTED</span></td></tr>
+<tr><th scope="row">Reason code</th><td data-fact="reasonCode" data-scope="3">none recorded</td></tr>
+<tr><th scope="row">Evidence ids</th><td data-fact="evidenceId" data-scope="3">e-c3</td></tr>
+<tr><th scope="row">Command</th><td data-fact="command" data-scope="3">node --test test/demo.test.mjs</td></tr>
+<tr><th scope="row">Exit code</th><td data-fact="exitCode" data-scope="3">1</td></tr>
+<tr><th scope="row">Duration (ms)</th><td data-fact="durationMs" data-scope="3">127</td></tr>
+<tr><th scope="row">Baseline SHA</th><td class="hash" data-fact="baselineSha" data-scope="3">1111111111111111111111111111111111111111</td></tr>
+<tr><th scope="row">Tree fingerprint</th><td data-fact="treeFingerprint" data-scope="3">no snapshot recorded</td></tr>
+<tr><th scope="row">Surface</th><td>CLI</td></tr>
+<tr><th scope="row">Tests changed</th><td data-fact="testsChanged" data-scope="3">recorded at verify time: none</td></tr>
+<tr><th scope="row">Chain check</th><td>chain intact</td></tr>
+</tbody></table>
+<p class="muted">The test-change record does not change the Verdict.</p>
+<h3>Cause of verdict</h3>
+<p data-fact="reasonText" data-scope="3">Owner test exited 1 after the task was ticked.</p>
+<h3>Examination</h3>
+<table><thead><tr><th scope="col">Seq</th><th scope="col">UTC time</th><th scope="col">Type</th><th scope="col">Chain check</th></tr></thead><tbody>
+<tr data-fact="evidenceTrailItem" data-scope="3"><td>6</td><td>2026-01-01T00:00:06.000Z</td><td>claim</td><td>chain intact</td></tr>
+<tr data-fact="evidenceTrailItem" data-scope="3"><td>7</td><td>2026-01-01T00:00:07.000Z</td><td>finding</td><td>chain intact</td></tr>
+<tr data-fact="evidenceTrailItem" data-scope="3"><td>8</td><td>2026-01-01T00:00:08.000Z</td><td>verdict</td><td>chain intact</td></tr>
+</tbody></table>
+<h3>Claim history</h3>
+<p>no earlier claims</p>
+</section>
+<section class="case" id="case-4">
+<h2>Case file 4</h2>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Case number</th><td data-fact="caseNumber" data-scope="4">Case 4</td></tr>
+<tr><th scope="row">Claim id</th><td data-fact="claimId" data-scope="4">c4</td></tr>
+<tr><th scope="row">Spec path</th><td data-fact="specPath" data-scope="4">.kiro/specs/demo/tasks.md</td></tr>
+<tr><th scope="row">Task id</th><td>4</td></tr>
+<tr><th scope="row">Task text</th><td>Add the logger</td></tr>
+<tr><th scope="row">Verdict</th><td><span class="stamp stamp-UNKNOWN" data-fact="verdict" data-scope="4">UNKNOWN</span></td></tr>
+<tr><th scope="row">Reason code</th><td data-fact="reasonCode" data-scope="4">NO_VERIFIER</td></tr>
+<tr><th scope="row">Evidence ids</th><td data-fact="evidenceId" data-scope="4"></td></tr>
+<tr><th scope="row">Command</th><td data-fact="command" data-scope="4">no run recorded</td></tr>
+<tr><th scope="row">Exit code</th><td data-fact="exitCode" data-scope="4">no run recorded</td></tr>
+<tr><th scope="row">Duration (ms)</th><td data-fact="durationMs" data-scope="4">no run recorded</td></tr>
+<tr><th scope="row">Baseline SHA</th><td class="hash" data-fact="baselineSha" data-scope="4">1111111111111111111111111111111111111111</td></tr>
+<tr><th scope="row">Tree fingerprint</th><td data-fact="treeFingerprint" data-scope="4">no snapshot recorded</td></tr>
+<tr><th scope="row">Surface</th><td>IDE</td></tr>
+<tr><th scope="row">Tests changed</th><td data-fact="testsChanged" data-scope="4">no run recorded</td></tr>
+<tr><th scope="row">Chain check</th><td>chain intact</td></tr>
+</tbody></table>
+<p class="muted">The test-change record does not change the Verdict.</p>
+<h3>Cause of verdict</h3>
+<p data-fact="reasonText" data-scope="4">No verifier is configured for this task.</p>
+<h3>Examination</h3>
+<table><thead><tr><th scope="col">Seq</th><th scope="col">UTC time</th><th scope="col">Type</th><th scope="col">Chain check</th></tr></thead><tbody>
+<tr data-fact="evidenceTrailItem" data-scope="4"><td>9</td><td>2026-01-01T00:00:09.000Z</td><td>claim</td><td>chain intact</td></tr>
+<tr data-fact="evidenceTrailItem" data-scope="4"><td>10</td><td>2026-01-01T00:00:10.000Z</td><td>verdict</td><td>chain intact</td></tr>
+</tbody></table>
+<h3>Claim history</h3>
+<p>no earlier claims</p>
+</section>
+<section class="case" id="case-5">
+<h2>Case file 5</h2>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Case number</th><td data-fact="caseNumber" data-scope="5">Case 5</td></tr>
+<tr><th scope="row">Claim id</th><td data-fact="claimId" data-scope="5">c5</td></tr>
+<tr><th scope="row">Spec path</th><td data-fact="specPath" data-scope="5">.kiro/specs/demo/tasks.md</td></tr>
+<tr><th scope="row">Task id</th><td>5</td></tr>
+<tr><th scope="row">Task text</th><td>Add the cache</td></tr>
+<tr><th scope="row">Verdict</th><td><span class="stamp stamp-UNKNOWN" data-fact="verdict" data-scope="5">UNKNOWN</span></td></tr>
+<tr><th scope="row">Reason code</th><td data-fact="reasonCode" data-scope="5">CAPTURE_INCOMPLETE</td></tr>
+<tr><th scope="row">Evidence ids</th><td data-fact="evidenceId" data-scope="5"></td></tr>
+<tr><th scope="row">Command</th><td data-fact="command" data-scope="5">no run recorded</td></tr>
+<tr><th scope="row">Exit code</th><td data-fact="exitCode" data-scope="5">no run recorded</td></tr>
+<tr><th scope="row">Duration (ms)</th><td data-fact="durationMs" data-scope="5">no run recorded</td></tr>
+<tr><th scope="row">Baseline SHA</th><td class="hash" data-fact="baselineSha" data-scope="5">1111111111111111111111111111111111111111</td></tr>
+<tr><th scope="row">Tree fingerprint</th><td data-fact="treeFingerprint" data-scope="5">no snapshot recorded</td></tr>
+<tr><th scope="row">Surface</th><td>IDE</td></tr>
+<tr><th scope="row">Tests changed</th><td data-fact="testsChanged" data-scope="5">no run recorded</td></tr>
+<tr><th scope="row">Chain check</th><td>chain intact</td></tr>
+</tbody></table>
+<p class="muted">The test-change record does not change the Verdict.</p>
+<h3>Cause of verdict</h3>
+<p data-fact="reasonText" data-scope="5">Capture for this window is incomplete.</p>
+<h3>Examination</h3>
+<table><thead><tr><th scope="col">Seq</th><th scope="col">UTC time</th><th scope="col">Type</th><th scope="col">Chain check</th></tr></thead><tbody>
+<tr data-fact="evidenceTrailItem" data-scope="5"><td>11</td><td>2026-01-01T00:00:11.000Z</td><td>claim</td><td>chain intact</td></tr>
+<tr data-fact="evidenceTrailItem" data-scope="5"><td>12</td><td>2026-01-01T00:00:12.000Z</td><td>verdict</td><td>chain intact</td></tr>
+</tbody></table>
+<h3>Claim history</h3>
+<p>no earlier claims</p>
+</section>
+<section class="case" id="case-6">
+<h2>Case file 6</h2>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Case number</th><td data-fact="caseNumber" data-scope="6">Case 6</td></tr>
+<tr><th scope="row">Claim id</th><td data-fact="claimId" data-scope="6">c6</td></tr>
+<tr><th scope="row">Spec path</th><td data-fact="specPath" data-scope="6">.kiro/specs/demo/tasks.md</td></tr>
+<tr><th scope="row">Task id</th><td>6</td></tr>
+<tr><th scope="row">Task text</th><td>Add the web view</td></tr>
+<tr><th scope="row">Verdict</th><td><span class="stamp stamp-UNKNOWN" data-fact="verdict" data-scope="6">UNKNOWN</span></td></tr>
+<tr><th scope="row">Reason code</th><td data-fact="reasonCode" data-scope="6">SURFACE_UNSUPPORTED</td></tr>
+<tr><th scope="row">Evidence ids</th><td data-fact="evidenceId" data-scope="6"></td></tr>
+<tr><th scope="row">Command</th><td data-fact="command" data-scope="6">no run recorded</td></tr>
+<tr><th scope="row">Exit code</th><td data-fact="exitCode" data-scope="6">no run recorded</td></tr>
+<tr><th scope="row">Duration (ms)</th><td data-fact="durationMs" data-scope="6">no run recorded</td></tr>
+<tr><th scope="row">Baseline SHA</th><td class="hash" data-fact="baselineSha" data-scope="6">1111111111111111111111111111111111111111</td></tr>
+<tr><th scope="row">Tree fingerprint</th><td data-fact="treeFingerprint" data-scope="6">no snapshot recorded</td></tr>
+<tr><th scope="row">Surface</th><td>Web</td></tr>
+<tr><th scope="row">Tests changed</th><td data-fact="testsChanged" data-scope="6">no run recorded</td></tr>
+<tr><th scope="row">Chain check</th><td>chain intact</td></tr>
+</tbody></table>
+<p class="muted">The test-change record does not change the Verdict.</p>
+<h3>Cause of verdict</h3>
+<p data-fact="reasonText" data-scope="6">This surface is not supported.</p>
+<h3>Examination</h3>
+<table><thead><tr><th scope="col">Seq</th><th scope="col">UTC time</th><th scope="col">Type</th><th scope="col">Chain check</th></tr></thead><tbody>
+<tr data-fact="evidenceTrailItem" data-scope="6"><td>13</td><td>2026-01-01T00:00:13.000Z</td><td>claim</td><td>chain intact</td></tr>
+<tr data-fact="evidenceTrailItem" data-scope="6"><td>14</td><td>2026-01-01T00:00:14.000Z</td><td>verdict</td><td>chain intact</td></tr>
+</tbody></table>
+<h3>Claim history</h3>
+<p>no earlier claims</p>
+</section>
+<section class="case" id="case-7">
+<h2>Case file 7</h2>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Case number</th><td data-fact="caseNumber" data-scope="7">Case 7</td></tr>
+<tr><th scope="row">Claim id</th><td data-fact="claimId" data-scope="7">c7b</td></tr>
+<tr><th scope="row">Spec path</th><td data-fact="specPath" data-scope="7">.kiro/specs/demo/tasks.md</td></tr>
+<tr><th scope="row">Task id</th><td>7</td></tr>
+<tr><th scope="row">Task text</th><td>Add the scheduler</td></tr>
+<tr><th scope="row">Verdict</th><td><span class="stamp stamp-PROVEN" data-fact="verdict" data-scope="7">PROVEN</span></td></tr>
+<tr><th scope="row">Reason code</th><td data-fact="reasonCode" data-scope="7">none recorded</td></tr>
+<tr><th scope="row">Evidence ids</th><td data-fact="evidenceId" data-scope="7">e-c7b</td></tr>
+<tr><th scope="row">Command</th><td data-fact="command" data-scope="7">node --test test/demo.test.mjs</td></tr>
+<tr><th scope="row">Exit code</th><td data-fact="exitCode" data-scope="7">0</td></tr>
+<tr><th scope="row">Duration (ms)</th><td data-fact="durationMs" data-scope="7">120</td></tr>
+<tr><th scope="row">Baseline SHA</th><td class="hash" data-fact="baselineSha" data-scope="7">1111111111111111111111111111111111111111</td></tr>
+<tr><th scope="row">Tree fingerprint</th><td data-fact="treeFingerprint" data-scope="7">no snapshot recorded</td></tr>
+<tr><th scope="row">Surface</th><td>IDE</td></tr>
+<tr><th scope="row">Tests changed</th><td data-fact="testsChanged" data-scope="7">recorded at verify time: none</td></tr>
+<tr><th scope="row">Chain check</th><td>chain intact</td></tr>
+</tbody></table>
+<p class="muted">The test-change record does not change the Verdict.</p>
+<h3>Cause of verdict</h3>
+<p data-fact="reasonText" data-scope="7">Owner test exited 0.</p>
+<h3>Examination</h3>
+<table><thead><tr><th scope="col">Seq</th><th scope="col">UTC time</th><th scope="col">Type</th><th scope="col">Chain check</th></tr></thead><tbody>
+<tr data-fact="evidenceTrailItem" data-scope="7"><td>18</td><td>2026-01-01T00:00:18.000Z</td><td>claim</td><td>chain intact</td></tr>
+<tr data-fact="evidenceTrailItem" data-scope="7"><td>19</td><td>2026-01-01T00:00:19.000Z</td><td>finding</td><td>chain intact</td></tr>
+<tr data-fact="evidenceTrailItem" data-scope="7"><td>20</td><td>2026-01-01T00:00:20.000Z</td><td>verdict</td><td>chain intact</td></tr>
+</tbody></table>
+<h3>Claim history</h3>
+<p>claim 2 for task 7 in spec .kiro/specs/demo/tasks.md</p>
+<table><thead><tr><th scope="col">Claim id</th><th scope="col">Verdict</th><th scope="col">Date</th><th scope="col">Order</th></tr></thead><tbody>
+<tr data-fact="claimHistoryItem" data-scope="7"><td>c7a</td><td>CONTRADICTED</td><td>2026-01-01T00:00:15.000Z</td><td>1</td></tr>
+</tbody></table>
+</section>
+<h2>Evidence board</h2>
+<div class="board">
+<svg role="img" width="3960" height="940" viewBox="0 0 3960 940">
+<title>Evidence board</title>
+<desc>Evidence board with 19 items and 12 lines</desc>
+<line class="string" x1="150" y1="52" x2="240" y2="52" stroke="#ff8a80" stroke-width="2"/>
+<text x="195" y="46" text-anchor="middle" fill="#e8e6e1">test run (seq 1 to 2)</text>
+<line class="string" x1="360" y1="52" x2="450" y2="52" stroke="#ff8a80" stroke-width="2"/>
+<text x="405" y="46" text-anchor="middle" fill="#e8e6e1">verdict PROVEN (seq 2 to 3)</text>
+<line class="string" x1="780" y1="162" x2="870" y2="162" stroke="#ff8a80" stroke-width="2"/>
+<text x="825" y="156" text-anchor="middle" fill="#e8e6e1">verdict NOT_PROVEN (seq 4 to 5)</text>
+<line class="string" x1="1200" y1="272" x2="1290" y2="272" stroke="#ff8a80" stroke-width="2"/>
+<text x="1245" y="266" text-anchor="middle" fill="#e8e6e1">test run (seq 6 to 7)</text>
+<line class="string" x1="1410" y1="272" x2="1500" y2="272" stroke="#ff8a80" stroke-width="2"/>
+<text x="1455" y="266" text-anchor="middle" fill="#e8e6e1">verdict CONTRADICTED (seq 7 to 8)</text>
+<line class="string" x1="1830" y1="382" x2="1920" y2="382" stroke="#ff8a80" stroke-width="2"/>
+<text x="1875" y="376" text-anchor="middle" fill="#e8e6e1">verdict UNKNOWN (seq 9 to 10)</text>
+<line class="string" x1="2250" y1="492" x2="2340" y2="492" stroke="#ff8a80" stroke-width="2"/>
+<text x="2295" y="486" text-anchor="middle" fill="#e8e6e1">verdict UNKNOWN (seq 11 to 12)</text>
+<line class="string" x1="2670" y1="602" x2="2760" y2="602" stroke="#ff8a80" stroke-width="2"/>
+<text x="2715" y="596" text-anchor="middle" fill="#e8e6e1">verdict UNKNOWN (seq 13 to 14)</text>
+<line class="string" x1="3090" y1="712" x2="3180" y2="712" stroke="#ff8a80" stroke-width="2"/>
+<text x="3135" y="706" text-anchor="middle" fill="#e8e6e1">verdict CONTRADICTED (seq 15 to 17)</text>
+<line class="string" x1="3300" y1="712" x2="3390" y2="822" stroke="#ff8a80" stroke-width="2"/>
+<text x="3345" y="761" text-anchor="middle" fill="#e8e6e1">fix (seq 17 to 18)</text>
+<line class="string" x1="3510" y1="822" x2="3600" y2="822" stroke="#ff8a80" stroke-width="2"/>
+<text x="3555" y="816" text-anchor="middle" fill="#e8e6e1">test run (seq 18 to 19)</text>
+<line class="string" x1="3720" y1="822" x2="3810" y2="822" stroke="#ff8a80" stroke-width="2"/>
+<text x="3765" y="816" text-anchor="middle" fill="#e8e6e1">verdict PROVEN (seq 19 to 20)</text>
+<rect x="30" y="30" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="38" y="48" fill="#e8e6e1">seq 1</text>
+<text x="38" y="66" fill="#e8e6e1">claim</text>
+<rect x="240" y="30" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="248" y="48" fill="#e8e6e1">seq 2</text>
+<text x="248" y="66" fill="#e8e6e1">finding</text>
+<rect x="450" y="30" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="458" y="48" fill="#e8e6e1">seq 3</text>
+<text x="458" y="66" fill="#e8e6e1">verdict</text>
+<rect x="660" y="140" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="668" y="158" fill="#e8e6e1">seq 4</text>
+<text x="668" y="176" fill="#e8e6e1">claim</text>
+<rect x="870" y="140" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="878" y="158" fill="#e8e6e1">seq 5</text>
+<text x="878" y="176" fill="#e8e6e1">verdict</text>
+<rect x="1080" y="250" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="1088" y="268" fill="#e8e6e1">seq 6</text>
+<text x="1088" y="286" fill="#e8e6e1">claim</text>
+<rect x="1290" y="250" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="1298" y="268" fill="#e8e6e1">seq 7</text>
+<text x="1298" y="286" fill="#e8e6e1">finding</text>
+<rect x="1500" y="250" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="1508" y="268" fill="#e8e6e1">seq 8</text>
+<text x="1508" y="286" fill="#e8e6e1">verdict</text>
+<rect x="1710" y="360" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="1718" y="378" fill="#e8e6e1">seq 9</text>
+<text x="1718" y="396" fill="#e8e6e1">claim</text>
+<rect x="1920" y="360" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="1928" y="378" fill="#e8e6e1">seq 10</text>
+<text x="1928" y="396" fill="#e8e6e1">verdict</text>
+<rect x="2130" y="470" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="2138" y="488" fill="#e8e6e1">seq 11</text>
+<text x="2138" y="506" fill="#e8e6e1">claim</text>
+<rect x="2340" y="470" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="2348" y="488" fill="#e8e6e1">seq 12</text>
+<text x="2348" y="506" fill="#e8e6e1">verdict</text>
+<rect x="2550" y="580" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="2558" y="598" fill="#e8e6e1">seq 13</text>
+<text x="2558" y="616" fill="#e8e6e1">claim</text>
+<rect x="2760" y="580" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="2768" y="598" fill="#e8e6e1">seq 14</text>
+<text x="2768" y="616" fill="#e8e6e1">verdict</text>
+<rect x="2970" y="690" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="2978" y="708" fill="#e8e6e1">seq 15</text>
+<text x="2978" y="726" fill="#e8e6e1">claim</text>
+<rect x="3180" y="690" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="3188" y="708" fill="#e8e6e1">seq 17</text>
+<text x="3188" y="726" fill="#e8e6e1">verdict</text>
+<rect x="3390" y="800" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="3398" y="818" fill="#e8e6e1">seq 18</text>
+<text x="3398" y="836" fill="#e8e6e1">claim</text>
+<rect x="3600" y="800" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="3608" y="818" fill="#e8e6e1">seq 19</text>
+<text x="3608" y="836" fill="#e8e6e1">finding</text>
+<rect x="3810" y="800" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="3818" y="818" fill="#e8e6e1">seq 20</text>
+<text x="3818" y="836" fill="#e8e6e1">verdict</text>
+</svg>
+</div>
+<h3>Board table</h3>
+<table><thead><tr><th scope="col">Seq</th><th scope="col">UTC time</th><th scope="col">Type</th><th scope="col">Claim id</th><th scope="col">Label</th></tr></thead><tbody>
+<tr class="board-row"><td>1</td><td>2026-01-01T00:00:01.000Z</td><td>claim</td><td>c1</td><td>start</td></tr>
+<tr class="board-row"><td>2</td><td>2026-01-01T00:00:02.000Z</td><td>finding</td><td>c1</td><td>test run (seq 1 to 2)</td></tr>
+<tr class="board-row"><td>3</td><td>2026-01-01T00:00:03.000Z</td><td>verdict</td><td>c1</td><td>verdict PROVEN (seq 2 to 3)</td></tr>
+<tr class="board-row"><td>4</td><td>2026-01-01T00:00:04.000Z</td><td>claim</td><td>c2</td><td>start</td></tr>
+<tr class="board-row"><td>5</td><td>2026-01-01T00:00:05.000Z</td><td>verdict</td><td>c2</td><td>verdict NOT_PROVEN (seq 4 to 5)</td></tr>
+<tr class="board-row"><td>6</td><td>2026-01-01T00:00:06.000Z</td><td>claim</td><td>c3</td><td>start</td></tr>
+<tr class="board-row"><td>7</td><td>2026-01-01T00:00:07.000Z</td><td>finding</td><td>c3</td><td>test run (seq 6 to 7)</td></tr>
+<tr class="board-row"><td>8</td><td>2026-01-01T00:00:08.000Z</td><td>verdict</td><td>c3</td><td>verdict CONTRADICTED (seq 7 to 8)</td></tr>
+<tr class="board-row"><td>9</td><td>2026-01-01T00:00:09.000Z</td><td>claim</td><td>c4</td><td>start</td></tr>
+<tr class="board-row"><td>10</td><td>2026-01-01T00:00:10.000Z</td><td>verdict</td><td>c4</td><td>verdict UNKNOWN (seq 9 to 10)</td></tr>
+<tr class="board-row"><td>11</td><td>2026-01-01T00:00:11.000Z</td><td>claim</td><td>c5</td><td>start</td></tr>
+<tr class="board-row"><td>12</td><td>2026-01-01T00:00:12.000Z</td><td>verdict</td><td>c5</td><td>verdict UNKNOWN (seq 11 to 12)</td></tr>
+<tr class="board-row"><td>13</td><td>2026-01-01T00:00:13.000Z</td><td>claim</td><td>c6</td><td>start</td></tr>
+<tr class="board-row"><td>14</td><td>2026-01-01T00:00:14.000Z</td><td>verdict</td><td>c6</td><td>verdict UNKNOWN (seq 13 to 14)</td></tr>
+<tr class="board-row"><td>15</td><td>2026-01-01T00:00:15.000Z</td><td>claim</td><td>c7a</td><td>start</td></tr>
+<tr class="board-row"><td>17</td><td>2026-01-01T00:00:17.000Z</td><td>verdict</td><td>c7a</td><td>verdict CONTRADICTED (seq 15 to 17)</td></tr>
+<tr class="board-row"><td>18</td><td>2026-01-01T00:00:18.000Z</td><td>claim</td><td>c7b</td><td>fix (seq 17 to 18)</td></tr>
+<tr class="board-row"><td>19</td><td>2026-01-01T00:00:19.000Z</td><td>finding</td><td>c7b</td><td>test run (seq 18 to 19)</td></tr>
+<tr class="board-row"><td>20</td><td>2026-01-01T00:00:20.000Z</td><td>verdict</td><td>c7b</td><td>verdict PROVEN (seq 19 to 20)</td></tr>
+</tbody></table>
+<h2>Coverage</h2>
+<table><thead><tr><th scope="col">Surface</th><th scope="col">Task hook</th><th scope="col">Tool hook</th><th scope="col">Git</th><th scope="col">Sub-agent hooks</th><th scope="col">Probe file</th><th scope="col">Claims</th></tr></thead><tbody>
+<tr><td>IDE</td><td data-fact="surfaceRowStatus" data-scope="IDE/Task hook">Captured</td><td data-fact="surfaceRowStatus" data-scope="IDE/Tool hook">Captured</td><td data-fact="surfaceRowStatus" data-scope="IDE/Git">Captured</td><td data-fact="surfaceRowStatus" data-scope="IDE/Sub-agent hooks">Captured</td><td>docs/probes/README.md</td><td>5</td></tr>
+<tr><td>CLI</td><td data-fact="surfaceRowStatus" data-scope="CLI/Task hook">Unknown</td><td data-fact="surfaceRowStatus" data-scope="CLI/Tool hook">Captured</td><td data-fact="surfaceRowStatus" data-scope="CLI/Git">Captured</td><td data-fact="surfaceRowStatus" data-scope="CLI/Sub-agent hooks">Captured</td><td>docs/probes/README.md</td><td>1</td></tr>
+<tr><td>sub-agent</td><td data-fact="surfaceRowStatus" data-scope="sub-agent/Task hook">Captured</td><td data-fact="surfaceRowStatus" data-scope="sub-agent/Tool hook">Captured</td><td data-fact="surfaceRowStatus" data-scope="sub-agent/Git">Captured</td><td data-fact="surfaceRowStatus" data-scope="sub-agent/Sub-agent hooks">Captured</td><td>docs/probes/README.md</td><td>0</td></tr>
+<tr><td>Web</td><td data-fact="surfaceRowStatus" data-scope="Web/Task hook">Not tested in this project</td><td data-fact="surfaceRowStatus" data-scope="Web/Tool hook">Not tested in this project</td><td data-fact="surfaceRowStatus" data-scope="Web/Git">Not tested in this project</td><td data-fact="surfaceRowStatus" data-scope="Web/Sub-agent hooks">Not tested in this project</td><td>none</td><td>1</td></tr>
+<tr><td>Crew</td><td data-fact="surfaceRowStatus" data-scope="Crew/Task hook">Not tested in this project</td><td data-fact="surfaceRowStatus" data-scope="Crew/Tool hook">Not tested in this project</td><td data-fact="surfaceRowStatus" data-scope="Crew/Git">Not tested in this project</td><td data-fact="surfaceRowStatus" data-scope="Crew/Sub-agent hooks">Not tested in this project</td><td>none</td><td>0</td></tr>
+</tbody></table>
+<p class="muted">A listed row is a record of what a probe observed, not a claim that the surface is supported.</p>
+<h3>Termination status</h3>
+<table><thead><tr><th scope="col">Surface</th><th scope="col">Status</th><th scope="col">Ledger positions</th></tr></thead><tbody>
+<tr data-fact="terminationStatus" data-scope="IDE"><td>IDE</td><td>UNKNOWN</td><td>no event recorded</td></tr>
+<tr data-fact="terminationStatus" data-scope="CLI"><td>CLI</td><td>UNKNOWN</td><td>no event recorded</td></tr>
+<tr data-fact="terminationStatus" data-scope="Web"><td>Web</td><td>UNKNOWN</td><td>no event recorded</td></tr>
+</tbody></table>
+<h3>Capture gaps</h3>
+<p>no gaps.jsonl file found</p>
+<h2>Open items</h2>
+<ul>
+<li data-fact="openItem" data-scope="2">Case 2; NOT_PROVEN; reason none recorded: Capture was complete and no verifier result exists.; evidence ; next step: run verify</li>
+<li data-fact="openItem" data-scope="3">Case 3; CONTRADICTED; reason none recorded: Owner test exited 1 after the task was ticked.; evidence e-c3; next step: fix the failure and run verify</li>
+<li data-fact="openItem" data-scope="4">Case 4; UNKNOWN; reason NO_VERIFIER: No verifier is configured for this task.; evidence ; next step: add a verifier</li>
+<li data-fact="openItem" data-scope="5">Case 5; UNKNOWN; reason CAPTURE_INCOMPLETE: Capture for this window is incomplete.; evidence ; next step: re-run verify after the next turn ends</li>
+<li data-fact="openItem" data-scope="6">Case 6; UNKNOWN; reason SURFACE_UNSUPPORTED: This surface is not supported.; evidence ; next step: capture this surface or add a T-file verifier</li>
+</ul>
+<h2>What this report does not show</h2>
+<ul>
+<li>PROVEN means the owner's verifier ran and the recorded checks matched. It does not mean the work is correct.</li>
+<li>UNKNOWN means Toolmark did not have enough evidence to decide.</li>
+<li>A missing record is not a statement about the work.</li>
+<li>The Ledger check is tamper-evident only: a changed line breaks the chain, but a rewrite of the whole file with a new head hash is not detected.</li>
+<li>Store the head hash outside the workspace, for example in the pull request description.</li>
+</ul>
+<h2>Pull request line</h2>
+<p>Paste this line unchanged. It is printed by `node src/cli.mjs report`.</p>
+<pre data-fact="openItemsLine" data-scope="root">Open items before merge: 5  PROVEN=2 NOT_PROVEN=1 CONTRADICTED=1 UNKNOWN=3  head 2a517e010b77b7fe90427084fa9d5e22c9400780ad23761e2c60485b4cbc011e</pre>
+</main>
+</body>
+</html>
