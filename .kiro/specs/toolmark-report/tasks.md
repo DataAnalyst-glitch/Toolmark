@@ -151,7 +151,7 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
     - Design section: Correctness Properties
     - Check: `node --test test/report-model.test.mjs`
 
-- [ ] 9. Implement `src/report/facts.mjs` and `src/report/markdown.mjs`
+- [x] 9. Implement `src/report/facts.mjs` and `src/report/markdown.mjs`
   - `facts.mjs` exports `FACTS`, `MD_LAYOUT` (every Markdown heading, case row label and table column in one table), `factKey`, `extractFactsMd`; the HTML extractor is added in task 10
   - `renderMarkdown(model)` follows the fixed layout: first line with `verification coverage N of M tasks`, Summary table, one "Case file N" section per Current_Claim with "Cause of verdict", "Examination" and "Claim history", Coverage with "Termination status" and "Capture gaps" (label "from gaps.jsonl (not chain-checked)", `n unreadable gap lines`), "Open items" (one plain bullet per item, no HTML markup), "What this report does not show", "Pull request line" in a fenced block; no marker or hidden text; LF only; hashes in code spans; no `<` or `>` in its own prose; "no claims recorded" with the cards omitted when there are no claims; the `Ledger chain broken at seq N` line and the "after the break: not trusted" labels
   - Example tests in `test/report-markdown.test.mjs`: heading order on the Fixture-style model, each Verdict word present, Open items line equals the `oneLine` text, broken chain, zero-config text, empty Ledger text, no CR, `extractFactsMd` returns the expected keys for one small model
