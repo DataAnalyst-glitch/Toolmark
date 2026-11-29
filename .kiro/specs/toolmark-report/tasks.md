@@ -91,8 +91,8 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
     - Design section: Correctness Properties
     - Check: `node --test test/report-summary.test.mjs`
 
-- [ ] 6. Implement `src/report/gaps.mjs` and `src/report/termination.mjs`
-  - [ ] 6.1 Implement `parseGaps` and `terminationStatus`
+- [x] 6. Implement `src/report/gaps.mjs` and `src/report/termination.mjs`
+  - [x] 6.1 Implement `parseGaps` and `terminationStatus`
     - `parseGaps(lines)` is pure and never throws: valid Gap_Records in file order, empty lines skipped, every other non-empty line ignored and counted; `present: false` for a missing file, `unreadableFile: true` for an unreadable one
     - `terminationStatus(group, entries, gaps)` follows the six-row rule table in order; `TERMINATION_MARKERS` has empty lists today, so TERMINATED and FAILED are never returned for a toolmark-core Ledger; COMPLETED never rests on `task_success`; every UNKNOWN has empty `positions`
     - Example tests in `test/report-termination.test.mjs`: one example per Termination_Status value, a `capture_error` in the window blocks COMPLETED and PARTIAL, a gap record in the window blocks them, missing and unreadable gap file, malformed lines counted
@@ -101,13 +101,13 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
     - Check: `node --test test/report-termination.test.mjs`
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 2.13, 2.14_
 
-  - [ ] 6.2 Write property test for Termination_Status
+  - [x] 6.2 Write property test for Termination_Status
     - **Property 13: Termination_Status never guesses and never reports COMPLETED across a capture gap**
     - **Validates: Requirements 8.2, 8.3, 8.6, 21.13**
     - Design section: Correctness Properties
     - Check: `node --test test/report-termination.test.mjs`
 
-  - [ ] 6.3 Write property test for gap file parsing
+  - [x] 6.3 Write property test for gap file parsing
     - **Property 16: `gaps.jsonl` handling never crashes and counts every unreadable line** (the `parseGaps` half; the report half is task 11.5)
     - **Validates: Requirements 2.13, 2.14, 21.12**
     - Design section: Correctness Properties

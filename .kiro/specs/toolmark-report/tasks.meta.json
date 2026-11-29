@@ -3,6 +3,14 @@
     "3.2 Write property test for Markdown escaping": {
       "status": "passed",
       "lastRunTimestamp": 1795988816899
+    },
+    "6.2 Write property test for Termination_Status": {
+      "status": "passed",
+      "lastRunTimestamp": 1795990152192
+    },
+    "6.3 Write property test for gap file parsing": {
+      "status": "passed",
+      "lastRunTimestamp": 1795990152297
     }
   },
   "executionHistory": {
@@ -118,6 +126,39 @@
         "executionId": "7e2a6024-d48e-4f07-b4c6-471a06184ecb",
         "chatSessionId": "sess_ea99aa96-f42f-4464-8e4a-e485c13242a7",
         "timestamp": 1795989878610
+      }
+    ],
+    "6. Implement `src/report/gaps.mjs` and `src/report/termination.mjs`": [
+      {
+        "executionId": "345e5e57-6441-4bfe-982e-a0eb433b6e4f",
+        "chatSessionId": "sess_31be1615-bc4d-45fd-854d-9cfb3506a10c",
+        "timestamp": 1795990037166
+      },
+      {
+        "executionId": "345e5e57-6441-4bfe-982e-a0eb433b6e4f",
+        "chatSessionId": "sess_31be1615-bc4d-45fd-854d-9cfb3506a10c",
+        "timestamp": 1795990200719
+      }
+    ],
+    "6.1 Implement `parseGaps` and `terminationStatus`": [
+      {
+        "executionId": "345e5e57-6441-4bfe-982e-a0eb433b6e4f",
+        "chatSessionId": "sess_31be1615-bc4d-45fd-854d-9cfb3506a10c",
+        "timestamp": 1795990198982
+      }
+    ],
+    "6.2 Write property test for Termination_Status": [
+      {
+        "executionId": "345e5e57-6441-4bfe-982e-a0eb433b6e4f",
+        "chatSessionId": "sess_31be1615-bc4d-45fd-854d-9cfb3506a10c",
+        "timestamp": 1795990199783
+      }
+    ],
+    "6.3 Write property test for gap file parsing": [
+      {
+        "executionId": "345e5e57-6441-4bfe-982e-a0eb433b6e4f",
+        "chatSessionId": "sess_31be1615-bc4d-45fd-854d-9cfb3506a10c",
+        "timestamp": 1795990200589
       }
     ]
   }
