@@ -239,7 +239,7 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
     - Design section: Correctness Properties
     - Check: `node --test test/report-command.test.mjs`
 
-- [ ] 12. Wire the `report` subcommand, the `verify` summary line and `NO_COLOR` into `src/cli.mjs`
+- [x] 12. Wire the `report` subcommand, the `verify` summary line and `NO_COLOR` into `src/cli.mjs`
   - Add `case "report":` calling `runReport`; the usage message and help read `COMMANDS` from `src/commands.mjs`; `--root` works as for the other commands; `toolmark init` is mentioned only if it is in `COMMANDS` (it is not today)
   - At the end of `runVerify` (also on the not-approved and nothing-to-verify paths, stating that nothing was run) print the summary line (four Verdict counts and `Open items before merge: N`) and one next-step hint that names the fix for the first Open_Item in ascending Case_Number order and `node src/cli.mjs report`, or says that `report` writes the report files when there are no Open_Items; both lines come from `summarize`, `verifySummaryLine` and `nextStep`; a small `colorize` wrapper applies only to these two lines and is a no-op when `NO_COLOR` is non-empty or stdout is not a terminal; no Forbidden_State_Word
   - Existing Verdict lines, exit codes and approval behavior stay unchanged; existing `test/cli.test.mjs` passes without change

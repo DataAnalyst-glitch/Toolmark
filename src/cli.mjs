@@ -1,4 +1,4 @@
-// Owner commands: verify, ledger-verify, head (design: Verify flow, Ledger).
+// Owner commands: verify, ledger-verify, head, report (design: Verify flow, Ledger).
 // Started only by the owner in a terminal. Never called from a hook. No shell is used.
 import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
@@ -8,6 +8,7 @@ import { appendEntry, readLines } from "./append.mjs";
 import { sha256Hex } from "./canon.mjs";
 import { defaultConfigPath, isAllowed, loadConfig, resolveVerifier } from "./config.mjs";
 import { buildClaim, diffTicks } from "./extract.mjs";
+import { COMMANDS } from "./commands.mjs";
 import { buildInput } from "./inputs.mjs";
 import { parseEntry, verifyChain } from "./ledger.mjs";
 import { withLock } from "./lock.mjs";
@@ -15,6 +16,8 @@ import { checkFile, runTest } from "./run.mjs";
 import { parseTasks } from "./tasks.mjs";
 import { changedSince, fingerprint, headSha } from "./tree.mjs";
 import { decide } from "./verdict.mjs";
+import { runReport } from "./report/command.mjs";
+import { summarize, verifySummaryLine, withPositions } from "./report/summary.mjs";
 
 const posix = (p) => p.replace(/\\/g, "/");
 const TEST_OR_CONFIG = /(^|\/)(tests?|__tests__)\/|\.test\.|\.spec\.|(^|\/)package\.json$|\.config\.[^/]*$/;
@@ -40,6 +43,19 @@ function readGaps(root) {
   } catch {
     return [];
   }
+}
+
+/** Colour for the two summary lines only. No-op when NO_COLOR is non-empty or stdout is not a terminal. */
+export function colorize(s, code, env = process.env, isTTY = Boolean(process.stdout.isTTY)) {
+  if ((env.NO_COLOR ?? "") !== "" || !isTTY) return s;
+  return `\x1b[${code}m${s}\x1b[0m`;
+}
+
+function writeSummary(root, write) {
+  const summary = summarize(withPositions(readLines(root)));
+  const { line, hint } = verifySummaryLine(summary);
+  write(colorize(line, summary.n > 0 ? "33" : "32"));
+  write(colorize(hint, "36"));
 }
 
 /** Fallback extraction (D3): compare tasks.md with the last tasks_snapshot, claims get tick_source tasks_md_diff. */
@@ -163,7 +179,8 @@ export async function runVerify(opts = {}) {
   const done = new Set(entries.filter((e) => e.type === "verdict").map((e) => e.payload.claimId));
   const claims = entries.filter((e) => e.type === "claim" && !done.has(e.payload.claimId)).map((e) => e.payload);
   if (claims.length === 0) {
-    write("No claims without a verdict.");
+    write("No claims without a verdict. Nothing was run.");
+    writeSummary(root, write);
     return 0;
   }
   const changedCache = new Map();
@@ -179,6 +196,7 @@ export async function runVerify(opts = {}) {
         claimIds: toRun.map((p) => p.claim.claimId),
       });
       write("\nNot approved. Nothing was run and no verdict was recorded.");
+      writeSummary(root, write);
       return 1;
     }
   }
@@ -240,6 +258,7 @@ export async function runVerify(opts = {}) {
     appendEntry(root, "verdict", { claimId: claim.claimId, taskId: claim.taskId, ...out });
     write(`${claim.claimId}  ${out.verdict}${out.reasonCode ? ` (${out.reasonCode})` : ""}  ${out.reasonText}`);
   }
+  writeSummary(root, write);
   return 0;
 }
 
@@ -276,8 +295,10 @@ export async function main(argv) {
       case "head":
         write(verifyChain(readLines(root)).headHash);
         return 0;
+      case "report":
+        return runReport({ root });
       default:
-        process.stderr.write("usage: node src/cli.mjs <verify|ledger-verify|head> [--root dir] [--config file]\n");
+        process.stderr.write(`usage: node src/cli.mjs <${COMMANDS.join("|")}> [--root dir] [--config file]\n`);
         return 1;
     }
   } catch (err) {
