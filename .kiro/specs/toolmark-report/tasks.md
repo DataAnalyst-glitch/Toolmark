@@ -53,7 +53,7 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
     - Design section: Correctness Properties
     - Check: `node --test test/report-text.test.mjs`
 
-- [ ] 4. Implement `src/report/palette.mjs` (Palette, contrast function, CSS generator)
+- [x] 4. Implement `src/report/palette.mjs` (Palette, contrast function, CSS generator)
   - [ ] 4.1 Implement `PALETTE`, `PAIRS`, `contrastRatio`, `buildCss`
     - One Palette object holds every color (charcoal background, restrained amber, green, red, light print theme); `contrastRatio` uses the WCAG relative-luminance formula with no dependency; `buildCss` generates the inline CSS (14px body, no smaller `font-size`, link `:focus-visible` outline of at least 2px in a Palette color, `@media print` light theme, no `url(`, no `@import`, no animation or transition, monospace family for hashes) from the Palette only
     - `PAIRS` declares every text and background pair, including text on the tape strip, on each Verdict_Stamp, on SVG shapes and in the print theme; the hex values may be adjusted here until the test passes (design "Decisions recorded", item 3)
