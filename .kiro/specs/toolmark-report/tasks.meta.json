@@ -1,5 +1,10 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "3.2 Write property test for Markdown escaping": {
+      "status": "passed",
+      "lastRunTimestamp": 1795988816899
+    }
+  },
   "executionHistory": {
     "1. Add the CI workflow, the `.gitattributes` rule and the CI smoke test": [
       {
@@ -23,6 +28,37 @@
         "executionId": "96dc254a-5b30-4c6f-a1fb-efeda9d48199",
         "chatSessionId": "sess_4feb1e5b-12d8-4d71-bb24-a24fa4c8814f",
         "timestamp": 1795987066304
+      }
+    ],
+    "3. Implement `src/commands.mjs` and `src/report/text.mjs` (Fixed_Text registry and escape functions)": [
+      {
+        "executionId": "c32ab683-799b-46c9-a3b7-a35872a2488f",
+        "chatSessionId": "sess_4b2a2db4-ec6f-4ef4-bbbd-9657c9717123",
+        "timestamp": 1795988597368
+      },
+      {
+        "executionId": "c32ab683-799b-46c9-a3b7-a35872a2488f",
+        "chatSessionId": "sess_4b2a2db4-ec6f-4ef4-bbbd-9657c9717123",
+        "timestamp": 1795988836844
+      }
+    ],
+    "3.1 Implement the registry, segments and escape functions": [
+      {
+        "executionId": "c32ab683-799b-46c9-a3b7-a35872a2488f",
+        "chatSessionId": "sess_4b2a2db4-ec6f-4ef4-bbbd-9657c9717123",
+        "timestamp": 1795988602635
+      },
+      {
+        "executionId": "c32ab683-799b-46c9-a3b7-a35872a2488f",
+        "chatSessionId": "sess_4b2a2db4-ec6f-4ef4-bbbd-9657c9717123",
+        "timestamp": 1795988835936
+      }
+    ],
+    "3.2 Write property test for Markdown escaping": [
+      {
+        "executionId": "c32ab683-799b-46c9-a3b7-a35872a2488f",
+        "chatSessionId": "sess_4b2a2db4-ec6f-4ef4-bbbd-9657c9717123",
+        "timestamp": 1795988836712
       }
     ]
   }

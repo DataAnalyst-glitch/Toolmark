@@ -36,8 +36,8 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
   - Check: `node --test test/report-testschanged.test.mjs`
   - _Requirements: 22.1, 22.2, 22.3, 22.4, 22.5, 20.6_
 
-- [ ] 3. Implement `src/commands.mjs` and `src/report/text.mjs` (Fixed_Text registry and escape functions)
-  - [ ] 3.1 Implement the registry, segments and escape functions
+- [x] 3. Implement `src/commands.mjs` and `src/report/text.mjs` (Fixed_Text registry and escape functions)
+  - [x] 3.1 Implement the registry, segments and escape functions
     - `src/commands.mjs` exports `COMMANDS` (`verify`, `ledger-verify`, `head`, `report`)
     - `text.mjs` exports `T` (frozen; every heading, label, hint and template used by later modules, per the design layout and Markdown_Report layout), `f`, `v`, `plain`, `renderSegs`, `oneLine`, `escapeHtml`, `unescapeHtml`, `escapeMd`, `codeSpanMd`, `visibleMd`, `normalizeNl`, `allFixedText`, `FORBIDDEN_WORDS`, `NAMED_RESTRICTIONS`
     - Escaping rules as in design "Markdown and HTML escaping functions": GFM backslash escapes and code spans only, no zero-width character, no entity; Fixed_Text is never escaped
@@ -47,7 +47,7 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
     - Check: `node --test test/report-text.test.mjs`
     - _Requirements: 9.4, 9.6, 10.9, 13.1, 13.2, 13.3, 13.4, 13.6, 3.11, 20.2_
 
-  - [ ] 3.2 Write property test for Markdown escaping
+  - [x] 3.2 Write property test for Markdown escaping
     - **Property 8: Markdown escaping round-trips to the visible text and never lets a Ledger value change the layout**
     - **Validates: Requirements 6.4, 9.6, 21.10**
     - Design section: Correctness Properties
