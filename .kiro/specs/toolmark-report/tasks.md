@@ -274,7 +274,7 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
   - Check: `node --test test/report-demo.test.mjs`
   - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5, 17.6, 17.7, 17.8, 17.9, 17.10, 17.11, 1.11, 1.12, 21.8_
 
-- [ ] 16. Final checkpoint - demo complete
+- [x] 16. Final checkpoint - demo complete
   - Run `npm test` (runs `node --test`). Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 20.6, 20.7_
 

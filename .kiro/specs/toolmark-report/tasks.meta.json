@@ -410,6 +410,18 @@
         "chatSessionId": "sess_39258303-b373-47b9-be22-09622371197e",
         "timestamp": 1795995969565
       }
+    ],
+    "16. Final checkpoint - demo complete": [
+      {
+        "executionId": "b8d12d5a-b8b4-45a9-9438-3a91e9a2f6b7",
+        "chatSessionId": "sess_484abc8e-1f30-46ee-a01a-592f90283c91",
+        "timestamp": 1795996233528
+      },
+      {
+        "executionId": "b8d12d5a-b8b4-45a9-9438-3a91e9a2f6b7",
+        "chatSessionId": "sess_484abc8e-1f30-46ee-a01a-592f90283c91",
+        "timestamp": 1795996287494
+      }
     ]
   }
 }
