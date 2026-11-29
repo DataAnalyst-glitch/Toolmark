@@ -54,7 +54,7 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
     - Check: `node --test test/report-text.test.mjs`
 
 - [x] 4. Implement `src/report/palette.mjs` (Palette, contrast function, CSS generator)
-  - [ ] 4.1 Implement `PALETTE`, `PAIRS`, `contrastRatio`, `buildCss`
+  - [x] 4.1 Implement `PALETTE`, `PAIRS`, `contrastRatio`, `buildCss`
     - One Palette object holds every color (charcoal background, restrained amber, green, red, light print theme); `contrastRatio` uses the WCAG relative-luminance formula with no dependency; `buildCss` generates the inline CSS (14px body, no smaller `font-size`, link `:focus-visible` outline of at least 2px in a Palette color, `@media print` light theme, no `url(`, no `@import`, no animation or transition, monospace family for hashes) from the Palette only
     - `PAIRS` declares every text and background pair, including text on the tape strip, on each Verdict_Stamp, on SVG shapes and in the print theme; the hex values may be adjusted here until the test passes (design "Decisions recorded", item 3)
     - Example tests in `test/report-palette.test.mjs`: every pair in `PAIRS` has a ratio of at least 4.5, the focus outline color meets 4.5 against its background, `buildCss` output uses only Palette colors, no `font-size` below 14px, the `@media print` block exists
@@ -63,7 +63,7 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
     - Check: `node --test test/report-palette.test.mjs`
     - _Requirements: 10.1, 10.10, 12.1, 12.2, 12.4, 12.5, 12.6, 12.7, 9.3, 9.8, 9.9_
 
-  - [ ] 4.2 Write property test for the contrast function
+  - [x] 4.2 Write property test for the contrast function
     - **Property 7: The contrast function is correct and the Palette is closed**
     - **Validates: Requirements 12.1, 12.2, 21.7**
     - Design section: Correctness Properties
