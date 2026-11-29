@@ -152,3 +152,4 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] FR-13: `toolmark_verdicts` returns reason, evidence id, command, exit code and redacted output for a CONTRADICTED claim; redaction test
 - [ ] Record one closed-loop run (gate block, MCP read, fix, owner verify PROVEN, next task starts) for the journal and the video
 - [ ] P6 measured run: same 3-task spec twice, gate off and on; count tasks started on an open CONTRADICTED claim, verdicts, credits
+- [ ] D6 evidence board (report spec): red strings in ledger seq order, static SVG, labels and plain table; README image, Devpost cover, one video shot
