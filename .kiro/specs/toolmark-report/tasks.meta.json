@@ -1,0 +1,17 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Add the CI workflow, the `.gitattributes` rule and the CI smoke test": [
+      {
+        "executionId": "a8060a4a-f0e9-4431-8285-f01ef97c5742",
+        "chatSessionId": "sess_f962171c-716c-4ac7-9bbb-ec894ae16c88",
+        "timestamp": 1795985842628
+      },
+      {
+        "executionId": "a8060a4a-f0e9-4431-8285-f01ef97c5742",
+        "chatSessionId": "sess_f962171c-716c-4ac7-9bbb-ec894ae16c88",
+        "timestamp": 1795985982393
+      }
+    ]
+  }
+}

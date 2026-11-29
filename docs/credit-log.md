@@ -36,3 +36,4 @@
 | Nov 24 2026 | core task 17 | T2 | 1.87 | n/a | n/a | n/a | spec toolmark-core |
 | Nov 24 2026 | core task 18 | T2 | 1.44 | n/a | n/a | n/a | spec toolmark-core |
 | Nov 30 2026 | core task 19 | T2 | 1.19 | n/a | n/a | n/a | spec toolmark-core |
+| Nov 30 2026 | toolmark-report task 1 | T2 | 2.73 | n/a | n/a | n/a | spec toolmark-report |

@@ -16,7 +16,7 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
 
 ## Tasks
 
-- [ ] 1. Add the CI workflow, the `.gitattributes` rule and the CI smoke test
+- [x] 1. Add the CI workflow, the `.gitattributes` rule and the CI smoke test
   - Create `.github/workflows/ci.yml` as in design "CI workflow": triggers `push` and `pull_request`; one job with matrix `ubuntu-latest` and `windows-latest`; `actions/checkout@v4`; `actions/setup-node@v4` with Node `24`; `git config --global user.email` and `user.name` steps before tests; `npm ci`; `npm test`; then the demo check step (`npm run demo`, then `git diff --exit-code -- docs/demo` and `git ls-files --others --exclude-standard -- docs/demo` must list nothing), with `shell: bash` and the guard `if: hashFiles('scripts/demo.mjs') != ''` (see Overview); `permissions: contents: read` only; no `secrets`, no deploy, publish or release step
   - Create `.gitattributes` with the rule `docs/demo/** text eol=lf`
   - `README.md` exists, so add a CI status badge as the first badge line after the title, linking to the workflow runs (`actions/workflows/ci.yml`); take owner and repository name from `git remote get-url origin`, and if no remote exists stop and ask the owner

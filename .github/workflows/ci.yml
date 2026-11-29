@@ -1,0 +1,28 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: git config --global user.email "ci@example.invalid"
+      - run: git config --global user.name "ci"
+      - run: npm ci
+      - run: npm test
+      - name: check demo output is committed
+        if: hashFiles('scripts/demo.mjs') != ''
+        shell: bash
+        run: |
+          npm run demo
+          git diff --exit-code -- docs/demo
+          test -z "$(git ls-files --others --exclude-standard -- docs/demo)"
