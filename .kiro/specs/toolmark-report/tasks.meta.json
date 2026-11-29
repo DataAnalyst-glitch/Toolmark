@@ -374,6 +374,18 @@
         "chatSessionId": "sess_5678a85c-9db5-43f4-b6c8-70155d92541c",
         "timestamp": 1795994080571
       }
+    ],
+    "13. Checkpoint - report generation complete": [
+      {
+        "executionId": "83467725-11a0-41f9-bc52-54f1c0c41606",
+        "chatSessionId": "sess_642c600e-96af-4438-86b6-c5a34db0d2d7",
+        "timestamp": 1795994437873
+      },
+      {
+        "executionId": "83467725-11a0-41f9-bc52-54f1c0c41606",
+        "chatSessionId": "sess_642c600e-96af-4438-86b6-c5a34db0d2d7",
+        "timestamp": 1795994489539
+      }
     ]
   }
 }

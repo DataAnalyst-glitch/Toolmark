@@ -249,7 +249,7 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
   - Check: `node --test test/report-cli.test.mjs`
   - _Requirements: 2.2, 2.5, 15.5, 16.1, 16.2, 16.3, 16.4, 16.5, 16.6, 16.7, 16.8, 6.7, 20.6_
 
-- [ ] 13. Checkpoint - report generation complete
+- [x] 13. Checkpoint - report generation complete
   - Run `npm test` (runs `node --test`). Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 20.6, 20.7_
 
