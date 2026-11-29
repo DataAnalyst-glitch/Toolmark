@@ -253,7 +253,7 @@ Decision for the demo check (Requirement 1.11, 1.12): `npm run demo` does not ex
   - Run `npm test` (runs `node --test`). Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 20.6, 20.7_
 
-- [ ] 14. Add the pull request template and the report steering file
+- [x] 14. Add the pull request template and the report steering file
   - Create `.github/pull_request_template.md` as in the design: section "Completion evidence" with a place for commands run (with exit codes) and commands not run (with the reason), a slot for the line `Open items before merge: N` with the head hash and a note that the line is printed by `node src/cli.mjs report` and pasted unchanged; no Forbidden_State_Word as a status; no approval or completeness claim
   - Create `.kiro/steering/report-wording.md` with front matter `inclusion: fileMatch` and a non-empty `fileMatchPattern` that matches `src/report/**` and the flat report test files (`test/report-*.test.mjs`); content as in the design (wording rules, theme rules, escaping rule, color-pair rule, "contrast checked to the AA ratio"); under 60 lines; Forbidden_State_Words appear only in the sentence that lists them as forbidden
   - Smoke test in `test/report-docs.test.mjs`: template exists with the three required parts, steering front matter parses with mode `fileMatch` and a non-empty pattern, line count under 60, forbidden words only in the listing sentence
