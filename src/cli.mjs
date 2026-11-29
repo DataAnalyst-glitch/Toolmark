@@ -106,8 +106,12 @@ function cachedChangedSince(root, sha, cache) {
 export function collectTestsChanged(root, baselineSha, cache = new Map()) {
   const ch = cachedChangedSince(root, baselineSha, cache);
   if (ch === null) return { testsChanged: null, testsChangedReason: TESTS_CHANGED_REASON };
-  const tracked = ch.tracked.filter((c) => TEST_OR_CONFIG.test(c.path)).map((c) => c.path);
-  const untracked = ch.untracked.filter((u) => TEST_OR_CONFIG.test(u));
+  const tracked = ch.tracked
+    .filter((c) => TEST_OR_CONFIG.test(c.path))
+    .map((c) => ({ status: c.status, path: c.path }));
+  const untracked = ch.untracked
+    .filter((u) => TEST_OR_CONFIG.test(u))
+    .map((u) => ({ status: "untracked", path: u }));
   return { testsChanged: [...tracked, ...untracked] };
 }
 

@@ -12,7 +12,7 @@ Key decisions:
 4. **Facts are identified by layout.** HTML elements carry `data-fact` and `data-scope`. The Markdown_Report has no markers of any kind: it has a fixed layout (fixed section headings, fixed row labels in each case-file table, fixed table columns), and `extractFactsMd` identifies each fact by heading text and row label. Two small extractors in `facts.mjs` return comparable sets.
 5. **One shared Open_Items function** (`summary.mjs`) is used by the report, the Open_Items_Line, the `report` output and the `verify` summary line, so the number N is computed in one place.
 6. **One Palette object** generates the inline CSS and the SVG colors. The contrast test reads the same object and then parses the generated HTML to prove no other color is used.
-7. **`testsChanged` stores the preview lines.** `verify` computes the changed test and config list once per baseline SHA, prints it in the Dry_Run_Preview, and writes the same list into each `finding` entry.
+7. **`testsChanged` stores the preview lines.** `verify` computes the changed test and config list once per baseline SHA, prints it in the Dry_Run_Preview, and writes the same list, with the status of each file, into each `finding` entry.
 8. **Demo fixtures are generated from a plain source file** and checked in. A test rebuilds the chain from the source and compares bytes, so the fixture cannot drift.
 
 Research summary (sources named from the specifications and docs; not re-fetched in this session unless stated):
@@ -291,7 +291,7 @@ BoardLayout = { items: BoardItem[], lines: BoardLine[], truncatedCount: number, 
 - **3.3**: `verdict`, `reasonCode`, `reasonTextSeg`, `evidenceIds` are copied verbatim from the `verdict` payload; `model.mjs` calls no function from `verdict.mjs`.
 - **3.4**: `run` is read from the `finding` entries whose `evidenceId` appears in `verdict.evidence`; when `evidence` is the string `"no evidence exists"`, `run` is `null`.
 - **3.5**: `baselineSha` from the Current_Claim payload; `treeFingerprint` from the first `tree_snapshot` with `pos` greater than the Claim's position whose `fingerprint` string is non-empty, else `"no snapshot recorded"`. Position, not `seqAtTick`, is the comparison, consistent with the rest of the model.
-- **3.6, 3.7**: `testsChanged` is read only from the `finding` entries linked in 3.4's `evidenceIds`; `Object.hasOwn(payload, "testsChanged")` false → `{kind:"missing"}`; `payload.testsChanged === null` → `{kind:"null", reasonSeg}` from `payload.testsChangedReason`; array → `{kind:"list", pathsSegs}`.
+- **3.6, 3.7**: `testsChanged` is read only from the `finding` entries linked in 3.4's `evidenceIds`; `Object.hasOwn(payload, "testsChanged")` false → `{kind:"missing"}`; `payload.testsChanged === null` → `{kind:"null", reasonSeg}` from `payload.testsChangedReason`; array of `{status, path}` objects → `{kind:"list", pathsSegs}`, one segment per item (path and status, with `D` shown as "deleted").
 - **3.8**: `model.mjs` never imports `verdict.mjs`; `testsChanged` is read after the verdict is already fixed.
 - **3.9**: `surfaceInferred = claim.surfaceBasis === "inferred"`; every other Ledger field that carries a `*Basis`-suffixed companion (there are none beyond `surfaceBasis` in the current Ledger types) would be carried the same way, so the rule generalizes without new code when a later spec adds one.
 - **3.10**: `evidenceTrail` includes every entry linked by `linkEntriesForClaim` (see below) regardless of `type`; an unrecognized `type` string is still pushed with its raw `type` and renders under that name in both files (the `facts.mjs` extractor treats `type` as an opaque string).
@@ -582,7 +582,7 @@ Every forbidden word or phrase check (Forbidden_State_Words, "compliant"/"admiss
 
 `collectTestsChanged(root, baselineSha)` returns exactly one of two shapes, so the `finding` payload never holds `undefined` (which `appendEntry` would reject, see Preconditions):
 
-- `{ testsChanged: string[] }`, the list printed in the Dry_Run_Preview (an empty list `[]` when git answered and nothing changed), or
+- `{ testsChanged: { status: string, path: string }[] }`, the list printed in the Dry_Run_Preview, in the same order (tracked files first, then untracked files; an empty list `[]` when git answered and nothing changed). `status` is the git status letter (`A`, `M`, `D`, `T`, ...) for a tracked file and the word `"untracked"` for an untracked file, exactly as the preview prints it. The report shows a file with status `D` as "deleted", so a deleted test file is not confused with a modified one. Or
 - `{ testsChanged: null, testsChangedReason: "git could not report changed files for this baseline" }` when git could not answer.
 
 `testsChanged` is therefore never `undefined`: it is an array or `null`, and `testsChangedReason` is present if and only if `testsChanged` is `null`. The two fields are written with the spread of this one return value, so a caller cannot add `testsChanged` without a reason or add a reason alone. A unit test appends a `finding` for each of the two shapes through the real `appendEntry` (which throws on `undefined`) and asserts that both succeed. A Ledger from before this field has neither key, which `buildCase` renders as "not recorded (finding predates this field)".

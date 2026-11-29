@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Readable } from "node:stream";
@@ -16,7 +16,7 @@ function git(dir, ...args) {
   return r.stdout;
 }
 
-function setup(baselineSha) {
+function setup(baselineSha, prep) {
   const dir = mkdtempSync(join(tmpdir(), "tm-tc-repo-"));
   const out = mkdtempSync(join(tmpdir(), "tm-tc-cfg-"));
   git(dir, "init", "-q");
@@ -25,6 +25,7 @@ function setup(baselineSha) {
   writeFileSync(join(dir, "readme.txt"), "fake\n");
   git(dir, "add", "readme.txt");
   git(dir, "commit", "-q", "-m", "init");
+  if (prep) prep(dir);
   const script = join(out, "ok.mjs");
   writeFileSync(script, "process.exit(0);\n");
   const argv = ["node", script];
@@ -73,7 +74,10 @@ test("list shape: tracked and untracked test files, same as the preview filter",
   writeFileSync(join(dir, "notes.txt"), "not a test\n");
   const r = collectTestsChanged(dir, base);
   assert.deepEqual(Object.keys(r), ["testsChanged"]);
-  assert.deepEqual([...r.testsChanged].sort(), ["test/a.test.mjs", "test/b.test.mjs"]);
+  assert.deepEqual(r.testsChanged, [
+    { status: "A", path: "test/a.test.mjs" },
+    { status: "untracked", path: "test/b.test.mjs" },
+  ]);
 });
 
 test("empty list when no test or config file changed", () => {
@@ -103,7 +107,10 @@ test("runVerify stores the list in the finding; real appendEntry accepts it", as
   addTestFiles(dir);
   assert.equal(await verify(dir, configPath), 0);
   const f = entriesOf(dir).find((e) => e.type === "finding");
-  assert.deepEqual([...f.payload.testsChanged].sort(), ["test/a.test.mjs", "test/b.test.mjs"]);
+  assert.deepEqual(f.payload.testsChanged, [
+    { status: "A", path: "test/a.test.mjs" },
+    { status: "untracked", path: "test/b.test.mjs" },
+  ]);
   assert.equal(Object.hasOwn(f.payload, "testsChangedReason"), false);
 });
 
@@ -130,4 +137,52 @@ test("verdict is the same with a list, with an empty list and with null", async 
   }
   assert.deepEqual(verdicts[1], verdicts[0]);
   assert.deepEqual(verdicts[2][0], verdicts[0][0]);
+});
+
+function commitTests(dir) {
+  mkdirSync(join(dir, "test"), { recursive: true });
+  writeFileSync(join(dir, "test", "del.test.mjs"), "// to delete\n");
+  writeFileSync(join(dir, "test", "mod.test.mjs"), "// to modify\n");
+  git(dir, "add", "test");
+  git(dir, "commit", "-q", "-m", "tests");
+}
+
+test("status per file: deleted gives D, modified gives M, untracked gives untracked", () => {
+  const { dir, base } = setup(undefined, commitTests);
+  unlinkSync(join(dir, "test", "del.test.mjs"));
+  writeFileSync(join(dir, "test", "mod.test.mjs"), "// changed\n");
+  writeFileSync(join(dir, "test", "new.test.mjs"), "// new\n");
+  const { testsChanged } = collectTestsChanged(dir, base);
+  assert.deepEqual(testsChanged, [
+    { status: "D", path: "test/del.test.mjs" },
+    { status: "M", path: "test/mod.test.mjs" },
+    { status: "untracked", path: "test/new.test.mjs" },
+  ]);
+});
+
+test("stored list equals what the preview printed for the same run", async () => {
+  const { dir, configPath } = setup(undefined, commitTests);
+  unlinkSync(join(dir, "test", "del.test.mjs"));
+  writeFileSync(join(dir, "test", "mod.test.mjs"), "// changed\n");
+  writeFileSync(join(dir, "test", "new.test.mjs"), "// new\n");
+  const lines = [];
+  const code = await runVerify({
+    root: dir,
+    configPath,
+    stdin: Readable.from(["YES\n"]),
+    isTTY: true,
+    write: (s) => lines.push(String(s)),
+  });
+  assert.equal(code, 0);
+  const start = lines.findIndex((l) => l.includes("test and config files changed since"));
+  assert.ok(start >= 0);
+  const printed = [];
+  for (const l of lines.slice(start + 1)) {
+    const m = /^ {4}(\S+) (\S.*)$/.exec(l);
+    if (!m) break;
+    printed.push({ status: m[1], path: m[2] });
+  }
+  assert.equal(printed.length, 3);
+  const f = entriesOf(dir).find((e) => e.type === "finding");
+  assert.deepEqual(f.payload.testsChanged, printed);
 });
