@@ -141,3 +141,9 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 ## Parked (not in the PRD; decide at the Dec 1 check only if every MUST and SHOULD item is done)
 - [ ] Idea: read-only Toolmark Crew app (agent and skill that read a project's report and ledger and explain verdicts; no verify, no writes), published to the Crew App Store registry. Only if probe FR-15 Crew shows what Crew exposes; Toolmark capture does not run in Crew (task and file events do not fire there, per the Crew hooks docs). Registry review time is unknown, so a listing before Dec 4 is not assumed. Needs the owner's "lock ok" and a PRD change
 - [ ] FR-14 day (Nov 30): check the Kiro docs for a community submission path to kiro.dev/powers; submit if one exists; "Import power from GitHub" stays the documented path either way
+
+## Review notes (Nov 29)
+- [ ] docs/authorship.md: table of files written outside Kiro IDE/CLI (by the Kiro Web planning assistant: PRD and docs PRs, scripts/sync.ps1, scripts/dogfood-config.mjs, scripts/p479/*, scripts/task-done.ps1 check), with whether Kiro reviewed them; write-up gets an "Honest notes" section
+- [ ] FR-8 and FR-22 tests use real hook payloads from docs/probes/*.events.jsonl, not hand-made JSON (task 8 surface bug came from hand-made env)
+- [ ] "Kiro surprised us" story from a real run, word for word: what Kiro did, what the hook did, what Kiro did next (P4 Stop reply now; FR-22 gate run later)
+- [ ] T1: specs vs vibe paragraph with data: 10 of 19 spec tasks needed a fix after the tick (docs/self-audit.md); vibe-built items (probe kit, scripts) and how they were checked
