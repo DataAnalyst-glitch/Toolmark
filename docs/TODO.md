@@ -30,7 +30,7 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 ## Parked ideas (not in the PRD; need "lock ok")
 - I-32 Coverage row for the validation sub-agent ("not applicable" for Spec agents).
 - I-33 Read on-disk session and task records as a capture source if sub-agent hooks do not fire.
-- Autopsy-style HTML report as a Kiroween theme (COULD).
+- Case-file style HTML report as a Kiroween theme (now D1).
 ## Added Nov 23 (from the judging email and Kiro videos)
 - [x] PRD v1.8 applied (includes v1.7): headline, HTML report, Open items, test-change warning, FR-15 Web and Crew probes, FR-16 custom agent
 - [x] Judging criteria saved in docs/rules-summary.md
@@ -69,15 +69,87 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 ## Added Nov 24 (PRD v1.11, final scope)
 - [ ] PRD is final scope: only fixes, section 10.1 items and time cuts
 - [ ] T2 smoke task (core task 18): also check that .gitignore does not ignore .kiro and that LICENSE exists (S1)
-- [ ] T3: report spec includes the evidence-autopsy HTML look (D1), helpful error messages (D3), PR summary line on a real PR (P5)
+- [ ] T3: report spec includes the case-file HTML look (D1), helpful error messages (D3), PR summary line on a real PR (P5)
 - [ ] T3: GitHub Actions workflow npm ci + npm test, README badge (T4)
 - [ ] Nov 28: privacy review of docs/probes/*.events.jsonl before going public (S2)
 - [ ] Dec 1: self-audit numbers (P4)
 - [ ] Nov 29: repo public (S4), then GitHub Pages demo report (D4) and Kiro feedback posts (T5, owner reviews and posts)
 - [ ] Dec 1: demo workspace examples/demo/ with one real Kiro run for the video (P6)
 - [ ] Dec 2: numbers card, every number linked to a repo file (P7)
+- [ ] Report spec: include D5 contrast test and P9 PR template; add a `fileMatch` steering file with the report wording rules
+- [ ] Dec 2: docs/claims.md with smoke test (P8)
+- [ ] Report spec (FR-6): the coverage table lists every Kiro surface (IDE, CLI, sub-agent, Web, Crew); surfaces not probed show "Not tested in this project", and the report says a listed row is not a claim of support
+- [ ] Dec 1, P6 prep: probe whether unticking and re-ticking a task in Kiro gives a new claim, so the demo can show CONTRADICTED, owner fix, re-verify, PROVEN. If it does not work, the video does not show a retest; a retest option in verify would be a new feature and needs the owner's decision
+- [ ] Dec 3: run the judge journey test in docs/write-up-notes.md (GO/NO-GO)
+- [ ] J11 one-sentence identity: the hook and identity lines in docs/write-up-notes.md appear with the same words in the video (first 10 s), README line 1 and the Devpost tagline
 - [ ] T4: docs/submission-checklist.md (S1), docs/video-script.md (P1), docs/kiro-usage.md (T1), README top and adopt-in-5-minutes (D2, I2), Kiro-surprised-us section (T2)
 - [ ] Dec 2-3: video with split screen (P2) and the cell 6 moment (P3), English captions; blog post and social post (I3)
 - [ ] Category: Frankenstein (owner confirms at submission)
 - [ ] D2 detail: the README top uses a short GIF of the report (a claim turning CONTRADICTED), not only a still screenshot (lesson from the Kiroween 2025 grand prize README)
 - [ ] Credit log: confirm task 5 (2.56 or 2.86) and the ledger fix figure
+
+## Presentation plan (review notes, Nov 24; no new features, uses the locked hook line)
+- [ ] Report spec (FR-9, D1): section order: summary line (what could not be verified, coverage N of M), one row per claim (verdict chip with the word, reason, evidence id and location, command and exit code, baseline SHA and tree fingerprint), Open items, then a short "What this report does not show" section (PROVEN is not correctness; UNKNOWN is not safe). Charcoal background, restrained amber, green and red; color is never the only signal; no animation
+- [ ] Demo report includes a tamper step from fixtures: change one ledger line in a copy, `ledger-verify` prints the first broken seq (shows FR-7 in seconds)
+- [ ] P1 video script, 2:00 target: 0:00-0:15 a real Kiro tick and what the evidence shows (cell 6 or P6 run, recorded data only); 0:15-0:35 the hook records the tick; 0:35-0:55 owner types YES; 0:55-1:15 test runs, verdict; 1:15-1:35 HTML report; 1:35-1:50 UNKNOWN and limits; 1:50-2:00 end card with the locked hook line and the name. Cut typing, loading and scrolling in the edit; no mockups
+- [ ] README first screen: locked hook line, identity line, real report screenshot, links to the 2-minute video and the Pages report, `npm run demo`; architecture and details below
+- [ ] Engineering proof section (README or write-up): test counts by category (unit, property, integration, smoke), the -0 example in three lines, three review fixes with before/after facts (collector race 6/10 to 40/40, timeout 8079 ms to 1005 ms, false CONTRADICTED after a tree change), CI badge, supported environments, limits. Quality of evidence over test counts
+- [ ] Report spec (FR-9 detail): per-claim evidence trail in seq order from the ledger (tick, PostTaskExec, Stop snapshot, run approved, test run, verdict), each step with its seq and UTC time; and the verifier run duration (finding `durationMs`) next to each result. Data already recorded; display only. First to shrink under the cut ladder item "HTML report detail"
+
+## Kiro proof plan (review notes, Nov 24; docs only)
+- [ ] T1 kiro-usage.md: add a "Without Kiro" column per feature (for hooks: without them the tick can only be seen later from a tasks.md diff, and the tick-time evidence is lost)
+- [ ] T1: one traced chain, for example Requirement 8.4 -> Property 12 -> src/verdict.mjs -> CI run link
+- [ ] README: a "Judges, 60 seconds" line at the top (Pages report link and `npm run demo`)
+- [ ] README: three real output blocks copied from files as they are: the first self-verification (docs/kiro-journal.md), the tamper demo (`Ledger chain broken at seq N`), the probe with `net blocked` and Exit Code 0 (docs/probes/)
+- [ ] Footage from now on: after each key moment save a screenshot or a short screen recording (Win+Shift+R) and add one line to docs/footage/README.md (date, what it shows, file name). First item: the verify output with tasks 18 and 19 PROVEN
+- [ ] docs/threat-model.md (one page): what an agent could do (edit the verifier config, edit the ledger, edit a test, write a fake prompt event, pipe YES), Toolmark's defence for each, and the known limits that remain (drop-last entries, stale-lock race, shell-written ledger lines)
+- [ ] Footage: after FR-8, record the guard blocking an agent write to `.toolmark/` (exit 2 and the message) for the video
+- [ ] T1: spec-mode proof line: specs written in Kiro spec mode and tasks run with "Start task" (`.kiro/specs/toolmark-core/tasks.meta.json`, probe cell 6 events)
+- [ ] Report spec (UI/UX, option A+ forensic noir; inline SVG header, evidence-tape strip, theme line "Every tick leaves a mark."): case-file cards with case number and verdict stamp, "Cause of verdict" heading, monospace hashes, `@media print` light theme, no animation or scripts (see project-memory "UI/UX decisions")
+- [ ] Report spec (FR-9): `verify` ends with the summary line (counts and `Open items before merge: N`) and one next-step hint; respect `NO_COLOR`
+- [ ] Before submit: read the Devpost Prizes section (two entries by one owner in Frankenstein: any limit?)
+- [ ] Report spec (FR-9 detail): claim history per task from the ledger: when a task has earlier claims, its card shows them (claim id, verdict, date) and "claim N for task X". Display only; fits the P6 arc (CONTRADICTED, fix, PROVEN). Shrinks first with "HTML report detail"
+
+## PRD v1.15 (Nov 24)
+- [ ] Probe P10 (scratch workspace, IDE and CLI): does PreToolUse exit 2 stop fs_write and execute_pwsh, for the main agent and a spec sub-agent; what the agent does next. Before building FR-8
+- [ ] FR-8 guard (extended): protect .toolmark/, the verifier config folder, .kiro/hooks/toolmark-*.json; best-effort shell match; block agent runs of verify and allow; never block src/ or test/
+- [ ] FR-22 evidence gate: PreTaskExec exit 2 on an open CONTRADICTED claim; `allow <claim id>` with YES; fail open on a broken ledger; one recorded run for the video (Nov 28)
+
+## PRD v1.16 (Nov 24)
+- [ ] After FR-14: in a clean workspace, time Power import to the first verdict with a stopwatch; write the steps and the time in docs/kiro-journal.md; README "adopt in 5 minutes" uses the real time (P7)
+- [ ] T5: for each feedback post to Kiro, add a journal row (date, link, finding, probe file, any reply)
+
+## Theme A+ forensic noir (Nov 24)
+- [ ] Video: crime-scene narration in the opening ("the agent left a claim; Toolmark examines the evidence"), the name explained once ("a toolmark is the mark a tool leaves"), end card with the locked hook line
+- [ ] Devpost cover image and README screenshot in the same style (real report capture, not a mockup)
+- [ ] D5 contrast test includes the amber tape strip and the SVG colors that sit behind text
+
+## CI (T4, Nov 24)
+- [ ] toolmark-report spec task 1: Kiro writes .github/workflows/ci.yml (ubuntu and windows, Node 24, npm ci, npm test, contents: read, no secrets); first run green; badge in README
+- [ ] After each pushed task: the assistant checks the CI run (gh run list) in addition to the sandbox review
+
+## Review notes (Nov 24, PRD v1.17)
+- [ ] README "Judges, 60 seconds" line carries one real number from repo files (P6 run or self-audit counts), linked
+- [ ] README credits claim, honest form: "No credits in normal operation (command hooks only, no model calls, no network); a capture failure gives the agent one extra reply (probe P4)"
+- [ ] P10 and the FR-22 run: record the agent's reply after the block word for word, for the README
+- [ ] README "Tested on": Kiro IDE version (still not recorded: Help > About), Kiro CLI version, Windows 11, Node 24, CI ubuntu and windows
+- [ ] P7: where two numbers count different things (credit log vs Kiro usage page), a small table says what each counts; small samples are called small
+- [ ] FR-8 and FR-22: latency test, median of 20 real hook starts under 200 ms
+
+- [ ] Self-audit: keep docs/self-audit.md current (numbers A, B, C); before the report spec starts, give its tasks a verifier in the owner config
+
+## Parked (not in the PRD; decide at the Dec 1 check only if every MUST and SHOULD item is done)
+- [ ] Idea: read-only Toolmark Crew app (agent and skill that read a project's report and ledger and explain verdicts; no verify, no writes), published to the Crew App Store registry. Only if probe FR-15 Crew shows what Crew exposes; Toolmark capture does not run in Crew (task and file events do not fire there, per the Crew hooks docs). Registry review time is unknown, so a listing before Dec 4 is not assumed. Needs the owner's "lock ok" and a PRD change
+- [ ] FR-14 day (Nov 30): check the Kiro docs for a community submission path to kiro.dev/powers; submit if one exists; "Import power from GitHub" stays the documented path either way
+
+## Review notes (Nov 29)
+- [ ] docs/authorship.md: table of files written outside Kiro IDE/CLI (by the Kiro Web planning assistant: PRD and docs PRs, scripts/sync.ps1, scripts/dogfood-config.mjs, scripts/p479/*, scripts/task-done.ps1 check), with whether Kiro reviewed them; write-up gets an "Honest notes" section
+- [ ] FR-8 and FR-22 tests use real hook payloads from docs/probes/*.events.jsonl, not hand-made JSON (task 8 surface bug came from hand-made env)
+- [ ] "Kiro surprised us" story from a real run, word for word: what Kiro did, what the hook did, what Kiro did next (P4 Stop reply now; FR-22 gate run later)
+- [ ] T1: specs vs vibe paragraph with data: 10 of 19 spec tasks needed a fix after the tick (docs/self-audit.md); vibe-built items (probe kit, scripts) and how they were checked
+
+## PRD v1.18 closed loop (Nov 29)
+- [ ] FR-13: `toolmark_verdicts` returns reason, evidence id, command, exit code and redacted output for a CONTRADICTED claim; redaction test
+- [ ] Record one closed-loop run (gate block, MCP read, fix, owner verify PROVEN, next task starts) for the journal and the video
+- [ ] P6 measured run: same 3-task spec twice, gate off and on; count tasks started on an open CONTRADICTED claim, verdicts, credits
+- [ ] D6 evidence board (report spec): red strings in ledger seq order, static SVG, labels and plain table; README image, Devpost cover, one video shot
