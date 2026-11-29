@@ -32,8 +32,12 @@ Core tasks that Kiro marked complete, with their tests passing, that review late
 
 Current count: 10 of 19 core tasks (task 12 was a design gap, not a code error; it is counted and labelled).
 
+## Number D: fail-before, pass-after (from FR-21 on, PRD v1.19)
+For each Toolmark task checked after FR-21 ships: the `before_after` result of its own test: `fail_to_pass` (the test fails on the code before the tick and passes after, so it tests the new work), `pass_to_pass` (it passed before too, so it may not test the change), `not_run` (with the reason), or "not applicable" (no code in the task). Counted as they come.
+
 ## Honest boundary (write-up wording)
 - Number C shows that a tick is not evidence, in this project's own build. It was found by review and sandbox tests, not by Toolmark.
 - Number B shows what Toolmark reports for each tick: which ones have owner-side evidence and which do not.
+- Number D shows whether each task's own test really tests the change. `fail_to_pass` is still not proof that the code is correct.
 - Never write that Toolmark found these defects. PROVEN means the owner's test passed on the recorded tree, not that the code is correct.
 - Every number in the README, the write-up and the video links to this file (P7, P8).
