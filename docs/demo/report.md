@@ -33,6 +33,7 @@
 | Surface | IDE |
 | Tests changed | recorded at verify time: none |
 | Before and after | not applicable |
+| Test held by | not applicable |
 | Chain check | chain intact |
 
 ### Cause of verdict
@@ -71,6 +72,7 @@ no earlier claims
 | Surface | IDE |
 | Tests changed | no run recorded |
 | Before and after | not applicable |
+| Test held by | not applicable |
 | Chain check | chain intact |
 
 ### Cause of verdict
@@ -108,6 +110,7 @@ no earlier claims
 | Surface | CLI |
 | Tests changed | recorded at verify time: none |
 | Before and after | not applicable |
+| Test held by | not applicable |
 | Chain check | chain intact |
 
 ### Cause of verdict
@@ -146,6 +149,7 @@ no earlier claims
 | Surface | IDE |
 | Tests changed | no run recorded |
 | Before and after | not applicable |
+| Test held by | not applicable |
 | Chain check | chain intact |
 
 ### Cause of verdict
@@ -183,6 +187,7 @@ no earlier claims
 | Surface | IDE |
 | Tests changed | no run recorded |
 | Before and after | not applicable |
+| Test held by | not applicable |
 | Chain check | chain intact |
 
 ### Cause of verdict
@@ -220,6 +225,7 @@ no earlier claims
 | Surface | Web |
 | Tests changed | no run recorded |
 | Before and after | not applicable |
+| Test held by | not applicable |
 | Chain check | chain intact |
 
 ### Cause of verdict
@@ -257,6 +263,7 @@ no earlier claims
 | Surface | IDE |
 | Tests changed | recorded at verify time: none |
 | Before and after | not applicable |
+| Test held by | not applicable |
 | Chain check | chain intact |
 
 ### Cause of verdict

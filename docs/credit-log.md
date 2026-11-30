@@ -57,3 +57,4 @@
 | Nov 30 2026 | toolmark-report task 15 | T2 | 5.19 | n/a | n/a | n/a | spec toolmark-report |
 | Nov 30 2026 | toolmark-report task 16 | T2 | 1.44 | n/a | n/a | n/a | spec toolmark-report |
 | Nov 30 2026 | toolmark-loop task 1 | T2 | 10.25 | n/a | n/a | n/a | spec toolmark-loop |
+| Dec 01 2026 | toolmark-loop task 2 | T2 | 9.34 | n/a | n/a | n/a | spec toolmark-loop |

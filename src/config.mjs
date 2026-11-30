@@ -85,6 +85,18 @@ function validate(c) {
       errors.push(`${where}.passExitCode must be an integer`);
     }
   };
+  if (c.ownerTests !== undefined) {
+    if (!Array.isArray(c.ownerTests)) errors.push("ownerTests must be an array of repo-relative globs");
+    else {
+      c.ownerTests.forEach((g, i) => {
+        const where = `ownerTests[${i}]`;
+        if (typeof g !== "string" || g.length === 0) errors.push(`${where} must be a non-empty string`);
+        else if (/^[\\/]/.test(g)) errors.push(`${where} must not start with / or \\`);
+        else if (/^[A-Za-z]:/.test(g)) errors.push(`${where} must not start with a drive letter`);
+        else if (g.split(/[\\/]+/).includes("..")) errors.push(`${where} must not have a .. segment`);
+      });
+    }
+  }
   if (c.defaultTest !== undefined) {
     const d = c.defaultTest;
     if (d === null || typeof d !== "object" || Array.isArray(d)) {
@@ -129,6 +141,14 @@ function validate(c) {
     }
   }
   return errors;
+}
+
+/** Returns a problem string when file is not a valid config target, else null. */
+export function configTargetProblem(root, file) {
+  if (typeof file !== "string" || file.length === 0) return "config path must be a non-empty string";
+  if (isInside(root, file)) return `config must be outside the repository root: ${path.resolve(file)}`;
+  if (underKiro(file)) return `config must not be under a .kiro directory: ${path.resolve(file)}`;
+  return null;
 }
 
 /** Never throws. opts.root defaults to process.cwd(). */

@@ -55,6 +55,46 @@
         "chatSessionId": "sess_7d2b95ba-ea8e-42e6-ae6e-cc9d7413859a",
         "timestamp": 1796014974506
       }
+    ],
+    "2. FR-8: hook guard with owner-held tests": [
+      {
+        "executionId": "1cca2c3d-7fbb-4224-8360-8a637ff85e47",
+        "chatSessionId": "sess_21145e9a-06be-46ed-9579-2143ffdeb026",
+        "timestamp": 1796074382723
+      },
+      {
+        "executionId": "1cca2c3d-7fbb-4224-8360-8a637ff85e47",
+        "chatSessionId": "sess_21145e9a-06be-46ed-9579-2143ffdeb026",
+        "timestamp": 1796074745931
+      }
+    ],
+    "2.1 Add `src/ownertests.mjs` and `ownerTests` validation": [
+      {
+        "executionId": "1cca2c3d-7fbb-4224-8360-8a637ff85e47",
+        "chatSessionId": "sess_21145e9a-06be-46ed-9579-2143ffdeb026",
+        "timestamp": 1796074744785
+      }
+    ],
+    "2.2 Implement `src/hookio.mjs` and `src/guard.mjs`": [
+      {
+        "executionId": "1cca2c3d-7fbb-4224-8360-8a637ff85e47",
+        "chatSessionId": "sess_21145e9a-06be-46ed-9579-2143ffdeb026",
+        "timestamp": 1796074745459
+      }
+    ],
+    "2.3 Write property tests for glob and guard": [
+      {
+        "executionId": "1cca2c3d-7fbb-4224-8360-8a637ff85e47",
+        "chatSessionId": "sess_21145e9a-06be-46ed-9579-2143ffdeb026",
+        "timestamp": 1796074745631
+      }
+    ],
+    "2.4 Record `testHeld` in `verify` and show it in both reports": [
+      {
+        "executionId": "1cca2c3d-7fbb-4224-8360-8a637ff85e47",
+        "chatSessionId": "sess_21145e9a-06be-46ed-9579-2143ffdeb026",
+        "timestamp": 1796074745786
+      }
     ]
   }
 }

@@ -42,17 +42,17 @@ PRECONDITIONS (Owner actions, not tasks): probe P10 is recorded in `docs/probes/
     - Check: `node --test test/loop-report-beforeafter.test.mjs`
     - _Requirements: 12.1, 12.3_
 
-- [ ] 2. FR-8: hook guard with owner-held tests
+- [x] 2. FR-8: hook guard with owner-held tests
   - PRECONDITION: probe P10 (PreToolUse exit 2 blocks `fs_write` and a shell call, IDE and CLI, main agent and a spec sub-agent, and what the agent does next) must be recorded in `docs/probes/` first, with every tool name that writes a file or runs a shell and its `tool_input` keys. `GUARD_TOOLS` in 2.2 is corrected from that note. Stop and ask the Owner if the note is missing.
   - The hook file is not created here (task 8).
 
-  - [ ] 2.1 Add `src/ownertests.mjs` and `ownerTests` validation
+  - [x] 2.1 Add `src/ownertests.mjs` and `ownerTests` validation
     - `compileGlob`, `matchesAny`, `literalPrefix`, `testHeld` as in design "Owner-held tests". `src/config.mjs` accepts an optional `ownerTests` (non-empty repo-relative strings; no leading `/` or `\`, no drive, no `..` segment) with an error that names `ownerTests[i]`, and exports `configTargetProblem(root, file)` (reuses the inside-root and under-`.kiro` checks). A config without `ownerTests` behaves as before; existing `test/config.test.mjs` passes unchanged
     - Tests in `test/loop-ownertests.test.mjs`: glob examples (`**`, `*`, literal, case on Windows mode), `testHeld` for no `ownerTests`, one covered file, a mix, a directory argument, no path argument; invalid `ownerTests` rejected; `configTargetProblem` for inside, under `.kiro`, and a valid outside path
     - Check: `node --test test/loop-ownertests.test.mjs`
     - _Requirements: 5.1, 5.3, 5.5_
 
-  - [ ] 2.2 Implement `src/hookio.mjs` and `src/guard.mjs`
+  - [x] 2.2 Implement `src/hookio.mjs` and `src/guard.mjs`
     - `readPayload`, `finish`; `classify(payload, ctx)`, `GUARD_TOOLS` (from the P10 note), `GUARD_MESSAGE(kind)` and the entry, as in design "Guard". Order of kinds: verifier config, ledger, Toolmark hook file, owner-held test, owner command. Only declared keys are read. Bad stdin, missing fields and an invalid config exit 0 with one stderr line. Nothing on stdout
     - Write `docs/guard.md`: what is protected, that the shell match is text-only and best effort, that a determined command can pass it (so the Ledger is hash-chained), that only the default config path is read, and that symlinks are not resolved
     - Tests in `test/loop-guard.test.mjs` using `test/helpers/probe-payload.mjs` (real `data` objects from `docs/probes/*.events.jsonl`): a blocked file write for each Protected_Path kind; each shell form (`.toolmark`, config folder, `toolmark-*.json`, an `ownerTests` prefix, `cli.mjs verify`, `cli.mjs allow`); allowed: `src/`, `test/`, `.toolmark-probe/`, `ledger-verify`, `report`, read tools; paths with `..`, mixed separators and different case; every tool name in the P10 note is in `GUARD_TOOLS`; garbage and empty stdin exit 0; stdout empty on exit 0; the 20 real process starts have a median under 200 ms
@@ -60,7 +60,7 @@ PRECONDITIONS (Owner actions, not tasks): probe P10 is recorded in `docs/probes/
     - Check: `node --test test/loop-guard.test.mjs`
     - _Requirements: 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 2.1, 2.2, 2.3, 2.4, 5.2_
 
-  - [ ] 2.3 Write property tests for glob and guard
+  - [x] 2.3 Write property tests for glob and guard
     - **Property 1: Glob matching is closed and local**
     - **Property 2: Guard never blocks unprotected paths**
     - **Property 3: Guard blocks every spelling of a protected path**
@@ -68,7 +68,7 @@ PRECONDITIONS (Owner actions, not tasks): probe P10 is recorded in `docs/probes/
     - **Validates: Requirements 4.2, 4.4, 4.7, 5.1, 5.3**
     - Check: `node --test test/loop-guard.test.mjs`
 
-  - [ ] 2.4 Record `testHeld` in `verify` and show it in both reports
+  - [x] 2.4 Record `testHeld` in `verify` and show it in both reports
     - `cli.mjs`: read `ownerTests` from the loaded config and spread `{testHeld}` into T-test findings only (T-file and no-verifier get none); `decide()` and `buildInput()` untouched. Report: `rowTestHeld`, `heldOwner` ("checked by an owner-held test (the agent cannot edit it)"), `heldAgent` ("checked by an agent-writable test"); `model.mjs`, `facts.mjs` (`FACTS` gains `testHeld`), `markdown.mjs`, `html.mjs` as in task 1.4
     - Tests in `test/loop-testheld.test.mjs`: finding value for owner-held, agent-writable and absent cases; the Verdict is identical for every `testHeld` value; both reports carry the same fact; counts and PR line unchanged; existing report tests pass
     - Check: `node --test test/loop-testheld.test.mjs`

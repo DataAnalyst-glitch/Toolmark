@@ -87,6 +87,15 @@ function beforeAfterOf(finding) {
   return { kind: "unknown", valueSeg: [v(typeof b === "string" ? b : JSON.stringify(b) ?? "")] };
 }
 
+function testHeldOf(finding) {
+  if (!finding) return { kind: "na" };
+  const p = finding.payload;
+  if (!Object.hasOwn(p, "testHeld")) return { kind: "na" };
+  const h = p.testHeld;
+  if (h === "owner-held" || h === "agent-writable") return { kind: h };
+  return { kind: "unknown", valueSeg: [v(typeof h === "string" ? h : JSON.stringify(h) ?? "")] };
+}
+
 function runOf(finding) {
   const p = finding.payload;
   const argvSeg = Array.isArray(p.argv) ? [v(p.argv.map(String).join(" "))] : [f(T.notRecorded)];
@@ -141,6 +150,7 @@ export function buildCase(item, entries) {
     surfaceInferred: claim.surfaceBasis === "inferred",
     testsChanged: finding ? testsChangedOf(finding) : null,
     beforeAfter: beforeAfterOf(finding),
+    testHeld: testHeldOf(finding),
     evidenceTrail: trail,
     claimHistory,
   };

@@ -56,6 +56,13 @@ function beforeAfterSegs(b) {
   return [f(T.notApplicable)];
 }
 
+function testHeldSegs(h) {
+  if (h.kind === "owner-held") return [f(T.heldOwner)];
+  if (h.kind === "agent-writable") return [f(T.heldAgent)];
+  if (h.kind === "unknown") return h.valueSeg;
+  return [f(T.notApplicable)];
+}
+
 function caseSection(model, c) {
   const word = VERDICTS.includes(c.verdict) ? c.verdict : "UNKNOWN";
   const chain = c.openAfterBreak && !model.intact ? T.afterBreak : model.intact ? T.chainOk : T.beforeBreak;
@@ -78,6 +85,7 @@ function caseSection(model, c) {
     [T.rowSurface, cell(surface)],
     [T.rowTestsChanged, cell(testsChangedSegs(c.testsChanged))],
     [T.rowBeforeAfter, cell(beforeAfterSegs(c.beforeAfter))],
+    [T.rowTestHeld, cell(testHeldSegs(c.testHeld))],
     [T.rowChainCheck, chain],
   ];
   const out = [`## ${L.caseHeading} ${c.caseNumber}`, "", ...table(L.columns.keyValue, rows), ""];

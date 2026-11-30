@@ -105,6 +105,13 @@ function beforeAfterText(b) {
   return T.notApplicable;
 }
 
+function testHeldText(h) {
+  if (h.kind === "owner-held") return T.heldOwner;
+  if (h.kind === "agent-writable") return T.heldAgent;
+  if (h.kind === "unknown") return plain(h.valueSeg);
+  return T.notApplicable;
+}
+
 function caseSection(model, c) {
   const n = String(c.caseNumber);
   const word = VERDICTS.includes(c.verdict) ? c.verdict : "UNKNOWN";
@@ -140,6 +147,7 @@ function caseSection(model, c) {
     kv(T.rowSurface, vs(E(c.surface) + (c.surfaceInferred ? escapeHtml(T.inferredSuffix) : ""))),
     kv(T.rowTestsChanged, fvs("testsChanged", n, testsChangedText(c.testsChanged))),
     kv(T.rowBeforeAfter, fvs("beforeAfter", n, beforeAfterText(c.beforeAfter))),
+    kv(T.rowTestHeld, fvs("testHeld", n, testHeldText(c.testHeld))),
     kv(T.rowChainCheck, chain === T.afterBreak ? fvs("afterBreakLabel", n, chain) : vs(escapeHtml(chain))),
   ];
 

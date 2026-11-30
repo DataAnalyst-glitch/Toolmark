@@ -199,6 +199,11 @@ export const T = Object.freeze({
   baPassPass: "passes at baseline and now",
   baNotRun: (reason) => `not run: ${reason}`,
   notApplicable: "not applicable",
+
+  // owner-held tests (FR-8 annotation; never an input to the Verdict)
+  rowTestHeld: "Test held by",
+  heldOwner: "checked by an owner-held test (the agent cannot edit it)",
+  heldAgent: "checked by an agent-writable test",
   baReasons: Object.freeze({
     worktree_failed: "the temporary worktree could not be created",
     link_failed: "the dependency folder could not be linked",

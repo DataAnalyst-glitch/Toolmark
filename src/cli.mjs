@@ -8,6 +8,7 @@ import { appendEntry, readLines } from "./append.mjs";
 import { sha256Hex } from "./canon.mjs";
 import { defaultConfigPath, isAllowed, loadConfig, resolveVerifier } from "./config.mjs";
 import { baselineRun, REASONS } from "./beforeafter.mjs";
+import { testHeld } from "./ownertests.mjs";
 import { buildClaim, diffTicks } from "./extract.mjs";
 import { COMMANDS } from "./commands.mjs";
 import { buildInput } from "./inputs.mjs";
@@ -230,6 +231,7 @@ export async function runVerify(opts = {}) {
       const evidenceId = `e-${claim.claimId}-run`;
       let run;
       let baseline = null;
+      let held = null;
       let source = "independent_test_run";
       let resource = "";
       if (verifier.type === "T-file") {
@@ -245,6 +247,7 @@ export async function runVerify(opts = {}) {
         const key = JSON.stringify([verifier.argv, verifier.passExitCode]);
         if (!cache.has(key)) cache.set(key, await runTest(verifier, { cwd: root, timeoutMs: config.timeoutSeconds * 1000 }));
         run = cache.get(key);
+        held = { testHeld: testHeld(verifier.argv, config.ownerTests ?? [], process.platform === "win32") };
         const tc = collectTestsChanged(root, claim.baselineSha, changedCache);
         baseline = await baselineFor({
           current: run.result,
@@ -271,6 +274,7 @@ export async function runVerify(opts = {}) {
         output: run.output ?? null,
         ...collectTestsChanged(root, claim.baselineSha, changedCache),
         ...(baseline ?? {}),
+        ...(held ?? {}),
       });
     }
     const od = config.tasks && Object.hasOwn(config.tasks, claim.taskId) ? config.tasks[claim.taskId] : null;
