@@ -165,3 +165,4 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 ## PRD v1.20 (Nov 30)
 - [ ] toolmark-loop spec: owner-held tests (`ownerTests` in config, FR-8 guard, report label); P6 demo uses one owner-held test written before the run
 - [ ] Write-up What's next: mutation testing of task tests
+- [ ] Write-up: include the "What's next" roadmap from docs/write-up-notes.md (9 items, each marked not built)

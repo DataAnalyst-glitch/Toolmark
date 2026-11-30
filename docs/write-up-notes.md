@@ -65,3 +65,15 @@ Teams and solo developers who ship code written by an AI agent from Kiro specs, 
 - Links to the Kiro usage page, the probe results and the AI development log.
 - No version history, milestone lists or long logs in the README; those live in `docs/`. Target: readable in under two minutes.
 
+
+## What's next (roadmap; none of these is built)
+Each item comes from a limit we measured or a probe finding; none is claimed as working.
+1. Mutation testing of task tests: small code changes per task, the task test must fail on each; reported as a mutation score next to the verdict.
+2. Requirement coverage: link each claim to the `_Requirements:_` ids of its task, so the report shows which requirements have a PROVEN claim and which have none.
+3. Flaky-test label: run a verifier more than once on request and label a result that changes between runs, instead of treating one pass as stable.
+4. Head-hash anchoring: write the ledger head hash to a place outside the workspace on each verify (for example a git note or the pull request description), so dropped trailing entries become detectable.
+5. Audit mode (cut as FR-20): read the git history of `tasks.md` in a repository that never had Toolmark and report what each historical tick can still be checked against.
+6. Kiro Web and Crew capture, once those surfaces expose task events to hooks (probe results: not tested in this project; the Crew hooks docs say task events do not fire there).
+7. Reviewer sign-off: a second owner records an approval entry for a claim, shown on its case file.
+8. A pull request check that runs `report` (read-only, no verifier) and shows the Open items line on the pull request.
+9. Publishing the Power in the Kiro Powers catalog, if a community submission path exists.
