@@ -1,0 +1,60 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. FR-21: fail-before/pass-after annotation": [
+      {
+        "executionId": "f7e35f67-bf5e-4b9f-a29a-ec834ce0ea5a",
+        "chatSessionId": "sess_7d2b95ba-ea8e-42e6-ae6e-cc9d7413859a",
+        "timestamp": 1796014463675
+      },
+      {
+        "executionId": "f7e35f67-bf5e-4b9f-a29a-ec834ce0ea5a",
+        "chatSessionId": "sess_7d2b95ba-ea8e-42e6-ae6e-cc9d7413859a",
+        "timestamp": 1796014974673
+      }
+    ],
+    "1.1 Implement `src/beforeafter.mjs`": [
+      {
+        "executionId": "f7e35f67-bf5e-4b9f-a29a-ec834ce0ea5a",
+        "chatSessionId": "sess_7d2b95ba-ea8e-42e6-ae6e-cc9d7413859a",
+        "timestamp": 1796014469374
+      },
+      {
+        "executionId": "f7e35f67-bf5e-4b9f-a29a-ec834ce0ea5a",
+        "chatSessionId": "sess_7d2b95ba-ea8e-42e6-ae6e-cc9d7413859a",
+        "timestamp": 1796014649594
+      }
+    ],
+    "1.2 Write property test for the mapping": [
+      {
+        "executionId": "f7e35f67-bf5e-4b9f-a29a-ec834ce0ea5a",
+        "chatSessionId": "sess_7d2b95ba-ea8e-42e6-ae6e-cc9d7413859a",
+        "timestamp": 1796014650141
+      }
+    ],
+    "1.3 Wire the baseline run into `verify`": [
+      {
+        "executionId": "f7e35f67-bf5e-4b9f-a29a-ec834ce0ea5a",
+        "chatSessionId": "sess_7d2b95ba-ea8e-42e6-ae6e-cc9d7413859a",
+        "timestamp": 1796014655587
+      },
+      {
+        "executionId": "f7e35f67-bf5e-4b9f-a29a-ec834ce0ea5a",
+        "chatSessionId": "sess_7d2b95ba-ea8e-42e6-ae6e-cc9d7413859a",
+        "timestamp": 1796014782025
+      }
+    ],
+    "1.4 Show the annotation in both reports": [
+      {
+        "executionId": "f7e35f67-bf5e-4b9f-a29a-ec834ce0ea5a",
+        "chatSessionId": "sess_7d2b95ba-ea8e-42e6-ae6e-cc9d7413859a",
+        "timestamp": 1796014782710
+      },
+      {
+        "executionId": "f7e35f67-bf5e-4b9f-a29a-ec834ce0ea5a",
+        "chatSessionId": "sess_7d2b95ba-ea8e-42e6-ae6e-cc9d7413859a",
+        "timestamp": 1796014974506
+      }
+    ]
+  }
+}

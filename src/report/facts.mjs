@@ -19,6 +19,7 @@ export const FACTS = Object.freeze([
   "baselineSha",
   "treeFingerprint",
   "testsChanged",
+  "beforeAfter",
   "afterBreakLabel",
   "evidenceTrailItem",
   "claimHistoryItem",
@@ -63,6 +64,7 @@ export const MD_LAYOUT = Object.freeze({
     [T.rowBaselineSha]: "baselineSha",
     [T.rowTreeFingerprint]: "treeFingerprint",
     [T.rowTestsChanged]: "testsChanged",
+    [T.rowBeforeAfter]: "beforeAfter",
     [T.rowChainCheck]: "afterBreakLabel",
   }),
   // display-only case rows (no fact kind)

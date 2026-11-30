@@ -192,6 +192,23 @@ export const T = Object.freeze({
   boardLineLabel: (step, a, b) => `${step} (seq ${a} to ${b})`,
   colLabel: "Label",
   testsChangedNote: "The test-change record does not change the Verdict.",
+
+  // before and after (FR-21 annotation; never an input to the Verdict)
+  rowBeforeAfter: "Before and after",
+  baFailPass: "fails at baseline, passes now",
+  baPassPass: "passes at baseline and now",
+  baNotRun: (reason) => `not run: ${reason}`,
+  notApplicable: "not applicable",
+  baReasons: Object.freeze({
+    worktree_failed: "the temporary worktree could not be created",
+    link_failed: "the dependency folder could not be linked",
+    copy_failed: "the changed test files could not be copied",
+    timeout: "the baseline run timed out",
+    argv_not_allowed: "the command is not on the allowlist",
+    current_not_passed: "the current run did not succeed",
+    no_baseline_sha: "no baseline commit was recorded",
+    run_failed: "the baseline run could not be completed",
+  }),
 });
 
 // Neutral sample arguments, so tests can render every template function.

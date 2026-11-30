@@ -72,6 +72,21 @@ function testsChangedOf(finding) {
   return { kind: "missing" };
 }
 
+function beforeAfterOf(finding) {
+  if (!finding) return { kind: "na" };
+  const p = finding.payload;
+  if (!Object.hasOwn(p, "beforeAfter")) return { kind: "na" };
+  const b = p.beforeAfter;
+  if (b === "fail_to_pass" || b === "pass_to_pass") return { kind: b };
+  if (b === "not_run") {
+    const r = p.beforeAfterReason;
+    const known = typeof r === "string" && Object.hasOwn(T.baReasons, r);
+    const reasonSeg = known ? [f(T.baReasons[r])] : typeof r === "string" ? [v(r)] : [f(T.notRecorded)];
+    return { kind: "not_run", reasonSeg };
+  }
+  return { kind: "unknown", valueSeg: [v(typeof b === "string" ? b : JSON.stringify(b) ?? "")] };
+}
+
 function runOf(finding) {
   const p = finding.payload;
   const argvSeg = Array.isArray(p.argv) ? [v(p.argv.map(String).join(" "))] : [f(T.notRecorded)];
@@ -125,6 +140,7 @@ export function buildCase(item, entries) {
     surface: claim.surface ?? "unknown",
     surfaceInferred: claim.surfaceBasis === "inferred",
     testsChanged: finding ? testsChangedOf(finding) : null,
+    beforeAfter: beforeAfterOf(finding),
     evidenceTrail: trail,
     claimHistory,
   };

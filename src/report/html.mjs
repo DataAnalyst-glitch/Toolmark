@@ -97,6 +97,14 @@ function testsChangedText(tc) {
   return `${T.testsChangedLabel}: ${parts.length === 0 ? T.none : parts.join(", ")}`;
 }
 
+function beforeAfterText(b) {
+  if (b.kind === "fail_to_pass") return T.baFailPass;
+  if (b.kind === "pass_to_pass") return T.baPassPass;
+  if (b.kind === "not_run") return T.baNotRun(plain(b.reasonSeg));
+  if (b.kind === "unknown") return plain(b.valueSeg);
+  return T.notApplicable;
+}
+
 function caseSection(model, c) {
   const n = String(c.caseNumber);
   const word = VERDICTS.includes(c.verdict) ? c.verdict : "UNKNOWN";
@@ -131,6 +139,7 @@ function caseSection(model, c) {
     ),
     kv(T.rowSurface, vs(E(c.surface) + (c.surfaceInferred ? escapeHtml(T.inferredSuffix) : ""))),
     kv(T.rowTestsChanged, fvs("testsChanged", n, testsChangedText(c.testsChanged))),
+    kv(T.rowBeforeAfter, fvs("beforeAfter", n, beforeAfterText(c.beforeAfter))),
     kv(T.rowChainCheck, chain === T.afterBreak ? fvs("afterBreakLabel", n, chain) : vs(escapeHtml(chain))),
   ];
 

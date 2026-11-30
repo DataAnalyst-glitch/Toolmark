@@ -48,6 +48,14 @@ function testsChangedSegs(tc) {
   return segs;
 }
 
+function beforeAfterSegs(b) {
+  if (b.kind === "fail_to_pass") return [f(T.baFailPass)];
+  if (b.kind === "pass_to_pass") return [f(T.baPassPass)];
+  if (b.kind === "not_run") return fill(T.baNotRun(MARK(0)), [b.reasonSeg]);
+  if (b.kind === "unknown") return b.valueSeg;
+  return [f(T.notApplicable)];
+}
+
 function caseSection(model, c) {
   const word = VERDICTS.includes(c.verdict) ? c.verdict : "UNKNOWN";
   const chain = c.openAfterBreak && !model.intact ? T.afterBreak : model.intact ? T.chainOk : T.beforeBreak;
@@ -69,6 +77,7 @@ function caseSection(model, c) {
     [T.rowTreeFingerprint, c.treeFingerprint === T.noSnapshot ? T.noSnapshot : code(c.treeFingerprint)],
     [T.rowSurface, cell(surface)],
     [T.rowTestsChanged, cell(testsChangedSegs(c.testsChanged))],
+    [T.rowBeforeAfter, cell(beforeAfterSegs(c.beforeAfter))],
     [T.rowChainCheck, chain],
   ];
   const out = [`## ${L.caseHeading} ${c.caseNumber}`, "", ...table(L.columns.keyValue, rows), ""];

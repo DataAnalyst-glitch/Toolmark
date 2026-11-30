@@ -12,30 +12,31 @@ PRECONDITIONS (Owner actions, not tasks): probe P10 is recorded in `docs/probes/
 
 ## Tasks
 
-- [ ] 1. FR-21: fail-before/pass-after annotation
+- [x] 1. FR-21: fail-before/pass-after annotation
   - PRECONDITION: probe P11 (Windows git worktree of an earlier commit with test files copied in and `node_modules` linked, `node --test` run, worktree removed) must be recorded in `docs/probes/` first. The link kind in step 1.1 is the one P11 shows works. Stop and ask the Owner if the note is missing.
+  - From docs/probes/p11-worktree.md: remove the node_modules junction itself first (fs.unlinkSync on the link, falling back to fs.rmdirSync, never a recursive delete through it), then remove the worktree; build every path with path.join. A test checks the real node_modules is unchanged after a passing run and after a failed run.
   - Time box: four hours including P11. If unfinished, ship what works and label it partial.
 
-  - [ ] 1.1 Implement `src/beforeafter.mjs`
+  - [x] 1.1 Implement `src/beforeafter.mjs`
     - `mapBeforeAfter(current, baseline)`, `REASONS` (fixed codes: `worktree_failed`, `link_failed`, `copy_failed`, `timeout`, `argv_not_allowed`, `current_not_passed`, `no_baseline_sha`, `run_failed`) and `baselineRun(opts)` as in design "FR-21: baseline run": temp dir under `os.tmpdir()`, `git worktree add --detach`, copy of non-deleted `testsChanged` files with `safePath` on both sides, link to `node_modules`, `runTest` with `shell: false` in the worktree, cleanup in `finally` in this order: remove the link entry itself, `git worktree remove --force`, `rmSync` of the temp dir, `git worktree prune`; each step guarded so one failure does not skip the next; never throws; `opts.inject` lets tests force a failure after a named step
     - Example tests in `test/loop-beforeafter.test.mjs` (temp git repo with a configured user): new function plus new test gives `fail_to_pass`; an always-passing test gives `pass_to_pass`; forced failure after the link step gives `not_run` and afterwards `git worktree list` has one line, the temp dir is gone, the tree fingerprint equals its earlier value and a sentinel file in the main `node_modules` still exists; a timeout gives `timeout`
     - Reuses unchanged: `src/run.mjs` (`runTest`, `safePath`), `src/tree.mjs`
     - Check: `node --test test/loop-beforeafter.test.mjs`
     - _Requirements: 3.1, 3.3, 3.4, 3.7, 3.8_
 
-  - [ ] 1.2 Write property test for the mapping
+  - [x] 1.2 Write property test for the mapping
     - **Property 6: Baseline mapping is a truth table**
     - **Validates: Requirements 3.4**
     - Check: `node --test test/loop-beforeafter.test.mjs`
 
-  - [ ] 1.3 Wire the baseline run into `verify`
+  - [x] 1.3 Wire the baseline run into `verify`
     - In `src/cli.mjs`: for each T-test verifier, a wrapper returns `current_not_passed`, `argv_not_allowed` or `no_baseline_sha` as `not_run` with the reason, else calls `baselineRun` (cache key `JSON.stringify([argv, sha, passExitCode])`, reuse the existing `testsChanged` list); spread `{beforeAfter, beforeAfterReason?}` into the `finding` after `testsChanged`; no field for T-file, `run_refused` or no verifier; `preview()` prints `  baseline run: same command in a temporary worktree of <sha7>, outside the repository` for each T-test plan with a baseline SHA
     - `decide()` and `buildInput()` are not touched. Existing `test/cli.test.mjs` passes unchanged
     - Tests in `test/loop-verify-beforeafter.test.mjs`: finding carries the field for T-test and not for T-file; the Verdict for the same claim is identical with the baseline step stubbed to `not_run`; piped `YES` runs nothing (no worktree appears); the preview line is printed before the prompt
     - Check: `node --test test/loop-verify-beforeafter.test.mjs`
     - _Requirements: 3.1, 3.2, 3.4, 3.5, 3.6, 3.7, 1.1_
 
-  - [ ] 1.4 Show the annotation in both reports
+  - [x] 1.4 Show the annotation in both reports
     - `text.mjs`: Fixed_Text `rowBeforeAfter`, `baFailPass` ("fails at baseline, passes now"), `baPassPass` ("passes at baseline and now"), `baNotRun(reason)`, `notApplicable`, one text per reason code. `model.mjs`: `beforeAfter` from the linked finding (`{kind: "na"}` when absent, unknown values shown with `v()`). `facts.mjs`: `FACTS` gains `beforeAfter`; `MD_LAYOUT.caseRows` gains the row. `markdown.mjs` and `html.mjs` render the row next to `testsChanged`
     - Tests in `test/loop-report-beforeafter.test.mjs`: each value renders in both files with the same fact; T-file and no-verifier claims show `not applicable`; Verdicts, counts, Open item total and the PR line are identical to a ledger without the field; no forbidden word in the new Fixed_Text; existing report tests pass
     - Check: `node --test test/loop-report-beforeafter.test.mjs`

@@ -7,6 +7,7 @@ import { pathToFileURL } from "node:url";
 import { appendEntry, readLines } from "./append.mjs";
 import { sha256Hex } from "./canon.mjs";
 import { defaultConfigPath, isAllowed, loadConfig, resolveVerifier } from "./config.mjs";
+import { baselineRun, REASONS } from "./beforeafter.mjs";
 import { buildClaim, diffTicks } from "./extract.mjs";
 import { COMMANDS } from "./commands.mjs";
 import { buildInput } from "./inputs.mjs";
@@ -140,6 +141,9 @@ function preview(plan, root, timeoutSeconds, write, changedCache = new Map()) {
     write(`- ${p.claim.claimId} (task ${p.claim.taskId}) ${what}`);
     write(`  cwd: ${root}  timeout: ${timeoutSeconds}s`);
     const sha = p.claim.baselineSha;
+    if (v.type === "T-test" && sha) {
+      write(`  baseline run: same command in a temporary worktree of ${String(sha).slice(0, 7)}, outside the repository`);
+    }
     if (!sha || shown.has(sha)) continue;
     shown.add(sha);
     const ch = cachedChangedSince(root, sha, changedCache);
@@ -203,12 +207,29 @@ export async function runVerify(opts = {}) {
 
   const currentFp = fingerprint(root);
   const cache = new Map();
+  const baselineCache = new Map();
+  const runBaseline = opts.baselineRun ?? baselineRun;
+  /** FR-21 wrapper: annotation only, never an input to the Verdict. */
+  const baselineFor = async ({ current, verifier, sha, testsChanged, timeoutMs }) => {
+    if (current !== "passed") return { beforeAfter: "not_run", beforeAfterReason: REASONS.current_not_passed };
+    if (!isAllowed(config, verifier.argv)) return { beforeAfter: "not_run", beforeAfterReason: REASONS.argv_not_allowed };
+    if (typeof sha !== "string" || sha.length === 0) return { beforeAfter: "not_run", beforeAfterReason: REASONS.no_baseline_sha };
+    const key = JSON.stringify([verifier.argv, sha, verifier.passExitCode]);
+    if (!baselineCache.has(key)) {
+      baselineCache.set(
+        key,
+        await runBaseline({ root, sha, argv: verifier.argv, passExitCode: verifier.passExitCode, timeoutMs, testsChanged }),
+      );
+    }
+    return baselineCache.get(key);
+  };
   for (const { claim, verifier } of plan) {
     let result = null;
     const evidenceIds = [];
     if (verifier) {
       const evidenceId = `e-${claim.claimId}-run`;
       let run;
+      let baseline = null;
       let source = "independent_test_run";
       let resource = "";
       if (verifier.type === "T-file") {
@@ -224,6 +245,14 @@ export async function runVerify(opts = {}) {
         const key = JSON.stringify([verifier.argv, verifier.passExitCode]);
         if (!cache.has(key)) cache.set(key, await runTest(verifier, { cwd: root, timeoutMs: config.timeoutSeconds * 1000 }));
         run = cache.get(key);
+        const tc = collectTestsChanged(root, claim.baselineSha, changedCache);
+        baseline = await baselineFor({
+          current: run.result,
+          verifier,
+          sha: claim.baselineSha,
+          testsChanged: tc.testsChanged,
+          timeoutMs: config.timeoutSeconds * 1000,
+        });
       }
       result = run.result;
       evidenceIds.push(evidenceId);
@@ -241,6 +270,7 @@ export async function runVerify(opts = {}) {
         durationMs: run.durationMs ?? null,
         output: run.output ?? null,
         ...collectTestsChanged(root, claim.baselineSha, changedCache),
+        ...(baseline ?? {}),
       });
     }
     const od = config.tasks && Object.hasOwn(config.tasks, claim.taskId) ? config.tasks[claim.taskId] : null;
