@@ -161,3 +161,7 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] FR-15 replaced: coverage rows Web and Crew "Not tested in this project"; T6 Kiro Web row in docs/kiro-usage.md
 - [ ] I5: blog draft Dec 3; blog and #KiroweenHackathon26 post published Dec 4 before submission
 - [ ] FR-17 acceptance uses this repo's own `.kiro/specs/toolmark-report/tasks.md` as the fixture: `init` proposes one verifier per task from its "Check:" lines, the owner types YES, and FR-21 runs with that config (video shot: init, the verifiers, YES)
+
+## PRD v1.20 (Nov 30)
+- [ ] toolmark-loop spec: owner-held tests (`ownerTests` in config, FR-8 guard, report label); P6 demo uses one owner-held test written before the run
+- [ ] Write-up What's next: mutation testing of task tests
