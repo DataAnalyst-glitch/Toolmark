@@ -100,6 +100,7 @@ export function openItemSegs(c, item) {
     f(`; ${T.openItemEvidence} `),
     ids,
     f(`; ${T.openItemNextStep}: ${nextStep(item)}`),
+    ...(item.allowed ? [f(`; ${T.openItemAllowed}`)] : []),
   ];
 }
 

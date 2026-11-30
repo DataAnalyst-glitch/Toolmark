@@ -136,6 +136,7 @@ export const T = Object.freeze({
   openItemReason: "reason",
   openItemEvidence: "evidence",
   openItemNextStep: "next step",
+  openItemAllowed: "allowed by the owner for the gate; the verdict is unchanged",
   openItemsLine: (n, counts, head) =>
     `Open items before merge: ${n}  PROVEN=${counts.PROVEN} NOT_PROVEN=${counts.NOT_PROVEN} ` +
     `CONTRADICTED=${counts.CONTRADICTED} UNKNOWN=${counts.UNKNOWN}  head ${head}`,

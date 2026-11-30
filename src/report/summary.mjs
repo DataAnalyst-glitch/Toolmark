@@ -63,8 +63,10 @@ export function currentClaims(entries) {
 export function summarize(input) {
   const { entries, intact = true, firstBrokenSeq = null, headHash = null } = input;
   const lastVerdict = new Map();
+  const allowedIds = new Set();
   for (const e of entries) {
     if (e.type === "verdict") lastVerdict.set(e.payload.claimId, e);
+    else if (e.type === "owner_allow" && e.trusted !== false) allowedIds.add(e.payload.claimId);
   }
   const groups = [...currentClaims(entries).entries()].sort((a, b) => a[1].claim.pos - b[1].claim.pos);
   const counts = { PROVEN: 0, NOT_PROVEN: 0, CONTRADICTED: 0, UNKNOWN: 0 };
@@ -88,6 +90,7 @@ export function summarize(input) {
       reasonCode: verdict?.reasonCode ?? null,
       openAfterBreak,
       isOpen,
+      allowed: allowedIds.has(g.claim.payload.claimId),
     };
   });
   const open = items.filter((it) => it.isOpen);

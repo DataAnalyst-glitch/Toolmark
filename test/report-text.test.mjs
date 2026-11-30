@@ -7,8 +7,8 @@ import {
   visibleMd, normalizeNl, allFixedText, FORBIDDEN_WORDS, NAMED_RESTRICTIONS,
 } from "../src/report/text.mjs";
 
-test("COMMANDS lists the four owner commands", () => {
-  assert.deepEqual([...COMMANDS], ["verify", "ledger-verify", "head", "report"]);
+test("COMMANDS lists the five owner commands", () => {
+  assert.deepEqual([...COMMANDS], ["verify", "ledger-verify", "head", "report", "allow"]);
   assert.ok(Object.isFrozen(T));
 });
 

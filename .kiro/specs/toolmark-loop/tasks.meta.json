@@ -95,6 +95,56 @@
         "chatSessionId": "sess_21145e9a-06be-46ed-9579-2143ffdeb026",
         "timestamp": 1796074745786
       }
+    ],
+    "3. FR-22: evidence gate and allow": [
+      {
+        "executionId": "b0ec269a-5d23-4c56-aaab-7335bd5e57d0",
+        "chatSessionId": "sess_e9b94742-67d8-473c-8e75-28bae04dda19",
+        "timestamp": 1796077788613
+      },
+      {
+        "executionId": "ff9a977a-0e13-4b06-94bd-54c160d6b4d8",
+        "chatSessionId": "sess_e9b94742-67d8-473c-8e75-28bae04dda19",
+        "timestamp": 1796077923707
+      }
+    ],
+    "3.1 Implement the gate": [
+      {
+        "executionId": "b0ec269a-5d23-4c56-aaab-7335bd5e57d0",
+        "chatSessionId": "sess_e9b94742-67d8-473c-8e75-28bae04dda19",
+        "timestamp": 1796077794864
+      },
+      {
+        "executionId": "ff9a977a-0e13-4b06-94bd-54c160d6b4d8",
+        "chatSessionId": "sess_e9b94742-67d8-473c-8e75-28bae04dda19",
+        "timestamp": 1796077885159
+      },
+      {
+        "executionId": "ff9a977a-0e13-4b06-94bd-54c160d6b4d8",
+        "chatSessionId": "sess_e9b94742-67d8-473c-8e75-28bae04dda19",
+        "timestamp": 1796077921388
+      }
+    ],
+    "3.2 Write property test for the blocking rule": [
+      {
+        "executionId": "ff9a977a-0e13-4b06-94bd-54c160d6b4d8",
+        "chatSessionId": "sess_e9b94742-67d8-473c-8e75-28bae04dda19",
+        "timestamp": 1796077921909
+      }
+    ],
+    "3.3 Implement `approval.mjs` and `allow`": [
+      {
+        "executionId": "ff9a977a-0e13-4b06-94bd-54c160d6b4d8",
+        "chatSessionId": "sess_e9b94742-67d8-473c-8e75-28bae04dda19",
+        "timestamp": 1796077922955
+      }
+    ],
+    "3.4 Show the allow in both reports": [
+      {
+        "executionId": "ff9a977a-0e13-4b06-94bd-54c160d6b4d8",
+        "chatSessionId": "sess_e9b94742-67d8-473c-8e75-28bae04dda19",
+        "timestamp": 1796077923526
+      }
     ]
   }
 }

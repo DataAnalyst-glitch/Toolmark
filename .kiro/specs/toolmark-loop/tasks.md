@@ -74,28 +74,28 @@ PRECONDITIONS (Owner actions, not tasks): probe P10 is recorded in `docs/probes/
     - Check: `node --test test/loop-testheld.test.mjs`
     - _Requirements: 5.3, 5.4, 12.1, 12.3, 12.4_
 
-- [ ] 3. FR-22: evidence gate and allow
+- [x] 3. FR-22: evidence gate and allow
   - The hook file is not created here (task 8).
 
-  - [ ] 3.1 Implement the gate
+  - [x] 3.1 Implement the gate
     - `src/ledger-read.mjs` (`readLedgerLines`, `readGapsText`; read-only, `ENOENT` gives empty), `src/gate-rule.mjs` (`blockingClaims`, `taskIdOf`), `src/gate.mjs` (`evaluate` and the entry using `hookio`) as in design "Gate". Message exactly as Requirement 6 criterion 3. Missing ledger, unparseable line and broken chain exit 0 with a stderr cause and the words `not blocking`. The gate writes nothing and runs nothing
     - Tests in `test/loop-gate.test.mjs` with fixture Ledgers built by `appendEntry` and a real `PreTaskExec` payload from `docs/probes/cell6-ide-spec-tasks.events.jsonl` (change only `spec_name`, `cwd`, `task_name`): CONTRADICTED blocks with the exact line; a later PROVEN claim unblocks; a later claim with no verdict still blocks; an `owner_allow` unblocks; UNKNOWN and NOT_PROVEN do not block; another spec does not block; the same task id starting passes while another id blocks; unparseable `task_name` blocks; `(1 more)` suffix; missing and tampered Ledger do not block and say so; the gate does not change the ledger bytes; the 20 real process starts have a median under 200 ms
     - Reuses unchanged: `src/ledger.mjs` (`verifyChain`, `parseEntry`)
     - Check: `node --test test/loop-gate.test.mjs`
     - _Requirements: 6.2, 6.3, 6.4, 6.5, 6.6, 2.1, 2.2, 2.3, 2.4_
 
-  - [ ] 3.2 Write property test for the blocking rule
+  - [x] 3.2 Write property test for the blocking rule
     - **Property 4: Blocking rule equals an independent oracle**
     - **Validates: Requirements 6.3, 6.4**
     - Check: `node --test test/loop-gate.test.mjs`
 
-  - [ ] 3.3 Implement `approval.mjs` and `allow`
+  - [x] 3.3 Implement `approval.mjs` and `allow`
     - `src/approval.mjs` `askApproval({stdin, isTTY, write, prompt})`; `cli.mjs` replaces its local `confirm` with it using the same prompt text (existing CLI tests pass unchanged). `src/allow.mjs` `runAllow` as in design (refuses on a broken chain; the id must be in `blockingClaims(entries, null, null)`; prints claim, reason and evidence id; appends one `owner_allow` entry `{claimId, taskId, specPath, evidenceId}` only after Approval). `commands.mjs` gains `allow`; `cli.mjs` routes it. Update any existing test that lists `COMMANDS`
     - Tests in `test/loop-allow.test.mjs`: piped `YES` is refused and nothing is appended; injected terminal `YES` appends one entry and the chain stays intact; unknown id and non-blocking id append nothing and exit 1; the Gate then no longer blocks that claim and the verdict in the report is still CONTRADICTED; `src/` has no `--yes` or `--force`
     - Check: `node --test test/loop-allow.test.mjs`
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 1.1, 1.2_
 
-  - [ ] 3.4 Show the allow in both reports
+  - [x] 3.4 Show the allow in both reports
     - `summary.mjs`: each Open_Item gets `allowed` from an `owner_allow` entry for its claim id; `facts.mjs` `openItemSegs` appends Fixed_Text `openItemAllowed` ("allowed by the owner for the gate; the verdict is unchanged"); the Evidence_Trail already links the entry by `claimId`
     - Tests in `test/loop-report-allow.test.mjs`: the trail lists the `owner_allow` entry with sequence number and time; the Open item carries the suffix in both files with the same fact; verdict, counts, Open item total and PR line are unchanged; existing report tests pass
     - Check: `node --test test/loop-report-allow.test.mjs`

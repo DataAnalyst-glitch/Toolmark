@@ -1,8 +1,9 @@
-// Owner commands: verify, ledger-verify, head, report (design: Verify flow, Ledger).
+// Owner commands: verify, ledger-verify, head, report, allow (design: Verify flow, Ledger).
 // Started only by the owner in a terminal. Never called from a hook. No shell is used.
 import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
-import { createInterface } from "node:readline";
+import { askApproval } from "./approval.mjs";
+import { runAllow } from "./allow.mjs";
 import { pathToFileURL } from "node:url";
 import { appendEntry, readLines } from "./append.mjs";
 import { sha256Hex } from "./canon.mjs";
@@ -102,16 +103,8 @@ function extractDiff(root) {
   }
 }
 
-async function confirm(stdin, write) {
-  write("Type YES (capital letters) to run the commands above: ");
-  const rl = createInterface({ input: stdin });
-  const answer = await new Promise((done) => {
-    rl.once("line", done);
-    rl.once("close", () => done(""));
-  });
-  rl.close();
-  return answer.trim() === "YES";
-}
+const confirm = (stdin, write) =>
+  askApproval({ stdin, isTTY: true, write, prompt: "Type YES (capital letters) to run the commands above: " });
 
 const TESTS_CHANGED_REASON = "git could not report changed files for this baseline";
 
@@ -331,6 +324,8 @@ export async function main(argv) {
         return 0;
       case "report":
         return runReport({ root });
+      case "allow":
+        return await runAllow({ root, claimId: o._[1], stdin: process.stdin, isTTY: Boolean(process.stdin.isTTY), write });
       default:
         process.stderr.write(`usage: node src/cli.mjs <${COMMANDS.join("|")}> [--root dir] [--config file]\n`);
         return 1;
