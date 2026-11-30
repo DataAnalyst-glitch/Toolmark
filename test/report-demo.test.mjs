@@ -11,13 +11,17 @@ import { buildFixtureText } from "../scripts/build-fixture-ledger.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const fixturePath = join(root, "test", "fixtures", "report-ledger.jsonl");
 const sourcePath = join(root, "test", "fixtures", "report-ledger.source.json");
-const mdPath = join(root, "docs", "demo", "report.md");
-const htmlPath = join(root, "docs", "demo", "report.html");
+const committedMd = join(root, "docs", "demo", "report.md");
+const committedHtml = join(root, "docs", "demo", "report.html");
+const outDir = mkdtempSync(join(tmpdir(), "tm-report-out-"));
+test.after(() => rmSync(outDir, { recursive: true, force: true }));
+const mdPath = join(outDir, "report.md");
+const htmlPath = join(outDir, "report.html");
 
 const fixtureBytes = () => readFileSync(fixturePath);
 const lines = () => fixtureBytes().toString("utf8").split("\n").filter((l) => l !== "");
 const entries = () => lines().map((l) => parseEntry(l));
-const runDemo = () => execFileSync(process.execPath, [join(root, "scripts", "demo.mjs")], { cwd: tmpdir(), encoding: "utf8" });
+const runDemo = () => execFileSync(process.execPath, [join(root, "scripts", "demo.mjs")], { cwd: tmpdir(), encoding: "utf8", env: { ...process.env, TOOLMARK_DEMO_OUT: outDir } });
 
 test("17.6 builder output equals the checked-in fixture byte for byte", () => {
   const built = buildFixtureText(readFileSync(sourcePath, "utf8"));
@@ -50,7 +54,7 @@ test("17.5 fixture covers every verdict, reason code, supersede, run and redacti
 });
 
 test("17.4 17.11 demo twice: identical Demo_Files, no CR, equal to committed files", () => {
-  const committed = [readFileSync(mdPath), readFileSync(htmlPath)];
+  const committed = [readFileSync(committedMd), readFileSync(committedHtml)];
   runDemo();
   const first = [readFileSync(mdPath), readFileSync(htmlPath)];
   runDemo();

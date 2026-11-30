@@ -139,6 +139,7 @@ test("20 real process starts have a median under 200 ms", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tm-guard-time-"));
   try {
     const input = JSON.stringify(preToolUse("fs_write", { cwd: dir, tool_input: { path: "src/a.mjs", text: "x" } }));
+    assert.equal(startGuard(input, dir).status, 0); // warm-up start, not counted
     const times = [];
     for (let i = 0; i < 20; i++) {
       const t = process.hrtime.bigint();

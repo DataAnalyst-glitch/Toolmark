@@ -2,7 +2,7 @@
 // Reads only test/fixtures/report-ledger.jsonl. Writes only docs/demo/report.md and report.html.
 import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { verifyChain } from "../src/ledger.mjs";
 import { buildModel } from "../src/report/model.mjs";
@@ -14,8 +14,10 @@ import { writeFilesAtomic } from "../src/report/write.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const fixture = join(root, "test", "fixtures", "report-ledger.jsonl");
-const mdPath = join(root, "docs", "demo", "report.md");
-const htmlPath = join(root, "docs", "demo", "report.html");
+// Output folder: first argument, else TOOLMARK_DEMO_OUT, else docs/demo.
+const outDir = resolve(process.argv[2] || process.env.TOOLMARK_DEMO_OUT || join(root, "docs", "demo"));
+const mdPath = join(outDir, "report.md");
+const htmlPath = join(outDir, "report.html");
 
 const readLines = (p) => readFileSync(p, "utf8").split(/\r?\n/).filter((l) => l !== "");
 
