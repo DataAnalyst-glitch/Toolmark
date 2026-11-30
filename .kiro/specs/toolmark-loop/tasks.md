@@ -115,7 +115,7 @@ PRECONDITIONS (Owner actions, not tasks): probe P10 is recorded in `docs/probes/
     - **Validates: Requirements 8.4, 8.6**
     - Check: `node --test test/loop-mcp.test.mjs`
 
-- [ ] 5. FR-16: reviewer agent
+- [x] 5. FR-16: reviewer agent
   - Create `.kiro/agents/toolmark-reviewer.md` as in design "Reviewer agent": front matter `name`, `description`, `tools` (read tools plus `@toolmark/toolmark_report` and `@toolmark/toolmark_verdicts`), `permissions.rules` denying `fs_write` and `shell`, `resources` with `file://.kiro/steering/evidence-policy.md` and `file://.toolmark/report.md`; body in plain sentences: list Open items, explain each verdict and reason, say what could not be verified, never call a claim safe or ready, tell the Owner to run `verify` instead of running it
   - Smoke test in `test/loop-agent.test.mjs` with line-level regular expressions (no YAML library): required keys, no tool name matching `/write|shell|exec|delete|rename|relocate|append/i`, both deny rules, the evidence-policy resource, the duty sentences, no `.env*` name
   - Manual (Owner, after the task): load the agent in the IDE or CLI, run it once on a sample report, try one write, screenshots into `docs/kiro-journal.md` (M3)
