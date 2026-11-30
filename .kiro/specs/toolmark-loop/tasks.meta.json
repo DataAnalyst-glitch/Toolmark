@@ -145,6 +145,47 @@
         "chatSessionId": "sess_e9b94742-67d8-473c-8e75-28bae04dda19",
         "timestamp": 1796077923526
       }
+    ],
+    "4. FR-13: read-only MCP server": [
+      {
+        "executionId": "03893398-c9a7-4d7c-a6cf-60830806951b",
+        "chatSessionId": "sess_1474db15-7a07-467e-9d16-062ff7204f07",
+        "timestamp": 1796078515076
+      },
+      {
+        "executionId": "f1b93b2b-41d6-493a-9b52-88500daf956f",
+        "chatSessionId": "sess_1474db15-7a07-467e-9d16-062ff7204f07",
+        "timestamp": 1796078844387
+      },
+      {
+        "executionId": "f1b93b2b-41d6-493a-9b52-88500daf956f",
+        "chatSessionId": "sess_1474db15-7a07-467e-9d16-062ff7204f07",
+        "timestamp": 1796078912690
+      }
+    ],
+    "4.1 Implement `src/mcp.mjs` and register it": [
+      {
+        "executionId": "03893398-c9a7-4d7c-a6cf-60830806951b",
+        "chatSessionId": "sess_1474db15-7a07-467e-9d16-062ff7204f07",
+        "timestamp": 1796078521138
+      },
+      {
+        "executionId": "f1b93b2b-41d6-493a-9b52-88500daf956f",
+        "chatSessionId": "sess_1474db15-7a07-467e-9d16-062ff7204f07",
+        "timestamp": 1796078844141
+      }
+    ],
+    "4.2 Write property test for redaction and truncation": [
+      {
+        "executionId": "f1b93b2b-41d6-493a-9b52-88500daf956f",
+        "chatSessionId": "sess_1474db15-7a07-467e-9d16-062ff7204f07",
+        "timestamp": 1796078845214
+      },
+      {
+        "executionId": "f1b93b2b-41d6-493a-9b52-88500daf956f",
+        "chatSessionId": "sess_1474db15-7a07-467e-9d16-062ff7204f07",
+        "timestamp": 1796078912510
+      }
     ]
   }
 }

@@ -101,8 +101,8 @@ PRECONDITIONS (Owner actions, not tasks): probe P10 is recorded in `docs/probes/
     - Check: `node --test test/loop-report-allow.test.mjs`
     - _Requirements: 12.2, 12.3, 12.4, 7.4_
 
-- [ ] 4. FR-13: read-only MCP server
-  - [ ] 4.1 Implement `src/mcp.mjs` and register it
+- [x] 4. FR-13: read-only MCP server
+  - [x] 4.1 Implement `src/mcp.mjs` and register it
     - Newline-delimited JSON-RPC 2.0 over stdio as in design "MCP server": `initialize`, `ping`, `tools/list` (exactly `toolmark_report` and `toolmark_verdicts`, `additionalProperties: false`), `tools/call`; root from `--root`, `TOOLMARK_ROOT` or the working directory; the report is rendered in memory from `buildModel`, `renderMarkdown`, `loadCoverageData`, `parseGaps` and `ledger-read.mjs`; `toolmark_verdicts` validates `taskId` against `^\d+(\.\d+)*$`, returns the Req. 8.4 fields, redacts everything then cuts `output` to 8000 characters plus `[output truncated]`; broken chain or missing Ledger is stated and labelled unchecked. No argument is used as a path, command or regular expression
     - Create `.kiro/settings/mcp.json` with `mcpServers.toolmark` = `node src/mcp.mjs`, `autoApprove` for the two tools only
     - Tests in `test/loop-mcp.test.mjs`: a real child process over pipes (`initialize`, `tools/list`, both tools, a bad `taskId`, a non-string argument, invalid JSON, an unknown method); a fake token planted in verifier output comes back as `[REDACTED]`; truncation marker; a closed-loop fixture (CONTRADICTED then, after a new verdict, PROVEN); Ledger bytes and the repository file list unchanged after all calls; the registration file content
@@ -110,7 +110,7 @@ PRECONDITIONS (Owner actions, not tasks): probe P10 is recorded in `docs/probes/
     - Check: `node --test test/loop-mcp.test.mjs`
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.10, 1.3_
 
-  - [ ] 4.2 Write property test for redaction and truncation
+  - [x] 4.2 Write property test for redaction and truncation
     - **Property 7: MCP output never holds a planted secret**
     - **Validates: Requirements 8.4, 8.6**
     - Check: `node --test test/loop-mcp.test.mjs`
