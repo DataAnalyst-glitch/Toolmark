@@ -167,3 +167,6 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] Write-up What's next: mutation testing of task tests
 - [ ] Write-up: include the "What's next" roadmap from docs/write-up-notes.md (9 items, each marked not built)
 - [ ] If time (decide Dec 3 evening, only after the closed loop, README, write-up and video script are done): roadmap #2 requirement coverage (report maps each `_Requirements:_` id to its claims; about 1.5 to 2 h); roadmap #4 head-hash anchoring is already partly true through the PR line (P9 carries the head hash): say so in the write-up, and optionally write the head to a git note on verify (about 30 min). Other roadmap items stay roadmap
+- [ ] Runs table in docs/kiro-journal.md "Runs, including failed ones": every P6, P10, P11 and closed-loop run with its result, not only the successful one
+- [ ] Video edit list in the video description and the write-up: what was cut, sped up or cropped, and that all screens are real footage (no mockups)
+- [ ] P7 numbers card: each number carries its scope, for example "43 PROVEN in this project's own build; one project, not a benchmark"
