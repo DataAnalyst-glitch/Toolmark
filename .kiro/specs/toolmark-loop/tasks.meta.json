@@ -198,6 +198,37 @@
         "chatSessionId": "sess_f57e4c31-d2a0-42f7-8a50-6f23ed1df2f2",
         "timestamp": 1796079375117
       }
+    ],
+    "6. FR-17: `init`": [
+      {
+        "executionId": "05b11b78-ff76-424a-8c18-a5de07a9093d",
+        "chatSessionId": "sess_4b2762c3-b2e9-4bee-a8da-6062dd05e573",
+        "timestamp": 1796080033266
+      },
+      {
+        "executionId": "05b11b78-ff76-424a-8c18-a5de07a9093d",
+        "chatSessionId": "sess_4b2762c3-b2e9-4bee-a8da-6062dd05e573",
+        "timestamp": 1796080192790
+      }
+    ],
+    "6.1 Implement `src/init.mjs` and the `init` command": [
+      {
+        "executionId": "05b11b78-ff76-424a-8c18-a5de07a9093d",
+        "chatSessionId": "sess_4b2762c3-b2e9-4bee-a8da-6062dd05e573",
+        "timestamp": 1796080039400
+      },
+      {
+        "executionId": "05b11b78-ff76-424a-8c18-a5de07a9093d",
+        "chatSessionId": "sess_4b2762c3-b2e9-4bee-a8da-6062dd05e573",
+        "timestamp": 1796080191982
+      }
+    ],
+    "6.2 Write property test for proposals": [
+      {
+        "executionId": "05b11b78-ff76-424a-8c18-a5de07a9093d",
+        "chatSessionId": "sess_4b2762c3-b2e9-4bee-a8da-6062dd05e573",
+        "timestamp": 1796080192626
+      }
     ]
   }
 }

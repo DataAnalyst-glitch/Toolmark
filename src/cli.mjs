@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { askApproval } from "./approval.mjs";
 import { runAllow } from "./allow.mjs";
+import { runInit } from "./init.mjs";
 import { pathToFileURL } from "node:url";
 import { appendEntry, readLines } from "./append.mjs";
 import { sha256Hex } from "./canon.mjs";
@@ -304,6 +305,7 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--root") o.root = argv[++i];
     else if (argv[i] === "--config") o.config = argv[++i];
+    else if (argv[i] === "--spec") o.spec = argv[++i];
     else o._.push(argv[i]);
   }
   return o;
@@ -326,6 +328,8 @@ export async function main(argv) {
         return runReport({ root });
       case "allow":
         return await runAllow({ root, claimId: o._[1], stdin: process.stdin, isTTY: Boolean(process.stdin.isTTY), write });
+      case "init":
+        return await runInit({ root, spec: o.spec, configPath: o.config, stdin: process.stdin, isTTY: Boolean(process.stdin.isTTY), write });
       default:
         process.stderr.write(`usage: node src/cli.mjs <${COMMANDS.join("|")}> [--root dir] [--config file]\n`);
         return 1;

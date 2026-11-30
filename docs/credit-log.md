@@ -61,3 +61,4 @@
 | Dec 01 2026 | toolmark-loop task 3 | T2 | 2.45 | n/a | n/a | n/a | spec toolmark-loop |
 | Dec 01 2026 | toolmark-loop task 4 | T2 | 5.46 | n/a | n/a | n/a | spec toolmark-loop |
 | Dec 01 2026 | toolmark-loop task 5 | T2 | 2.33 | n/a | n/a | n/a | spec toolmark-loop |
+| Dec 01 2026 | toolmark-loop task 6 | T2 | 4.73 | n/a | n/a | n/a | spec toolmark-loop |

@@ -122,14 +122,14 @@ PRECONDITIONS (Owner actions, not tasks): probe P10 is recorded in `docs/probes/
   - Check: `node --test test/loop-agent.test.mjs`
   - _Requirements: 9.1, 9.2, 9.3, 9.4_
 
-- [ ] 6. FR-17: `init`
-  - [ ] 6.1 Implement `src/init.mjs` and the `init` command
+- [x] 6. FR-17: `init`
+  - [x] 6.1 Implement `src/init.mjs` and the `init` command
     - `proposeFromTasks`, `proposeDefaultTest`, `buildConfig`, `runInit` as in design "`init`": task block = task line plus lines up to the next task line; T-test only for the exact form `node --test <safe path>`; else T-file for the first backticked file path; other paths listed as skipped with `one verifier per task`; `defaultTest` with empty `coveredTasks` and a printed note; labels `from tasks.md (agent-writable)` and `from package.json (agent-writable)`; `--spec` required when several specs exist; `configTargetProblem` refuses a target inside the repository; an existing target is left unchanged with no prompt; `askApproval`; exclusive create (`wx`); `loadConfig` on the written file. No `child_process`, nothing executed. `commands.mjs` gains `init`; `cli.mjs` routes it
     - Tests in `test/loop-init.test.mjs`: five tasks with one path each give five T-file proposals; none gives zero and a reason; an existing config stays byte-identical; no Approval writes nothing; piped `YES` writes nothing; a `Check:` command that would create a marker file creates none; this repository's `.kiro/specs/toolmark-report/tasks.md` as a fixture gives one T-test proposal per task whose text holds an exact-form `Check:` command (count equals an independent regex count); the written file passes `loadConfig`; after init and `runVerify` with injected Approval on a fixture project, `runReport` states a coverage above zero
     - Check: `node --test test/loop-init.test.mjs`
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 1.1_
 
-  - [ ] 6.2 Write property test for proposals
+  - [x] 6.2 Write property test for proposals
     - **Property 8: Init proposes at most one verifier per task and only from exact forms**
     - **Validates: Requirements 10.3**
     - Check: `node --test test/loop-init.test.mjs`

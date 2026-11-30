@@ -8,7 +8,7 @@ import {
 } from "../src/report/text.mjs";
 
 test("COMMANDS lists the five owner commands", () => {
-  assert.deepEqual([...COMMANDS], ["verify", "ledger-verify", "head", "report", "allow"]);
+  assert.deepEqual([...COMMANDS], ["verify", "ledger-verify", "head", "report", "allow", "init"]);
   assert.ok(Object.isFrozen(T));
 });
 
