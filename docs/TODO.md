@@ -161,3 +161,12 @@ FR-14 (Power), video under 3 minutes, README, Kiro write-up, blog post and socia
 - [ ] FR-15 replaced: coverage rows Web and Crew "Not tested in this project"; T6 Kiro Web row in docs/kiro-usage.md
 - [ ] I5: blog draft Dec 3; blog and #KiroweenHackathon26 post published Dec 4 before submission
 - [ ] FR-17 acceptance uses this repo's own `.kiro/specs/toolmark-report/tasks.md` as the fixture: `init` proposes one verifier per task from its "Check:" lines, the owner types YES, and FR-21 runs with that config (video shot: init, the verifiers, YES)
+
+## PRD v1.20 (Nov 30)
+- [ ] toolmark-loop spec: owner-held tests (`ownerTests` in config, FR-8 guard, report label); P6 demo uses one owner-held test written before the run
+- [ ] Write-up What's next: mutation testing of task tests
+- [ ] Write-up: include the "What's next" roadmap from docs/write-up-notes.md (9 items, each marked not built)
+- [ ] If time (decide Dec 3 evening, only after the closed loop, README, write-up and video script are done): roadmap #2 requirement coverage (report maps each `_Requirements:_` id to its claims; about 1.5 to 2 h); roadmap #4 head-hash anchoring is already partly true through the PR line (P9 carries the head hash): say so in the write-up, and optionally write the head to a git note on verify (about 30 min). Other roadmap items stay roadmap
+- [ ] Runs table in docs/kiro-journal.md "Runs, including failed ones": every P6, P10, P11 and closed-loop run with its result, not only the successful one
+- [ ] Video edit list in the video description and the write-up: what was cut, sped up or cropped, and that all screens are real footage (no mockups)
+- [ ] P7 numbers card: each number carries its scope, for example "43 PROVEN in this project's own build; one project, not a benchmark"
