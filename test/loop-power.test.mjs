@@ -83,7 +83,7 @@ import { spawn } from "node:child_process";
 
 const POWER = join(ROOT, "power");
 const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
-const SKILL = () => readFileSync(join(POWER, "skills", "toolmark-setup", "SKILL.md"), "utf8");
+const SKILL = () => readFileSync(join(POWER, "skills", "toolmark-setup", "SKILL.md"), "utf8").replace(/\r\n/g, "\n");
 
 test("plugin.json has the required non-empty keys and a keywords array", () => {
   const p = readJson(join(POWER, "plugin.json"));
