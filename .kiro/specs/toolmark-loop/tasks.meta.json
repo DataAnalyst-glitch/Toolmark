@@ -229,6 +229,42 @@
         "chatSessionId": "sess_4b2762c3-b2e9-4bee-a8da-6062dd05e573",
         "timestamp": 1796080192626
       }
+    ],
+    "7. FR-14: Power": [
+      {
+        "executionId": "c766bd19-c24e-4327-b10c-8104e8bfbeda",
+        "chatSessionId": "sess_ca5dd351-71f6-4913-8cef-cc3088f959b6",
+        "timestamp": 1796080771995
+      },
+      {
+        "executionId": "c766bd19-c24e-4327-b10c-8104e8bfbeda",
+        "chatSessionId": "sess_ca5dd351-71f6-4913-8cef-cc3088f959b6",
+        "timestamp": 1796080975277
+      }
+    ],
+    "7.1 Implement `scripts/build-power.mjs`": [
+      {
+        "executionId": "c766bd19-c24e-4327-b10c-8104e8bfbeda",
+        "chatSessionId": "sess_ca5dd351-71f6-4913-8cef-cc3088f959b6",
+        "timestamp": 1796080779961
+      },
+      {
+        "executionId": "c766bd19-c24e-4327-b10c-8104e8bfbeda",
+        "chatSessionId": "sess_ca5dd351-71f6-4913-8cef-cc3088f959b6",
+        "timestamp": 1796080854639
+      }
+    ],
+    "7.2 Add `power/plugin.json`, `power/mcp.json` and the setup skill": [
+      {
+        "executionId": "c766bd19-c24e-4327-b10c-8104e8bfbeda",
+        "chatSessionId": "sess_ca5dd351-71f6-4913-8cef-cc3088f959b6",
+        "timestamp": 1796080855541
+      },
+      {
+        "executionId": "c766bd19-c24e-4327-b10c-8104e8bfbeda",
+        "chatSessionId": "sess_ca5dd351-71f6-4913-8cef-cc3088f959b6",
+        "timestamp": 1796080975062
+      }
     ]
   }
 }

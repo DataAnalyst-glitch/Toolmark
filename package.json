@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "demo": "node scripts/demo.mjs"
+    "demo": "node scripts/demo.mjs",
+    "build-power": "node scripts/build-power.mjs"
   },
   "license": "MIT",
   "devDependencies": {

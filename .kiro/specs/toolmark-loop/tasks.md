@@ -134,14 +134,14 @@ PRECONDITIONS (Owner actions, not tasks): probe P10 is recorded in `docs/probes/
     - **Validates: Requirements 10.3**
     - Check: `node --test test/loop-init.test.mjs`
 
-- [ ] 7. FR-14: Power
-  - [ ] 7.1 Implement `scripts/build-power.mjs`
+- [x] 7. FR-14: Power
+  - [x] 7.1 Implement `scripts/build-power.mjs`
     - Static import closure (`from "./..."`, `from "../..."`) of `src/mcp.mjs`, `src/collector.mjs` and `src/cli.mjs`, plus `src/report/probe-coverage.json`, copied to `power/server/src/` with the same layout after deleting the old copy; sorted list, LF endings, no dependency; exports `closure(entries)` and `build(outDir)`; add `"build-power": "node scripts/build-power.mjs"` to `package.json` scripts and run it once
     - Tests in `test/loop-power.test.mjs`: `closure` lists every local import and the JSON file; `power/server/` equals a fresh build into a temp folder (byte for byte); the copy imports nothing outside `power/server/`
     - Check: `node --test test/loop-power.test.mjs`
     - _Requirements: 11.1, 11.3_
 
-  - [ ] 7.2 Add `power/plugin.json`, `power/mcp.json` and the setup skill
+  - [x] 7.2 Add `power/plugin.json`, `power/mcp.json` and the setup skill
     - `plugin.json` with `$schema`, `name`, `version`, `description`, `author`, `keywords`; `mcp.json` starts `server/src/mcp.mjs` relative to the Power folder; `skills/toolmark-setup/SKILL.md` with three steps each ending in a `You should see` line, as in design "Power": the collect hook JSON with the collector command pointing into `power/server` (written only after the user approves), the config outside the repository or `init`, the wording rules; the reload-window and Agent Hooks panel sentence. If a self-contained start cannot work, write `power/README.md` that says to clone the repository and test that text instead
     - Tests in `test/loop-power.test.mjs`: required `plugin.json` keys non-empty and `keywords` an array; the server starts as `mcp.json` says in a clean temp workspace holding only the Power folder copy (`--root` an empty temp workspace) and answers `tools/list` with the two tools; the skill has three steps, three `You should see` lines, the reload sentence and the wording rules; the embedded hooks equal `.kiro/hooks/toolmark-collect.json` after replacing the command prefix; no `.env*` name
     - Manual (Owner, after the task): import the Power from the folder in a clean workspace, time it with a stopwatch, screenshot into `docs/kiro-journal.md`, check `plugin.json` once against the schema URL (M4, M5)
