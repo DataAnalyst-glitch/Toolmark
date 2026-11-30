@@ -95,9 +95,13 @@ export function runTest(v, opts = {}) {
     let timer;
     let timedOut = false;
     try {
+      // A parent `node --test` sets NODE_TEST_CONTEXT; with it a nested run exits 0 even on failure.
+      const env = { ...process.env };
+      delete env.NODE_TEST_CONTEXT;
       child = spawn(argv[0], argv.slice(1), {
         shell: false,
         cwd: opts.cwd,
+        env,
         windowsHide: true,
         detached: process.platform !== "win32",
         stdio: ["ignore", "pipe", "pipe"],

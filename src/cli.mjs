@@ -218,7 +218,7 @@ export async function runVerify(opts = {}) {
     if (!baselineCache.has(key)) {
       baselineCache.set(
         key,
-        await runBaseline({ root, sha, argv: verifier.argv, passExitCode: verifier.passExitCode, timeoutMs, testsChanged }),
+        await runBaseline({ root, sha, argv: verifier.argv, passExitCode: verifier.passExitCode, timeoutMs, testsChanged, ...(opts.tmpRoot ? { tmpRoot: opts.tmpRoot } : {}) }),
       );
     }
     return baselineCache.get(key);

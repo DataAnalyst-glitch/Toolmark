@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { Readable } from "node:stream";
@@ -68,12 +68,14 @@ function setup() {
 
 const approve = (dir, configPath, extra = {}) => {
   const lines = [];
-  return runVerify({ root: dir, configPath, stdin: Readable.from(["YES\n"]), isTTY: true, write: (s) => lines.push(s), ...extra }).then(
+  return runVerify({ root: dir, configPath, stdin: Readable.from(["YES\n"]), isTTY: true, tmpRoot: TMP_ROOT, write: (s) => lines.push(s), ...extra }).then(
     (code) => ({ code, lines }),
   );
 };
 const entriesOf = (dir) => readLines(dir).map(parseEntry);
-const baTemps = () => readdirSync(tmpdir()).filter((n) => n.startsWith("toolmark-ba-"));
+const TMP_ROOT = mkdtempSync(join(tmpdir(), "tm-lvba-root-"));
+process.on("exit", () => rmSync(TMP_ROOT, { recursive: true, force: true }));
+const baTemps = () => readdirSync(TMP_ROOT).filter((n) => n.startsWith("toolmark-ba-"));
 
 test("finding carries beforeAfter for T-test and not for T-file", async () => {
   const { dir, configPath } = setup();

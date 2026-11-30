@@ -58,7 +58,7 @@ const attempt = (fn) => {
  * Never throws. Returns { beforeAfter, beforeAfterReason? }.
  */
 export async function baselineRun(opts = {}) {
-  const { root, sha, argv, passExitCode, timeoutMs, testsChanged, inject } = opts;
+  const { root, sha, argv, passExitCode, timeoutMs, testsChanged, inject, tmpRoot } = opts;
   let tmp = null;
   let wt = null;
   let linkPath = null;
@@ -72,7 +72,7 @@ export async function baselineRun(opts = {}) {
       return notRun(REASONS.no_baseline_sha);
     }
     reason = REASONS.worktree_failed;
-    tmp = mkdtempSync(join(tmpdir(), "toolmark-ba-"));
+    tmp = mkdtempSync(join(typeof tmpRoot === "string" && tmpRoot.length > 0 ? tmpRoot : tmpdir(), "toolmark-ba-"));
     wt = join(tmp, "wt");
     worktreeAdded = true; // cleanup below is safe even if add fails midway
     if (!git(root, ["worktree", "add", "--detach", wt, sha])) return notRun(REASONS.worktree_failed);

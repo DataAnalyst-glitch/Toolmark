@@ -36,7 +36,9 @@ function makeRepo() {
 }
 
 const worktreeLines = (root) => git(root, "worktree", "list").trim().split(/\r?\n/).filter(Boolean).length;
-const baTemps = () => readdirSync(tmpdir()).filter((n) => n.startsWith("toolmark-ba-"));
+const TMP_ROOT = mkdtempSync(join(tmpdir(), "tm-ba-root-"));
+process.on("exit", () => rmSync(TMP_ROOT, { recursive: true, force: true }));
+const baTemps = () => readdirSync(TMP_ROOT).filter((n) => n.startsWith("toolmark-ba-"));
 
 function newFeature(root) {
   writeFileSync(join(root, "src", "lib.mjs"), "export const old = 1;\nexport function added() { return 2; }\n");
@@ -96,6 +98,7 @@ test("forced failure after link: not_run and everything cleaned up", async () =>
       passExitCode: 0,
       timeoutMs: 60000,
       testsChanged,
+      tmpRoot: TMP_ROOT,
       inject: { after: "link" },
     });
     assert.equal(r.beforeAfter, "not_run");

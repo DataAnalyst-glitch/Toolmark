@@ -191,3 +191,18 @@ test("runTest: missing command output contains the hint", async () => {
   assert.ok(r.output.includes("command not found or not runnable without a shell"));
   assert.ok(r.output.includes("use node directly"));
 });
+
+test("runTest: failing node --test verifier gives failed even with NODE_TEST_CONTEXT set in the parent", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "toolmark-ctx-"));
+  const prev = process.env.NODE_TEST_CONTEXT;
+  process.env.NODE_TEST_CONTEXT = "child-v8";
+  try {
+    writeFileSync(join(dir, "bad.test.mjs"), 'import { test } from "node:test";\ntest("bad", () => { throw new Error("x"); });\n');
+    const r = await runTest({ argv: [process.execPath, "--test", "bad.test.mjs"], passExitCode: 0 }, { cwd: dir, timeoutMs: 60000 });
+    assert.equal(r.result, "failed");
+  } finally {
+    if (prev === undefined) delete process.env.NODE_TEST_CONTEXT;
+    else process.env.NODE_TEST_CONTEXT = prev;
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
