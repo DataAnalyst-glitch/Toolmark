@@ -25,3 +25,7 @@ Only the target path (`path`, `targetFile`, `sourcePath`, `destinationPath`, `ta
 - The guard reads only the default config path. If you keep your config elsewhere (`--config`), `ownerTests` is not protected and the guard says so on stderr.
 - When the config is missing or invalid, the guard protects the other paths and exits 0 with one stderr line.
 - Not tested: custom agents, Kiro Web and Crew, MCP tools that write files.
+
+## Hook files
+
+The hook files `.kiro/hooks/toolmark-guard.json` (`PreToolUse`) and `.kiro/hooks/toolmark-gate.json` (`PreTaskExec`) register the guard and the gate. After these files exist, reload the window and check the Agent Hooks panel. From then on the guard blocks agent writes to `.kiro/hooks/toolmark-*.json`.
