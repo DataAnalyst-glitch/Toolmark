@@ -19,10 +19,13 @@ const fact = (tag, kind, scope, text, cls) =>
 const ftd = (kind, scope, text, cls) => fact("td", kind, scope, text, cls);
 const td = (html) => `<td>${html}</td>`;
 const th = (text) => `<th scope="col">${text}</th>`;
-const rowHead = (text) => `<th scope="row">${text}</th>`;
 const table = (cols, rows) =>
   `<table><thead><tr>${cols.map(th).join("")}</tr></thead><tbody>\n${rows.join("\n")}\n</tbody></table>`;
-const kv = (label, tdHtml) => `<tr>${rowHead(label)}${tdHtml}</tr>`;
+// Definition grid: label and value are sibling spans inside one div (no Field/Value header row).
+const grid = (items, cls = "") => `<div class="kv${cls ? ` ${cls}` : ""}">\n${items.join("\n")}\n</div>`;
+const kv = (label, valueHtml) => `<span class="k">${label}</span>${valueHtml}`;
+const vs = (html, cls) => `<span class="v${cls ? ` ${cls}` : ""}">${html}</span>`;
+const fvs = (kind, scope, text, cls) => fact("span", kind, scope, text, `v${cls ? ` ${cls}` : ""}`);
 
 const EXTRA_CSS = [
   `table{border-collapse:collapse;width:100%}`,
@@ -36,7 +39,33 @@ const EXTRA_CSS = [
   `.board{overflow-x:auto}`,
   `header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}`,
   `@media print{th,td{border-color:${P.printBorder}}.stamp{border-color:${P.printBorder}}}`,
+  `.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:8px 0}`,
+  `.kv .k{color:${P.muted}}`,
+  `.kv .v{overflow-wrap:anywhere}`,
+  `.kv.compact{gap:2px 16px}`,
+  `.hash,.mono{font-family:ui-monospace,Consolas,Menlo,monospace}`,
+  `.tiles{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}`,
+  `.tile{flex:1 1 140px;background:${P.panel};color:${P.text};border:3px solid ${P.muted};padding:8px 12px}`,
+  `.tile .n{display:block;font-size:24px;font-weight:bold}`,
+  `.tile .w{display:block;font-size:14px}`,
+  `.t-PROVEN{border-color:${P.green}}`,
+  `.t-NOT_PROVEN{border-color:${P.amber}}`,
+  `.t-CONTRADICTED{border-color:${P.red}}`,
+  `.t-UNKNOWN{border-color:${P.grey}}`,
+  `.case{border-left:8px solid ${P.muted}}`,
+  `.case.v-PROVEN{border-left-color:${P.green}}`,
+  `.case.v-NOT_PROVEN{border-left-color:${P.amber}}`,
+  `.case.v-CONTRADICTED{border-left-color:${P.red}}`,
+  `.case.v-UNKNOWN{border-left-color:${P.grey}}`,
+  `.case-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:8px}`,
+  `.case-head h2{margin:0}`,
+  `.case-head .stamp{font-size:20px;padding:4px 16px;transform:rotate(-2deg)}`,
 ].join("\n");
+
+function tiles(counts) {
+  const one = (w) => `<div class="tile t-${w}"><span class="n">${counts[w]}</span><span class="w">${w}</span></div>`;
+  return `<div class="tiles">${VERDICTS.map(one).join("")}</div>`;
+}
 
 function headerSvg() {
   return [
@@ -73,45 +102,44 @@ function caseSection(model, c) {
   const word = VERDICTS.includes(c.verdict) ? c.verdict : "UNKNOWN";
   const chain = chainOf(model, c);
   const noRun = T.noRunRecorded;
-  const chainCell =
-    chain === T.afterBreak ? td(fact("span", "afterBreakLabel", n, chain)) : td(escapeHtml(chain));
   const rows = [
-    kv(T.rowCaseNumber, ftd("caseNumber", n, T.caseLabel(c.caseNumber))),
-    kv(T.rowClaimId, ftd("claimId", n, pl(c.claimId))),
-    kv(T.rowSpecPath, ftd("specPath", n, pl(c.specPath))),
-    kv(T.rowTaskId, td(E(c.taskId))),
-    kv(T.rowTaskText, td(S(c.taskTextSeg))),
-    kv(T.rowVerdict, td(fact("span", "verdict", n, word, `stamp stamp-${word}`))),
-    kv(T.rowReasonCode, ftd("reasonCode", n, c.reasonCode === null ? T.noneRecorded : pl(c.reasonCode))),
+    kv(T.rowCaseNumber, fvs("caseNumber", n, T.caseLabel(c.caseNumber))),
+    kv(T.rowClaimId, fvs("claimId", n, pl(c.claimId), "mono")),
+    kv(T.rowSpecPath, fvs("specPath", n, pl(c.specPath), "mono")),
+    kv(T.rowTaskId, vs(E(c.taskId), "mono")),
+    kv(T.rowTaskText, vs(S(c.taskTextSeg))),
+    kv(T.rowReasonCode, fvs("reasonCode", n, c.reasonCode === null ? T.noneRecorded : pl(c.reasonCode), "mono")),
     kv(
       T.rowEvidenceIds,
-      ftd("evidenceId", n, Array.isArray(c.evidenceIds) ? pl(c.evidenceIds.join(", ")) : T.noEvidence),
+      fvs("evidenceId", n, Array.isArray(c.evidenceIds) ? pl(c.evidenceIds.join(", ")) : T.noEvidence, "mono"),
     ),
-    kv(T.rowCommand, ftd("command", n, c.run ? plain(c.run.argvSeg) : noRun)),
-    kv(T.rowExitCode, ftd("exitCode", n, c.run ? String(c.run.exitCode) : noRun)),
-    kv(T.rowDuration, ftd("durationMs", n, c.run ? String(c.run.durationMs) : noRun)),
+    kv(T.rowCommand, fvs("command", n, c.run ? plain(c.run.argvSeg) : noRun, "mono")),
+    kv(T.rowExitCode, fvs("exitCode", n, c.run ? String(c.run.exitCode) : noRun)),
+    kv(T.rowDuration, fvs("durationMs", n, c.run ? String(c.run.durationMs) : noRun)),
     kv(
       T.rowBaselineSha,
-      ftd("baselineSha", n, c.baselineSha === null ? T.noneRecorded : pl(c.baselineSha), c.baselineSha === null ? "" : "hash"),
+      fvs("baselineSha", n, c.baselineSha === null ? T.noneRecorded : pl(c.baselineSha), c.baselineSha === null ? "" : "hash"),
     ),
     kv(
       T.rowTreeFingerprint,
-      ftd(
+      fvs(
         "treeFingerprint",
         n,
         c.treeFingerprint === T.noSnapshot ? T.noSnapshot : pl(c.treeFingerprint),
         c.treeFingerprint === T.noSnapshot ? "" : "hash",
       ),
     ),
-    kv(T.rowSurface, td(E(c.surface) + (c.surfaceInferred ? escapeHtml(T.inferredSuffix) : ""))),
-    kv(T.rowTestsChanged, ftd("testsChanged", n, testsChangedText(c.testsChanged))),
-    kv(T.rowChainCheck, chainCell),
+    kv(T.rowSurface, vs(E(c.surface) + (c.surfaceInferred ? escapeHtml(T.inferredSuffix) : ""))),
+    kv(T.rowTestsChanged, fvs("testsChanged", n, testsChangedText(c.testsChanged))),
+    kv(T.rowChainCheck, chain === T.afterBreak ? fvs("afterBreakLabel", n, chain) : vs(escapeHtml(chain))),
   ];
 
-  const out = [`<section class="case" id="case-${n}">`, `<h2>${L.caseHeading} ${n}</h2>`];
-  out.push(table(L.columns.keyValue, rows));
+  const out = [
+    `<section class="case v-${word}" id="case-${n}">`,
+    `<div class="case-head"><h2>${L.caseHeading} ${n}</h2>${fact("span", "verdict", n, word, `stamp stamp-${word}`)}</div>`,
+  ];
+  out.push(grid(rows));
   out.push(`<p class="muted">${T.testsChangedNote}</p>`);
-
   out.push(`<h3>${L.causeHeading}</h3>`);
   out.push(fact("p", "reasonText", n, c.reasonTextSeg ? plain(c.reasonTextSeg) : T.noVerdictYet));
 
@@ -225,14 +253,14 @@ export function renderHtml(model) {
   const board = model.board ?? (model.cases.length > 0 ? layoutBoard(model.cases, []) : null);
 
   const summaryRows = [
-    kv(T.rowReportTime, td(model.generatedAtTs === null ? T.noEntries : E(model.generatedAtTs))),
-    kv(T.rowLedgerChain, td(model.intact ? T.chainIntact : T.chainBrokenAt(model.firstBrokenSeq))),
-    kv(T.rowLedgerEntries, td(String(model.entryCount))),
-    kv(T.rowHeadHash, ftd("headHash", "root", model.headHash, "hash")),
-    kv(T.rowCoverage, td(cov.countLine)),
-    kv(T.rowCoverageNote, td(cov.zeroConfigText ?? T.none)),
-    kv(T.rowUnknownReasons, td(cov.reasonLine)),
-    kv(T.rowClaims, td(claimsCount === 0 ? T.noClaims : String(claimsCount))),
+    kv(T.rowReportTime, vs(model.generatedAtTs === null ? T.noEntries : E(model.generatedAtTs), "mono")),
+    kv(T.rowLedgerChain, vs(model.intact ? T.chainIntact : T.chainBrokenAt(model.firstBrokenSeq))),
+    kv(T.rowLedgerEntries, vs(String(model.entryCount))),
+    kv(T.rowHeadHash, fvs("headHash", "root", model.headHash, "hash")),
+    kv(T.rowCoverage, vs(cov.countLine)),
+    kv(T.rowCoverageNote, vs(cov.zeroConfigText ?? T.none)),
+    kv(T.rowUnknownReasons, vs(cov.reasonLine)),
+    kv(T.rowClaims, vs(claimsCount === 0 ? T.noClaims : String(claimsCount))),
   ];
 
   const out = [
@@ -248,10 +276,11 @@ export function renderHtml(model) {
     `<header>${headerSvg()}<p class="theme">${T.themeLine}</p></header>`,
     `<div class="tape">${T.tapeText}</div>`,
     `<main>`,
-    `<h1>${T.firstLine(cov.n, cov.m)}</h1>`,
+    `<h1>${T.firstLine(model.summary.n, model.summary.m, cov.n, cov.m)}</h1>`,
     `<p class="coverage"><progress value="${cov.n}" max="${Math.max(cov.m, 1)}">${T.coverageBarLabel(cov.n, cov.m)}</progress> <span>${T.coverageBarLabel(cov.n, cov.m)}</span></p>`,
+    tiles(model.summary.counts),
     `<h2>${L.summaryHeading}</h2>`,
-    table(L.columns.keyValue, summaryRows),
+    grid(summaryRows, "compact"),
   ];
 
   for (const c of model.cases) out.push(caseSection(model, c));
