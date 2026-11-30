@@ -148,7 +148,7 @@ PRECONDITIONS (Owner actions, not tasks): probe P10 is recorded in `docs/probes/
     - Check: `node --test test/loop-power.test.mjs`
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5_
 
-- [ ] 8. Create the Guard and Gate hook files together
+- [x] 8. Create the Guard and Gate hook files together
   - Create `.kiro/hooks/toolmark-guard.json` (one `PreToolUse` command hook, `node src/guard.mjs`, no matcher) and `.kiro/hooks/toolmark-gate.json` (one `PreTaskExec` command hook, `node src/gate.mjs`) in this one task, after all code tasks. Existing `toolmark-collect.json` and `probe-record.json` are not touched
   - Add a short note to `docs/guard.md`: reload the window and check the Agent Hooks panel after these files exist; from then on the Guard blocks agent writes to `.kiro/hooks/toolmark-*.json`
   - Tests in `test/loop-hooks.test.mjs`: both files parse; trigger, absence of a matcher on the guard, command text; each hook command starts a real process with a probe payload from `docs/probes/*.events.jsonl` and exits as expected (guard 0 on a `src/` write, gate 0 on an empty ledger); no `.env*` name

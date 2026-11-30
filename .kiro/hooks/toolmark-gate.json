@@ -1,0 +1,6 @@
+{
+  "version": "v1",
+  "hooks": [
+    { "name": "toolmark-gate", "trigger": "PreTaskExec", "action": { "type": "command", "command": "node src/gate.mjs" } }
+  ]
+}
