@@ -173,7 +173,7 @@ export function renderMarkdown(model) {
     [T.rowClaims, claimsCount === 0 ? T.noClaims : String(claimsCount)],
   ];
 
-  const out = [`# ${T.firstLine(cov.n, cov.m)}`, "", `## ${L.summaryHeading}`, "", ...table(L.columns.keyValue, summaryRows), ""];
+  const out = [`# ${T.firstLine(model.summary.n, model.summary.m, cov.n, cov.m)}`, "", `## ${L.summaryHeading}`, "", ...table(L.columns.keyValue, summaryRows), ""];
 
   for (const c of model.cases) out.push(...caseSection(model, c));
 

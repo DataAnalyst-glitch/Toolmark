@@ -35,45 +35,66 @@ svg line.string{stroke:#ff8a80}
 .board{overflow-x:auto}
 header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 @media print{th,td{border-color:#111111}.stamp{border-color:#111111}}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:8px 0}
+.kv .k{color:#b9bcc1}
+.kv .v{overflow-wrap:anywhere}
+.kv.compact{gap:2px 16px}
+.hash,.mono{font-family:ui-monospace,Consolas,Menlo,monospace}
+.tiles{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.tile{flex:1 1 140px;background:#25282c;color:#e8e6e1;border:3px solid #b9bcc1;padding:8px 12px}
+.tile .n{display:block;font-size:24px;font-weight:bold}
+.tile .w{display:block;font-size:14px}
+.t-PROVEN{border-color:#6fcf8a}
+.t-NOT_PROVEN{border-color:#e0a030}
+.t-CONTRADICTED{border-color:#ff8a80}
+.t-UNKNOWN{border-color:#b9bcc1}
+.case{border-left:8px solid #b9bcc1}
+.case.v-PROVEN{border-left-color:#6fcf8a}
+.case.v-NOT_PROVEN{border-left-color:#e0a030}
+.case.v-CONTRADICTED{border-left-color:#ff8a80}
+.case.v-UNKNOWN{border-left-color:#b9bcc1}
+.case-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.case-head h2{margin:0}
+.case-head .stamp{font-size:20px;padding:4px 16px;transform:rotate(-2deg)}
 </style>
 </head>
 <body>
 <header><svg role="img" width="160" height="60" viewBox="0 0 160 60"><title>Fog over a moon</title><desc>Decorative header picture: fog and a moon.</desc><circle cx="122" cy="22" r="14" fill="#e8e6e1"/><ellipse cx="62" cy="44" rx="56" ry="8" fill="#b9bcc1"/><ellipse cx="92" cy="52" rx="60" ry="6" fill="#b9bcc1"/></svg><p class="theme">Every tick leaves a mark.</p></header>
 <div class="tape">Evidence: handle with care</div>
 <main>
-<h1>What could not be verified: verification coverage 6 of 7 tasks</h1>
+<h1>Not verified: 5 of 7 claims are open items. Verification coverage 6 of 7 tasks.</h1>
 <p class="coverage"><progress value="6" max="7">6 of 7 tasks</progress> <span>6 of 7 tasks</span></p>
+<div class="tiles"><div class="tile t-PROVEN"><span class="n">2</span><span class="w">PROVEN</span></div><div class="tile t-NOT_PROVEN"><span class="n">1</span><span class="w">NOT_PROVEN</span></div><div class="tile t-CONTRADICTED"><span class="n">1</span><span class="w">CONTRADICTED</span></div><div class="tile t-UNKNOWN"><span class="n">3</span><span class="w">UNKNOWN</span></div></div>
 <h2>Summary</h2>
-<table><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
-<tr><th scope="row">Report time (UTC)</th><td>2026-01-01T00:00:20.000Z</td></tr>
-<tr><th scope="row">Ledger chain</th><td>intact</td></tr>
-<tr><th scope="row">Ledger entries</th><td>20</td></tr>
-<tr><th scope="row">Ledger head hash</th><td class="hash" data-fact="headHash" data-scope="root">2a517e010b77b7fe90427084fa9d5e22c9400780ad23761e2c60485b4cbc011e</td></tr>
-<tr><th scope="row">Verification coverage</th><td>verification coverage 6 of 7 tasks</td></tr>
-<tr><th scope="row">Coverage note</th><td>none</td></tr>
-<tr><th scope="row">Unknown reasons</th><td>NO_VERIFIER 1, CAPTURE_INCOMPLETE 1, SURFACE_UNSUPPORTED 1, no verdict yet 0</td></tr>
-<tr><th scope="row">Claims</th><td>7</td></tr>
-</tbody></table>
-<section class="case" id="case-1">
-<h2>Case file 1</h2>
-<table><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
-<tr><th scope="row">Case number</th><td data-fact="caseNumber" data-scope="1">Case 1</td></tr>
-<tr><th scope="row">Claim id</th><td data-fact="claimId" data-scope="1">c1</td></tr>
-<tr><th scope="row">Spec path</th><td data-fact="specPath" data-scope="1">.kiro/specs/demo/tasks.md</td></tr>
-<tr><th scope="row">Task id</th><td>1</td></tr>
-<tr><th scope="row">Task text</th><td>Add the parser</td></tr>
-<tr><th scope="row">Verdict</th><td><span class="stamp stamp-PROVEN" data-fact="verdict" data-scope="1">PROVEN</span></td></tr>
-<tr><th scope="row">Reason code</th><td data-fact="reasonCode" data-scope="1">none recorded</td></tr>
-<tr><th scope="row">Evidence ids</th><td data-fact="evidenceId" data-scope="1">e-c1</td></tr>
-<tr><th scope="row">Command</th><td data-fact="command" data-scope="1">node --test test/demo.test.mjs</td></tr>
-<tr><th scope="row">Exit code</th><td data-fact="exitCode" data-scope="1">0</td></tr>
-<tr><th scope="row">Duration (ms)</th><td data-fact="durationMs" data-scope="1">120</td></tr>
-<tr><th scope="row">Baseline SHA</th><td class="hash" data-fact="baselineSha" data-scope="1">1111111111111111111111111111111111111111</td></tr>
-<tr><th scope="row">Tree fingerprint</th><td data-fact="treeFingerprint" data-scope="1">no snapshot recorded</td></tr>
-<tr><th scope="row">Surface</th><td>IDE</td></tr>
-<tr><th scope="row">Tests changed</th><td data-fact="testsChanged" data-scope="1">recorded at verify time: none</td></tr>
-<tr><th scope="row">Chain check</th><td>chain intact</td></tr>
-</tbody></table>
+<div class="kv compact">
+<span class="k">Report time (UTC)</span><span class="v mono">2026-01-01T00:00:20.000Z</span>
+<span class="k">Ledger chain</span><span class="v">intact</span>
+<span class="k">Ledger entries</span><span class="v">20</span>
+<span class="k">Ledger head hash</span><span class="v hash" data-fact="headHash" data-scope="root">2a517e010b77b7fe90427084fa9d5e22c9400780ad23761e2c60485b4cbc011e</span>
+<span class="k">Verification coverage</span><span class="v">verification coverage 6 of 7 tasks</span>
+<span class="k">Coverage note</span><span class="v">none</span>
+<span class="k">Unknown reasons</span><span class="v">NO_VERIFIER 1, CAPTURE_INCOMPLETE 1, SURFACE_UNSUPPORTED 1, no verdict yet 0</span>
+<span class="k">Claims</span><span class="v">7</span>
+</div>
+<section class="case v-PROVEN" id="case-1">
+<div class="case-head"><h2>Case file 1</h2><span class="stamp stamp-PROVEN" data-fact="verdict" data-scope="1">PROVEN</span></div>
+<div class="kv">
+<span class="k">Case number</span><span class="v" data-fact="caseNumber" data-scope="1">Case 1</span>
+<span class="k">Claim id</span><span class="v mono" data-fact="claimId" data-scope="1">c1</span>
+<span class="k">Spec path</span><span class="v mono" data-fact="specPath" data-scope="1">.kiro/specs/demo/tasks.md</span>
+<span class="k">Task id</span><span class="v mono">1</span>
+<span class="k">Task text</span><span class="v">Add the parser</span>
+<span class="k">Reason code</span><span class="v mono" data-fact="reasonCode" data-scope="1">none recorded</span>
+<span class="k">Evidence ids</span><span class="v mono" data-fact="evidenceId" data-scope="1">e-c1</span>
+<span class="k">Command</span><span class="v mono" data-fact="command" data-scope="1">node --test test/demo.test.mjs</span>
+<span class="k">Exit code</span><span class="v" data-fact="exitCode" data-scope="1">0</span>
+<span class="k">Duration (ms)</span><span class="v" data-fact="durationMs" data-scope="1">120</span>
+<span class="k">Baseline SHA</span><span class="v hash" data-fact="baselineSha" data-scope="1">1111111111111111111111111111111111111111</span>
+<span class="k">Tree fingerprint</span><span class="v" data-fact="treeFingerprint" data-scope="1">no snapshot recorded</span>
+<span class="k">Surface</span><span class="v">IDE</span>
+<span class="k">Tests changed</span><span class="v" data-fact="testsChanged" data-scope="1">recorded at verify time: none</span>
+<span class="k">Chain check</span><span class="v">chain intact</span>
+</div>
 <p class="muted">The test-change record does not change the Verdict.</p>
 <h3>Cause of verdict</h3>
 <p data-fact="reasonText" data-scope="1">Owner test exited 0.</p>
@@ -86,26 +107,25 @@ header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 <h3>Claim history</h3>
 <p>no earlier claims</p>
 </section>
-<section class="case" id="case-2">
-<h2>Case file 2</h2>
-<table><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
-<tr><th scope="row">Case number</th><td data-fact="caseNumber" data-scope="2">Case 2</td></tr>
-<tr><th scope="row">Claim id</th><td data-fact="claimId" data-scope="2">c2</td></tr>
-<tr><th scope="row">Spec path</th><td data-fact="specPath" data-scope="2">.kiro/specs/demo/tasks.md</td></tr>
-<tr><th scope="row">Task id</th><td>2</td></tr>
-<tr><th scope="row">Task text</th><td>Add the formatter</td></tr>
-<tr><th scope="row">Verdict</th><td><span class="stamp stamp-NOT_PROVEN" data-fact="verdict" data-scope="2">NOT_PROVEN</span></td></tr>
-<tr><th scope="row">Reason code</th><td data-fact="reasonCode" data-scope="2">none recorded</td></tr>
-<tr><th scope="row">Evidence ids</th><td data-fact="evidenceId" data-scope="2"></td></tr>
-<tr><th scope="row">Command</th><td data-fact="command" data-scope="2">no run recorded</td></tr>
-<tr><th scope="row">Exit code</th><td data-fact="exitCode" data-scope="2">no run recorded</td></tr>
-<tr><th scope="row">Duration (ms)</th><td data-fact="durationMs" data-scope="2">no run recorded</td></tr>
-<tr><th scope="row">Baseline SHA</th><td class="hash" data-fact="baselineSha" data-scope="2">1111111111111111111111111111111111111111</td></tr>
-<tr><th scope="row">Tree fingerprint</th><td data-fact="treeFingerprint" data-scope="2">no snapshot recorded</td></tr>
-<tr><th scope="row">Surface</th><td>IDE</td></tr>
-<tr><th scope="row">Tests changed</th><td data-fact="testsChanged" data-scope="2">no run recorded</td></tr>
-<tr><th scope="row">Chain check</th><td>chain intact</td></tr>
-</tbody></table>
+<section class="case v-NOT_PROVEN" id="case-2">
+<div class="case-head"><h2>Case file 2</h2><span class="stamp stamp-NOT_PROVEN" data-fact="verdict" data-scope="2">NOT_PROVEN</span></div>
+<div class="kv">
+<span class="k">Case number</span><span class="v" data-fact="caseNumber" data-scope="2">Case 2</span>
+<span class="k">Claim id</span><span class="v mono" data-fact="claimId" data-scope="2">c2</span>
+<span class="k">Spec path</span><span class="v mono" data-fact="specPath" data-scope="2">.kiro/specs/demo/tasks.md</span>
+<span class="k">Task id</span><span class="v mono">2</span>
+<span class="k">Task text</span><span class="v">Add the formatter</span>
+<span class="k">Reason code</span><span class="v mono" data-fact="reasonCode" data-scope="2">none recorded</span>
+<span class="k">Evidence ids</span><span class="v mono" data-fact="evidenceId" data-scope="2"></span>
+<span class="k">Command</span><span class="v mono" data-fact="command" data-scope="2">no run recorded</span>
+<span class="k">Exit code</span><span class="v" data-fact="exitCode" data-scope="2">no run recorded</span>
+<span class="k">Duration (ms)</span><span class="v" data-fact="durationMs" data-scope="2">no run recorded</span>
+<span class="k">Baseline SHA</span><span class="v hash" data-fact="baselineSha" data-scope="2">1111111111111111111111111111111111111111</span>
+<span class="k">Tree fingerprint</span><span class="v" data-fact="treeFingerprint" data-scope="2">no snapshot recorded</span>
+<span class="k">Surface</span><span class="v">IDE</span>
+<span class="k">Tests changed</span><span class="v" data-fact="testsChanged" data-scope="2">no run recorded</span>
+<span class="k">Chain check</span><span class="v">chain intact</span>
+</div>
 <p class="muted">The test-change record does not change the Verdict.</p>
 <h3>Cause of verdict</h3>
 <p data-fact="reasonText" data-scope="2">Capture was complete and no verifier result exists.</p>
@@ -117,26 +137,25 @@ header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 <h3>Claim history</h3>
 <p>no earlier claims</p>
 </section>
-<section class="case" id="case-3">
-<h2>Case file 3</h2>
-<table><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
-<tr><th scope="row">Case number</th><td data-fact="caseNumber" data-scope="3">Case 3</td></tr>
-<tr><th scope="row">Claim id</th><td data-fact="claimId" data-scope="3">c3</td></tr>
-<tr><th scope="row">Spec path</th><td data-fact="specPath" data-scope="3">.kiro/specs/demo/tasks.md</td></tr>
-<tr><th scope="row">Task id</th><td>3</td></tr>
-<tr><th scope="row">Task text</th><td>Add the exporter</td></tr>
-<tr><th scope="row">Verdict</th><td><span class="stamp stamp-CONTRADICTED" data-fact="verdict" data-scope="3">CONTRADICTED</span></td></tr>
-<tr><th scope="row">Reason code</th><td data-fact="reasonCode" data-scope="3">none recorded</td></tr>
-<tr><th scope="row">Evidence ids</th><td data-fact="evidenceId" data-scope="3">e-c3</td></tr>
-<tr><th scope="row">Command</th><td data-fact="command" data-scope="3">node --test test/demo.test.mjs</td></tr>
-<tr><th scope="row">Exit code</th><td data-fact="exitCode" data-scope="3">1</td></tr>
-<tr><th scope="row">Duration (ms)</th><td data-fact="durationMs" data-scope="3">127</td></tr>
-<tr><th scope="row">Baseline SHA</th><td class="hash" data-fact="baselineSha" data-scope="3">1111111111111111111111111111111111111111</td></tr>
-<tr><th scope="row">Tree fingerprint</th><td data-fact="treeFingerprint" data-scope="3">no snapshot recorded</td></tr>
-<tr><th scope="row">Surface</th><td>CLI</td></tr>
-<tr><th scope="row">Tests changed</th><td data-fact="testsChanged" data-scope="3">recorded at verify time: none</td></tr>
-<tr><th scope="row">Chain check</th><td>chain intact</td></tr>
-</tbody></table>
+<section class="case v-CONTRADICTED" id="case-3">
+<div class="case-head"><h2>Case file 3</h2><span class="stamp stamp-CONTRADICTED" data-fact="verdict" data-scope="3">CONTRADICTED</span></div>
+<div class="kv">
+<span class="k">Case number</span><span class="v" data-fact="caseNumber" data-scope="3">Case 3</span>
+<span class="k">Claim id</span><span class="v mono" data-fact="claimId" data-scope="3">c3</span>
+<span class="k">Spec path</span><span class="v mono" data-fact="specPath" data-scope="3">.kiro/specs/demo/tasks.md</span>
+<span class="k">Task id</span><span class="v mono">3</span>
+<span class="k">Task text</span><span class="v">Add the exporter</span>
+<span class="k">Reason code</span><span class="v mono" data-fact="reasonCode" data-scope="3">none recorded</span>
+<span class="k">Evidence ids</span><span class="v mono" data-fact="evidenceId" data-scope="3">e-c3</span>
+<span class="k">Command</span><span class="v mono" data-fact="command" data-scope="3">node --test test/demo.test.mjs</span>
+<span class="k">Exit code</span><span class="v" data-fact="exitCode" data-scope="3">1</span>
+<span class="k">Duration (ms)</span><span class="v" data-fact="durationMs" data-scope="3">127</span>
+<span class="k">Baseline SHA</span><span class="v hash" data-fact="baselineSha" data-scope="3">1111111111111111111111111111111111111111</span>
+<span class="k">Tree fingerprint</span><span class="v" data-fact="treeFingerprint" data-scope="3">no snapshot recorded</span>
+<span class="k">Surface</span><span class="v">CLI</span>
+<span class="k">Tests changed</span><span class="v" data-fact="testsChanged" data-scope="3">recorded at verify time: none</span>
+<span class="k">Chain check</span><span class="v">chain intact</span>
+</div>
 <p class="muted">The test-change record does not change the Verdict.</p>
 <h3>Cause of verdict</h3>
 <p data-fact="reasonText" data-scope="3">Owner test exited 1 after the task was ticked.</p>
@@ -149,26 +168,25 @@ header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 <h3>Claim history</h3>
 <p>no earlier claims</p>
 </section>
-<section class="case" id="case-4">
-<h2>Case file 4</h2>
-<table><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
-<tr><th scope="row">Case number</th><td data-fact="caseNumber" data-scope="4">Case 4</td></tr>
-<tr><th scope="row">Claim id</th><td data-fact="claimId" data-scope="4">c4</td></tr>
-<tr><th scope="row">Spec path</th><td data-fact="specPath" data-scope="4">.kiro/specs/demo/tasks.md</td></tr>
-<tr><th scope="row">Task id</th><td>4</td></tr>
-<tr><th scope="row">Task text</th><td>Add the logger</td></tr>
-<tr><th scope="row">Verdict</th><td><span class="stamp stamp-UNKNOWN" data-fact="verdict" data-scope="4">UNKNOWN</span></td></tr>
-<tr><th scope="row">Reason code</th><td data-fact="reasonCode" data-scope="4">NO_VERIFIER</td></tr>
-<tr><th scope="row">Evidence ids</th><td data-fact="evidenceId" data-scope="4"></td></tr>
-<tr><th scope="row">Command</th><td data-fact="command" data-scope="4">no run recorded</td></tr>
-<tr><th scope="row">Exit code</th><td data-fact="exitCode" data-scope="4">no run recorded</td></tr>
-<tr><th scope="row">Duration (ms)</th><td data-fact="durationMs" data-scope="4">no run recorded</td></tr>
-<tr><th scope="row">Baseline SHA</th><td class="hash" data-fact="baselineSha" data-scope="4">1111111111111111111111111111111111111111</td></tr>
-<tr><th scope="row">Tree fingerprint</th><td data-fact="treeFingerprint" data-scope="4">no snapshot recorded</td></tr>
-<tr><th scope="row">Surface</th><td>IDE</td></tr>
-<tr><th scope="row">Tests changed</th><td data-fact="testsChanged" data-scope="4">no run recorded</td></tr>
-<tr><th scope="row">Chain check</th><td>chain intact</td></tr>
-</tbody></table>
+<section class="case v-UNKNOWN" id="case-4">
+<div class="case-head"><h2>Case file 4</h2><span class="stamp stamp-UNKNOWN" data-fact="verdict" data-scope="4">UNKNOWN</span></div>
+<div class="kv">
+<span class="k">Case number</span><span class="v" data-fact="caseNumber" data-scope="4">Case 4</span>
+<span class="k">Claim id</span><span class="v mono" data-fact="claimId" data-scope="4">c4</span>
+<span class="k">Spec path</span><span class="v mono" data-fact="specPath" data-scope="4">.kiro/specs/demo/tasks.md</span>
+<span class="k">Task id</span><span class="v mono">4</span>
+<span class="k">Task text</span><span class="v">Add the logger</span>
+<span class="k">Reason code</span><span class="v mono" data-fact="reasonCode" data-scope="4">NO_VERIFIER</span>
+<span class="k">Evidence ids</span><span class="v mono" data-fact="evidenceId" data-scope="4"></span>
+<span class="k">Command</span><span class="v mono" data-fact="command" data-scope="4">no run recorded</span>
+<span class="k">Exit code</span><span class="v" data-fact="exitCode" data-scope="4">no run recorded</span>
+<span class="k">Duration (ms)</span><span class="v" data-fact="durationMs" data-scope="4">no run recorded</span>
+<span class="k">Baseline SHA</span><span class="v hash" data-fact="baselineSha" data-scope="4">1111111111111111111111111111111111111111</span>
+<span class="k">Tree fingerprint</span><span class="v" data-fact="treeFingerprint" data-scope="4">no snapshot recorded</span>
+<span class="k">Surface</span><span class="v">IDE</span>
+<span class="k">Tests changed</span><span class="v" data-fact="testsChanged" data-scope="4">no run recorded</span>
+<span class="k">Chain check</span><span class="v">chain intact</span>
+</div>
 <p class="muted">The test-change record does not change the Verdict.</p>
 <h3>Cause of verdict</h3>
 <p data-fact="reasonText" data-scope="4">No verifier is configured for this task.</p>
@@ -180,26 +198,25 @@ header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 <h3>Claim history</h3>
 <p>no earlier claims</p>
 </section>
-<section class="case" id="case-5">
-<h2>Case file 5</h2>
-<table><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
-<tr><th scope="row">Case number</th><td data-fact="caseNumber" data-scope="5">Case 5</td></tr>
-<tr><th scope="row">Claim id</th><td data-fact="claimId" data-scope="5">c5</td></tr>
-<tr><th scope="row">Spec path</th><td data-fact="specPath" data-scope="5">.kiro/specs/demo/tasks.md</td></tr>
-<tr><th scope="row">Task id</th><td>5</td></tr>
-<tr><th scope="row">Task text</th><td>Add the cache</td></tr>
-<tr><th scope="row">Verdict</th><td><span class="stamp stamp-UNKNOWN" data-fact="verdict" data-scope="5">UNKNOWN</span></td></tr>
-<tr><th scope="row">Reason code</th><td data-fact="reasonCode" data-scope="5">CAPTURE_INCOMPLETE</td></tr>
-<tr><th scope="row">Evidence ids</th><td data-fact="evidenceId" data-scope="5"></td></tr>
-<tr><th scope="row">Command</th><td data-fact="command" data-scope="5">no run recorded</td></tr>
-<tr><th scope="row">Exit code</th><td data-fact="exitCode" data-scope="5">no run recorded</td></tr>
-<tr><th scope="row">Duration (ms)</th><td data-fact="durationMs" data-scope="5">no run recorded</td></tr>
-<tr><th scope="row">Baseline SHA</th><td class="hash" data-fact="baselineSha" data-scope="5">1111111111111111111111111111111111111111</td></tr>
-<tr><th scope="row">Tree fingerprint</th><td data-fact="treeFingerprint" data-scope="5">no snapshot recorded</td></tr>
-<tr><th scope="row">Surface</th><td>IDE</td></tr>
-<tr><th scope="row">Tests changed</th><td data-fact="testsChanged" data-scope="5">no run recorded</td></tr>
-<tr><th scope="row">Chain check</th><td>chain intact</td></tr>
-</tbody></table>
+<section class="case v-UNKNOWN" id="case-5">
+<div class="case-head"><h2>Case file 5</h2><span class="stamp stamp-UNKNOWN" data-fact="verdict" data-scope="5">UNKNOWN</span></div>
+<div class="kv">
+<span class="k">Case number</span><span class="v" data-fact="caseNumber" data-scope="5">Case 5</span>
+<span class="k">Claim id</span><span class="v mono" data-fact="claimId" data-scope="5">c5</span>
+<span class="k">Spec path</span><span class="v mono" data-fact="specPath" data-scope="5">.kiro/specs/demo/tasks.md</span>
+<span class="k">Task id</span><span class="v mono">5</span>
+<span class="k">Task text</span><span class="v">Add the cache</span>
+<span class="k">Reason code</span><span class="v mono" data-fact="reasonCode" data-scope="5">CAPTURE_INCOMPLETE</span>
+<span class="k">Evidence ids</span><span class="v mono" data-fact="evidenceId" data-scope="5"></span>
+<span class="k">Command</span><span class="v mono" data-fact="command" data-scope="5">no run recorded</span>
+<span class="k">Exit code</span><span class="v" data-fact="exitCode" data-scope="5">no run recorded</span>
+<span class="k">Duration (ms)</span><span class="v" data-fact="durationMs" data-scope="5">no run recorded</span>
+<span class="k">Baseline SHA</span><span class="v hash" data-fact="baselineSha" data-scope="5">1111111111111111111111111111111111111111</span>
+<span class="k">Tree fingerprint</span><span class="v" data-fact="treeFingerprint" data-scope="5">no snapshot recorded</span>
+<span class="k">Surface</span><span class="v">IDE</span>
+<span class="k">Tests changed</span><span class="v" data-fact="testsChanged" data-scope="5">no run recorded</span>
+<span class="k">Chain check</span><span class="v">chain intact</span>
+</div>
 <p class="muted">The test-change record does not change the Verdict.</p>
 <h3>Cause of verdict</h3>
 <p data-fact="reasonText" data-scope="5">Capture for this window is incomplete.</p>
@@ -211,26 +228,25 @@ header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 <h3>Claim history</h3>
 <p>no earlier claims</p>
 </section>
-<section class="case" id="case-6">
-<h2>Case file 6</h2>
-<table><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
-<tr><th scope="row">Case number</th><td data-fact="caseNumber" data-scope="6">Case 6</td></tr>
-<tr><th scope="row">Claim id</th><td data-fact="claimId" data-scope="6">c6</td></tr>
-<tr><th scope="row">Spec path</th><td data-fact="specPath" data-scope="6">.kiro/specs/demo/tasks.md</td></tr>
-<tr><th scope="row">Task id</th><td>6</td></tr>
-<tr><th scope="row">Task text</th><td>Add the web view</td></tr>
-<tr><th scope="row">Verdict</th><td><span class="stamp stamp-UNKNOWN" data-fact="verdict" data-scope="6">UNKNOWN</span></td></tr>
-<tr><th scope="row">Reason code</th><td data-fact="reasonCode" data-scope="6">SURFACE_UNSUPPORTED</td></tr>
-<tr><th scope="row">Evidence ids</th><td data-fact="evidenceId" data-scope="6"></td></tr>
-<tr><th scope="row">Command</th><td data-fact="command" data-scope="6">no run recorded</td></tr>
-<tr><th scope="row">Exit code</th><td data-fact="exitCode" data-scope="6">no run recorded</td></tr>
-<tr><th scope="row">Duration (ms)</th><td data-fact="durationMs" data-scope="6">no run recorded</td></tr>
-<tr><th scope="row">Baseline SHA</th><td class="hash" data-fact="baselineSha" data-scope="6">1111111111111111111111111111111111111111</td></tr>
-<tr><th scope="row">Tree fingerprint</th><td data-fact="treeFingerprint" data-scope="6">no snapshot recorded</td></tr>
-<tr><th scope="row">Surface</th><td>Web</td></tr>
-<tr><th scope="row">Tests changed</th><td data-fact="testsChanged" data-scope="6">no run recorded</td></tr>
-<tr><th scope="row">Chain check</th><td>chain intact</td></tr>
-</tbody></table>
+<section class="case v-UNKNOWN" id="case-6">
+<div class="case-head"><h2>Case file 6</h2><span class="stamp stamp-UNKNOWN" data-fact="verdict" data-scope="6">UNKNOWN</span></div>
+<div class="kv">
+<span class="k">Case number</span><span class="v" data-fact="caseNumber" data-scope="6">Case 6</span>
+<span class="k">Claim id</span><span class="v mono" data-fact="claimId" data-scope="6">c6</span>
+<span class="k">Spec path</span><span class="v mono" data-fact="specPath" data-scope="6">.kiro/specs/demo/tasks.md</span>
+<span class="k">Task id</span><span class="v mono">6</span>
+<span class="k">Task text</span><span class="v">Add the web view</span>
+<span class="k">Reason code</span><span class="v mono" data-fact="reasonCode" data-scope="6">SURFACE_UNSUPPORTED</span>
+<span class="k">Evidence ids</span><span class="v mono" data-fact="evidenceId" data-scope="6"></span>
+<span class="k">Command</span><span class="v mono" data-fact="command" data-scope="6">no run recorded</span>
+<span class="k">Exit code</span><span class="v" data-fact="exitCode" data-scope="6">no run recorded</span>
+<span class="k">Duration (ms)</span><span class="v" data-fact="durationMs" data-scope="6">no run recorded</span>
+<span class="k">Baseline SHA</span><span class="v hash" data-fact="baselineSha" data-scope="6">1111111111111111111111111111111111111111</span>
+<span class="k">Tree fingerprint</span><span class="v" data-fact="treeFingerprint" data-scope="6">no snapshot recorded</span>
+<span class="k">Surface</span><span class="v">Web</span>
+<span class="k">Tests changed</span><span class="v" data-fact="testsChanged" data-scope="6">no run recorded</span>
+<span class="k">Chain check</span><span class="v">chain intact</span>
+</div>
 <p class="muted">The test-change record does not change the Verdict.</p>
 <h3>Cause of verdict</h3>
 <p data-fact="reasonText" data-scope="6">This surface is not supported.</p>
@@ -242,26 +258,25 @@ header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 <h3>Claim history</h3>
 <p>no earlier claims</p>
 </section>
-<section class="case" id="case-7">
-<h2>Case file 7</h2>
-<table><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
-<tr><th scope="row">Case number</th><td data-fact="caseNumber" data-scope="7">Case 7</td></tr>
-<tr><th scope="row">Claim id</th><td data-fact="claimId" data-scope="7">c7b</td></tr>
-<tr><th scope="row">Spec path</th><td data-fact="specPath" data-scope="7">.kiro/specs/demo/tasks.md</td></tr>
-<tr><th scope="row">Task id</th><td>7</td></tr>
-<tr><th scope="row">Task text</th><td>Add the scheduler</td></tr>
-<tr><th scope="row">Verdict</th><td><span class="stamp stamp-PROVEN" data-fact="verdict" data-scope="7">PROVEN</span></td></tr>
-<tr><th scope="row">Reason code</th><td data-fact="reasonCode" data-scope="7">none recorded</td></tr>
-<tr><th scope="row">Evidence ids</th><td data-fact="evidenceId" data-scope="7">e-c7b</td></tr>
-<tr><th scope="row">Command</th><td data-fact="command" data-scope="7">node --test test/demo.test.mjs</td></tr>
-<tr><th scope="row">Exit code</th><td data-fact="exitCode" data-scope="7">0</td></tr>
-<tr><th scope="row">Duration (ms)</th><td data-fact="durationMs" data-scope="7">120</td></tr>
-<tr><th scope="row">Baseline SHA</th><td class="hash" data-fact="baselineSha" data-scope="7">1111111111111111111111111111111111111111</td></tr>
-<tr><th scope="row">Tree fingerprint</th><td data-fact="treeFingerprint" data-scope="7">no snapshot recorded</td></tr>
-<tr><th scope="row">Surface</th><td>IDE</td></tr>
-<tr><th scope="row">Tests changed</th><td data-fact="testsChanged" data-scope="7">recorded at verify time: none</td></tr>
-<tr><th scope="row">Chain check</th><td>chain intact</td></tr>
-</tbody></table>
+<section class="case v-PROVEN" id="case-7">
+<div class="case-head"><h2>Case file 7</h2><span class="stamp stamp-PROVEN" data-fact="verdict" data-scope="7">PROVEN</span></div>
+<div class="kv">
+<span class="k">Case number</span><span class="v" data-fact="caseNumber" data-scope="7">Case 7</span>
+<span class="k">Claim id</span><span class="v mono" data-fact="claimId" data-scope="7">c7b</span>
+<span class="k">Spec path</span><span class="v mono" data-fact="specPath" data-scope="7">.kiro/specs/demo/tasks.md</span>
+<span class="k">Task id</span><span class="v mono">7</span>
+<span class="k">Task text</span><span class="v">Add the scheduler</span>
+<span class="k">Reason code</span><span class="v mono" data-fact="reasonCode" data-scope="7">none recorded</span>
+<span class="k">Evidence ids</span><span class="v mono" data-fact="evidenceId" data-scope="7">e-c7b</span>
+<span class="k">Command</span><span class="v mono" data-fact="command" data-scope="7">node --test test/demo.test.mjs</span>
+<span class="k">Exit code</span><span class="v" data-fact="exitCode" data-scope="7">0</span>
+<span class="k">Duration (ms)</span><span class="v" data-fact="durationMs" data-scope="7">120</span>
+<span class="k">Baseline SHA</span><span class="v hash" data-fact="baselineSha" data-scope="7">1111111111111111111111111111111111111111</span>
+<span class="k">Tree fingerprint</span><span class="v" data-fact="treeFingerprint" data-scope="7">no snapshot recorded</span>
+<span class="k">Surface</span><span class="v">IDE</span>
+<span class="k">Tests changed</span><span class="v" data-fact="testsChanged" data-scope="7">recorded at verify time: none</span>
+<span class="k">Chain check</span><span class="v">chain intact</span>
+</div>
 <p class="muted">The test-change record does not change the Verdict.</p>
 <h3>Cause of verdict</h3>
 <p data-fact="reasonText" data-scope="7">Owner test exited 0.</p>

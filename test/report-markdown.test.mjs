@@ -49,7 +49,7 @@ const render = (rows, gaps = null) => renderMarkdown(buildModel(mk(rows), null, 
 
 test("heading order and the first line", () => {
   const md = render(FIXTURE);
-  assert.match(md.split("\n")[0], /^# .*verification coverage \d+ of 4 tasks$/);
+  assert.match(md.split("\n")[0], /^# Not verified: \d+ of 4 claims are open items\. Verification coverage \d+ of 4 tasks\.$/);
   const heads = md.split("\n").filter((l) => /^#{2,3} /.test(l)).map((l) => l.replace(/^#+ /, ""));
   const expected = [
     "Summary",

@@ -1,4 +1,4 @@
-# What could not be verified: verification coverage 6 of 7 tasks
+# Not verified: 5 of 7 claims are open items. Verification coverage 6 of 7 tasks.
 
 ## Summary
 
