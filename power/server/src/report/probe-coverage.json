@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "surfaces": {
+    "IDE": { "task hook": "Captured", "tool hook": "Captured", "git": "Captured", "sub-agent hooks": "Captured", "sourceFile": "docs/probes/README.md" },
+    "CLI": { "task hook": "Unknown", "tool hook": "Captured", "git": "Captured", "sub-agent hooks": "Captured", "sourceFile": "docs/probes/README.md" },
+    "sub-agent": { "task hook": "Captured", "tool hook": "Captured", "git": "Captured", "sub-agent hooks": "Captured", "sourceFile": "docs/probes/README.md" },
+    "Web": {},
+    "Crew": {}
+  }
+}

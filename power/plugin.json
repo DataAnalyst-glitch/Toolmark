@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "toolmark",
+  "version": "1.0.0",
+  "description": "Owner-side evidence for Kiro specs: Toolmark checks every ticked task with your own test and reports PROVEN, NOT_PROVEN, CONTRADICTED or UNKNOWN.",
+  "author": {
+    "name": "Toolmark"
+  },
+  "keywords": ["toolmark", "evidence", "verification", "spec", "tasks", "verdict", "hooks", "audit"]
+}
