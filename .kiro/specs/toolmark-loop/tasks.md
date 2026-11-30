@@ -155,7 +155,7 @@ PRECONDITIONS (Owner actions, not tasks): probe P10 is recorded in `docs/probes/
   - Check: `node --test test/loop-hooks.test.mjs`
   - _Requirements: 4.1, 6.1_
 
-- [ ] 9. Checkpoint
+- [x] 9. Checkpoint
   - Smoke test in `test/loop-smoke.test.mjs`: `package.json` has no `dependencies` and the same `devDependencies` as before this spec; no `--yes` or `--force` and no environment variable that skips Approval under `src/`; the import-graph walk from `src/guard.mjs`, `src/gate.mjs` and `src/mcp.mjs` reaches no `append.mjs`, `run.mjs`, `tree.mjs` or `node:child_process`; `src/mcp.mjs`, `src/guard.mjs`, `src/gate.mjs` write no file (no `writeFile`, `appendFile`, `mkdir`, `rm`, `rename` calls); every leaf task in this `tasks.md` names a test file that exists; hook, agent, Power and fixture files have no `.env*` name
   - Owner runs `npm test` in the terminal (all tests green), then `node src/cli.mjs verify` and `report`
   - Manual evidence still open (Owner): M1 P10 and P11 notes, M2 one recorded closed-loop run (Gate block with `[~]`, MCP read, fix, `verify` PROVEN, next task starts) in `docs/kiro-journal.md` plus the `mcpSandboxing` result, M3 reviewer agent run, M4 Power import and adoption time, M5 schema check
