@@ -1,3 +1,4 @@
 docs/demo/** text eol=lf
 test/fixtures/** text eol=lf
 power/** text eol=lf
+*.png binary
