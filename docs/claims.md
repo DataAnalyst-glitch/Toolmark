@@ -1,0 +1,12 @@
+# Claims table (P8)
+
+Every number in the README and the write-up, with where it comes from. Checked by hand on Dec 1, 2026; an automated check is a roadmap item.
+
+| Claim | Value | Evidence | Check |
+|---|---|---|---|
+| Self-audit line | PROVEN=65, UNKNOWN=6, CONTRADICTED=0 | owner `verify` output, Dec 1 (`docs/self-audit.md`) | manual: rerun `node src/cli.mjs verify` |
+| Tests | 461 passing | owner `node --test` run, Dec 1; CI run on 2e0243e | CI badge |
+| Spec tasks | 44 (19 + 16 + 9) | `.kiro/specs/*/tasks.md` | count top-level tasks |
+| Core tasks that needed a fix after the tick | 10 of 19 | `docs/self-audit.md` Number C | each row links a commit |
+| PBT-found defects | 2 (`-0` payload, CR in HTML) | `docs/friction-log.md` 10, `docs/ai-strategy-log.md` | manual |
+| Probe cells | 9 cells plus P10 and P11 | `docs/probes/` | list the files |
