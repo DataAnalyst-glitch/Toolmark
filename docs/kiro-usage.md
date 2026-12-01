@@ -1,0 +1,25 @@
+# How Kiro was used
+
+| Feature | Role in Toolmark | Status | Observed result | Without Kiro |
+|---|---|---|---|---|
+| Spec mode (IDE) | 3 specs: toolmark-core (19 tasks), toolmark-report (16), toolmark-loop (9); each task has its own `Check:` test file | Done | 44 tasks run with Start task; requirements and design reviewed before tasks ([AI log](ai-strategy-log.md)) | The tick would be a checkbox with no structure to verify against |
+| Hooks | `PostToolUse` on `task_update`, `PostTaskExec`, `UserPromptSubmit`, `Stop` record claims; `PreToolUse` guard; `PreTaskExec` gate | Done | Probes cells 1 to 9, P10, P11 ([probes](probes/README.md)) | A tick could only be seen later from a `tasks.md` diff; tick-time evidence would be lost |
+| Steering | always: project memory, evidence policy, credits guard; manual: preflight; fileMatch: report wording | Done | `report-wording` appears in the Agent Steering panel | Wording rules would have to be repeated in every prompt |
+| Custom agent | `toolmark-reviewer`: read tools only, write and shell denied | Done | Loaded and run: see [journal](kiro-journal.md) (M3) | — |
+| MCP | read-only server: `toolmark_report`, `toolmark_verdicts` (redacted evidence for a CONTRADICTED claim) | Done | Tested over stdio in CI and the assistant sandbox | A blocked agent could not read why it was blocked |
+| Powers | `power/`: plugin.json, mcp.json, setup skill, self-contained server copy | Done | Import timing in the [journal](kiro-journal.md) (M4) | — |
+| Property-based tests | fast-check properties across all three specs | Done | Found real defects: `-0` in a payload (core), a CR leaking into HTML (report) | — |
+| CLI | probes P1 to P10 run on Kiro CLI V3 too | Done | Same tool names and keys as the IDE (P10) | — |
+| Kiro Web | planning assistant: reviewed each task with sandbox tests, sent docs pull requests | Used | Wrote no product code ([authorship](authorship.md)); hooks not probed | — |
+| Crew | not tried | Not tested | Crew hooks docs say task events do not fire there | — |
+
+## Specs vs vibe
+Spec tasks: 44, each verified by its own test. In toolmark-core, 10 of 19 ticked tasks still needed a fix found in review ([self-audit](self-audit.md), Number C). Vibe (Default chat) was used for about 15 small fixes outside `tasks.md`, each committed separately, and once by mistake for a whole task.
+
+## Kiro surprised us
+- Ticks are written by `task_update`; no `PostFileSave` fires for `tasks.md` (cell 6).
+- Exit code 0 can hide a blocked action under the sandbox (cells 2 and 5).
+- A hook file written outside the IDE stays "(disabled)" until the window is reloaded.
+- `PreToolUse` stdout at exit 0 showed no effect on the agent (P9); exit 2 does block, on IDE and CLI, for sub-agents too (P10).
+- A probe hook that matched its own text blocked Kiro from fixing it (P10).
+- The agent's own status report was wrong twice in one day (task ticks, commit state): the repository state is read from git.
