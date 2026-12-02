@@ -4,7 +4,9 @@
 
 **Every Kiro tick, backed by your own test.**
 
-Toolmark checks every ticked Kiro task with your own test. An agent's "done" is a claim, not evidence.
+Toolmark checks every ticked Kiro task with your own test. A tick says done. Your test says proven.
+
+**Video (2:55):** https://youtu.be/GIMPoXVlsr8
 
 **Judges, 60 seconds:** open the [demo report](https://dataanalyst-glitch.github.io/Toolmark/demo/report.html) (one static file, recorded fixture), or run `npm run demo` on a clean clone (no install, no network). Built with Toolmark watching its own build: `Open items before merge: 6  PROVEN=65 NOT_PROVEN=0 CONTRADICTED=0 UNKNOWN=6` ([how these numbers were counted](docs/self-audit.md)).
 
