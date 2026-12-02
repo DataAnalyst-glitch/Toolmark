@@ -32,9 +32,10 @@ th,td{border:1px solid #b9bcc1;padding:4px 8px;text-align:left;vertical-align:to
 .stamp-CONTRADICTED{border-style:double}
 .stamp-UNKNOWN{border-style:dotted}
 svg line.string{stroke:#ff8a80}
-.board{overflow-x:auto}
+.board{overflow-x:auto;padding:8px;border:4px solid #b9bcc1;background-color:#4d3822;background-image:repeating-radial-gradient(circle at 18% 27%,#42301d 0,#42301d 2px,#4d3822 2px,#4d3822 9px),repeating-radial-gradient(circle at 73% 61%,#503b26 0,#503b26 1px,#4d3822 1px,#4d3822 6px)}
+.board svg{max-width:100%;height:auto}
 header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-@media print{th,td{border-color:#111111}.stamp{border-color:#111111}}
+@media print{th,td{border-color:#111111}.stamp{border-color:#111111}.case-head h2{background-color:#ffffff;color:#111111;border:1px solid #111111}}
 .kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:8px 0}
 .kv .k{color:#b9bcc1}
 .kv .v{overflow-wrap:anywhere}
@@ -54,12 +55,12 @@ header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .case.v-CONTRADICTED{border-left-color:#ff8a80}
 .case.v-UNKNOWN{border-left-color:#b9bcc1}
 .case-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:8px}
-.case-head h2{margin:0}
+.case-head h2{margin:0;padding:2px 16px;background-color:#d8c38a;color:#101214;border-radius:12px 12px 0 0;border-bottom:3px solid #e0a030}
 .case-head .stamp{font-size:20px;padding:4px 16px;transform:rotate(-2deg)}
 </style>
 </head>
 <body>
-<header><svg role="img" width="160" height="60" viewBox="0 0 160 60"><title>Fog over a moon</title><desc>Decorative header picture: fog and a moon.</desc><circle cx="122" cy="22" r="14" fill="#e8e6e1"/><ellipse cx="62" cy="44" rx="56" ry="8" fill="#b9bcc1"/><ellipse cx="92" cy="52" rx="60" ry="6" fill="#b9bcc1"/></svg><p class="theme">Every tick leaves a mark.</p></header>
+<header><svg role="img" width="120" height="60" viewBox="0 0 120 60"><title>Evidence tag with a fingerprint</title><desc>Decorative header picture: an evidence tag with a fingerprint.</desc><path d="M17 28 C6 20 8 6 24 4 L24 7 C13 9 13 20 22 27 Z" fill="#b9bcc1"/><path d="M4 30 L20 8 H106 Q114 8 114 16 V44 Q114 52 106 52 H20 Z" fill="#e0a030"/><circle cx="20" cy="30" r="4" fill="#1b1d20"/><ellipse cx="70" cy="30" rx="20" ry="19" fill="#1b1d20"/><ellipse cx="70.6" cy="30.4" rx="17" ry="16" fill="#e0a030"/><ellipse cx="71.2" cy="30.8" rx="14" ry="13" fill="#1b1d20"/><ellipse cx="71.8" cy="31.2" rx="11" ry="10" fill="#e0a030"/><ellipse cx="72.4" cy="31.6" rx="8" ry="7" fill="#1b1d20"/><ellipse cx="73" cy="32" rx="5" ry="4" fill="#e0a030"/><ellipse cx="73.6" cy="32.4" rx="2.5" ry="2" fill="#1b1d20"/></svg><p class="theme">Every tick leaves a mark.</p></header>
 <div class="tape">Evidence: handle with care</div>
 <main>
 <h1>Not verified: 5 of 7 claims are open items. Verification coverage 6 of 7 tasks.</h1>
@@ -308,90 +309,90 @@ header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 </section>
 <h2>Evidence board</h2>
 <div class="board">
-<svg role="img" width="3960" height="940" viewBox="0 0 3960 940">
+<svg role="img" width="1012" height="940" viewBox="0 0 1012 940">
 <title>Evidence board</title>
 <desc>Evidence board with 19 items and 12 lines</desc>
-<line class="string" x1="150" y1="52" x2="240" y2="52" stroke="#ff8a80" stroke-width="2"/>
-<text x="195" y="46" text-anchor="middle" fill="#e8e6e1">test run (seq 1 to 2)</text>
-<line class="string" x1="360" y1="52" x2="450" y2="52" stroke="#ff8a80" stroke-width="2"/>
-<text x="405" y="46" text-anchor="middle" fill="#e8e6e1">verdict PROVEN (seq 2 to 3)</text>
-<line class="string" x1="780" y1="162" x2="870" y2="162" stroke="#ff8a80" stroke-width="2"/>
-<text x="825" y="156" text-anchor="middle" fill="#e8e6e1">verdict NOT_PROVEN (seq 4 to 5)</text>
-<line class="string" x1="1200" y1="272" x2="1290" y2="272" stroke="#ff8a80" stroke-width="2"/>
-<text x="1245" y="266" text-anchor="middle" fill="#e8e6e1">test run (seq 6 to 7)</text>
-<line class="string" x1="1410" y1="272" x2="1500" y2="272" stroke="#ff8a80" stroke-width="2"/>
-<text x="1455" y="266" text-anchor="middle" fill="#e8e6e1">verdict CONTRADICTED (seq 7 to 8)</text>
-<line class="string" x1="1830" y1="382" x2="1920" y2="382" stroke="#ff8a80" stroke-width="2"/>
-<text x="1875" y="376" text-anchor="middle" fill="#e8e6e1">verdict UNKNOWN (seq 9 to 10)</text>
-<line class="string" x1="2250" y1="492" x2="2340" y2="492" stroke="#ff8a80" stroke-width="2"/>
-<text x="2295" y="486" text-anchor="middle" fill="#e8e6e1">verdict UNKNOWN (seq 11 to 12)</text>
-<line class="string" x1="2670" y1="602" x2="2760" y2="602" stroke="#ff8a80" stroke-width="2"/>
-<text x="2715" y="596" text-anchor="middle" fill="#e8e6e1">verdict UNKNOWN (seq 13 to 14)</text>
-<line class="string" x1="3090" y1="712" x2="3180" y2="712" stroke="#ff8a80" stroke-width="2"/>
-<text x="3135" y="706" text-anchor="middle" fill="#e8e6e1">verdict CONTRADICTED (seq 15 to 17)</text>
-<line class="string" x1="3300" y1="712" x2="3390" y2="822" stroke="#ff8a80" stroke-width="2"/>
-<text x="3345" y="761" text-anchor="middle" fill="#e8e6e1">fix (seq 17 to 18)</text>
-<line class="string" x1="3510" y1="822" x2="3600" y2="822" stroke="#ff8a80" stroke-width="2"/>
-<text x="3555" y="816" text-anchor="middle" fill="#e8e6e1">test run (seq 18 to 19)</text>
-<line class="string" x1="3720" y1="822" x2="3810" y2="822" stroke="#ff8a80" stroke-width="2"/>
-<text x="3765" y="816" text-anchor="middle" fill="#e8e6e1">verdict PROVEN (seq 19 to 20)</text>
 <rect x="30" y="30" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
 <text x="38" y="48" fill="#e8e6e1">seq 1</text>
 <text x="38" y="66" fill="#e8e6e1">claim</text>
-<rect x="240" y="30" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
-<text x="248" y="48" fill="#e8e6e1">seq 2</text>
-<text x="248" y="66" fill="#e8e6e1">finding</text>
-<rect x="450" y="30" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
-<text x="458" y="48" fill="#e8e6e1">seq 3</text>
-<text x="458" y="66" fill="#e8e6e1">verdict</text>
-<rect x="660" y="140" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
-<text x="668" y="158" fill="#e8e6e1">seq 4</text>
-<text x="668" y="176" fill="#e8e6e1">claim</text>
-<rect x="870" y="140" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
-<text x="878" y="158" fill="#e8e6e1">seq 5</text>
-<text x="878" y="176" fill="#e8e6e1">verdict</text>
-<rect x="1080" y="250" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
-<text x="1088" y="268" fill="#e8e6e1">seq 6</text>
-<text x="1088" y="286" fill="#e8e6e1">claim</text>
-<rect x="1290" y="250" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
-<text x="1298" y="268" fill="#e8e6e1">seq 7</text>
-<text x="1298" y="286" fill="#e8e6e1">finding</text>
-<rect x="1500" y="250" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
-<text x="1508" y="268" fill="#e8e6e1">seq 8</text>
-<text x="1508" y="286" fill="#e8e6e1">verdict</text>
-<rect x="1710" y="360" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
-<text x="1718" y="378" fill="#e8e6e1">seq 9</text>
-<text x="1718" y="396" fill="#e8e6e1">claim</text>
-<rect x="1920" y="360" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
-<text x="1928" y="378" fill="#e8e6e1">seq 10</text>
-<text x="1928" y="396" fill="#e8e6e1">verdict</text>
-<rect x="2130" y="470" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
-<text x="2138" y="488" fill="#e8e6e1">seq 11</text>
-<text x="2138" y="506" fill="#e8e6e1">claim</text>
-<rect x="2340" y="470" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
-<text x="2348" y="488" fill="#e8e6e1">seq 12</text>
-<text x="2348" y="506" fill="#e8e6e1">verdict</text>
-<rect x="2550" y="580" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
-<text x="2558" y="598" fill="#e8e6e1">seq 13</text>
-<text x="2558" y="616" fill="#e8e6e1">claim</text>
-<rect x="2760" y="580" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
-<text x="2768" y="598" fill="#e8e6e1">seq 14</text>
-<text x="2768" y="616" fill="#e8e6e1">verdict</text>
-<rect x="2970" y="690" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
-<text x="2978" y="708" fill="#e8e6e1">seq 15</text>
-<text x="2978" y="726" fill="#e8e6e1">claim</text>
-<rect x="3180" y="690" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
-<text x="3188" y="708" fill="#e8e6e1">seq 17</text>
-<text x="3188" y="726" fill="#e8e6e1">verdict</text>
-<rect x="3390" y="800" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
-<text x="3398" y="818" fill="#e8e6e1">seq 18</text>
-<text x="3398" y="836" fill="#e8e6e1">claim</text>
-<rect x="3600" y="800" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
-<text x="3608" y="818" fill="#e8e6e1">seq 19</text>
-<text x="3608" y="836" fill="#e8e6e1">finding</text>
-<rect x="3810" y="800" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
-<text x="3818" y="818" fill="#e8e6e1">seq 20</text>
-<text x="3818" y="836" fill="#e8e6e1">verdict</text>
+<rect x="454" y="30" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="462" y="48" fill="#e8e6e1">seq 2</text>
+<text x="462" y="66" fill="#e8e6e1">finding</text>
+<rect x="862" y="30" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="870" y="48" fill="#e8e6e1">seq 3</text>
+<text x="870" y="66" fill="#e8e6e1">verdict</text>
+<rect x="30" y="140" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="38" y="158" fill="#e8e6e1">seq 4</text>
+<text x="38" y="176" fill="#e8e6e1">claim</text>
+<rect x="454" y="140" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="462" y="158" fill="#e8e6e1">seq 5</text>
+<text x="462" y="176" fill="#e8e6e1">verdict</text>
+<rect x="30" y="250" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="38" y="268" fill="#e8e6e1">seq 6</text>
+<text x="38" y="286" fill="#e8e6e1">claim</text>
+<rect x="454" y="250" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="462" y="268" fill="#e8e6e1">seq 7</text>
+<text x="462" y="286" fill="#e8e6e1">finding</text>
+<rect x="862" y="250" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="870" y="268" fill="#e8e6e1">seq 8</text>
+<text x="870" y="286" fill="#e8e6e1">verdict</text>
+<rect x="30" y="360" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="38" y="378" fill="#e8e6e1">seq 9</text>
+<text x="38" y="396" fill="#e8e6e1">claim</text>
+<rect x="454" y="360" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="462" y="378" fill="#e8e6e1">seq 10</text>
+<text x="462" y="396" fill="#e8e6e1">verdict</text>
+<rect x="30" y="470" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="38" y="488" fill="#e8e6e1">seq 11</text>
+<text x="38" y="506" fill="#e8e6e1">claim</text>
+<rect x="454" y="470" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="462" y="488" fill="#e8e6e1">seq 12</text>
+<text x="462" y="506" fill="#e8e6e1">verdict</text>
+<rect x="30" y="580" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="38" y="598" fill="#e8e6e1">seq 13</text>
+<text x="38" y="616" fill="#e8e6e1">claim</text>
+<rect x="454" y="580" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="462" y="598" fill="#e8e6e1">seq 14</text>
+<text x="462" y="616" fill="#e8e6e1">verdict</text>
+<rect x="30" y="690" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="38" y="708" fill="#e8e6e1">seq 15</text>
+<text x="38" y="726" fill="#e8e6e1">claim</text>
+<rect x="454" y="690" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="462" y="708" fill="#e8e6e1">seq 17</text>
+<text x="462" y="726" fill="#e8e6e1">verdict</text>
+<rect x="30" y="800" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="38" y="818" fill="#e8e6e1">seq 18</text>
+<text x="38" y="836" fill="#e8e6e1">claim</text>
+<rect x="454" y="800" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="462" y="818" fill="#e8e6e1">seq 19</text>
+<text x="462" y="836" fill="#e8e6e1">finding</text>
+<rect x="862" y="800" width="120" height="44" fill="#25282c" stroke="#e0a030" stroke-width="2"/>
+<text x="870" y="818" fill="#e8e6e1">seq 20</text>
+<text x="870" y="836" fill="#e8e6e1">verdict</text>
+<line class="string" x1="150" y1="52" x2="454" y2="52" stroke="#ff8a80" stroke-width="2"/>
+<line class="string" x1="574" y1="52" x2="862" y2="52" stroke="#ff8a80" stroke-width="2"/>
+<line class="string" x1="150" y1="162" x2="454" y2="162" stroke="#ff8a80" stroke-width="2"/>
+<line class="string" x1="150" y1="272" x2="454" y2="272" stroke="#ff8a80" stroke-width="2"/>
+<line class="string" x1="574" y1="272" x2="862" y2="272" stroke="#ff8a80" stroke-width="2"/>
+<line class="string" x1="150" y1="382" x2="454" y2="382" stroke="#ff8a80" stroke-width="2"/>
+<line class="string" x1="150" y1="492" x2="454" y2="492" stroke="#ff8a80" stroke-width="2"/>
+<line class="string" x1="150" y1="602" x2="454" y2="602" stroke="#ff8a80" stroke-width="2"/>
+<line class="string" x1="150" y1="712" x2="454" y2="712" stroke="#ff8a80" stroke-width="2"/>
+<line class="string" x1="514" y1="734" x2="90" y2="800" stroke="#ff8a80" stroke-width="2"/>
+<line class="string" x1="150" y1="822" x2="454" y2="822" stroke="#ff8a80" stroke-width="2"/>
+<line class="string" x1="574" y1="822" x2="862" y2="822" stroke="#ff8a80" stroke-width="2"/>
+<text x="302" y="46" text-anchor="middle" fill="#e8e6e1" stroke="#1b1d20" stroke-width="4" paint-order="stroke">test run (seq 1 to 2)</text>
+<text x="718" y="46" text-anchor="middle" fill="#e8e6e1" stroke="#1b1d20" stroke-width="4" paint-order="stroke">verdict PROVEN (seq 2 to 3)</text>
+<text x="302" y="156" text-anchor="middle" fill="#e8e6e1" stroke="#1b1d20" stroke-width="4" paint-order="stroke">verdict NOT_PROVEN (seq 4 to 5)</text>
+<text x="302" y="266" text-anchor="middle" fill="#e8e6e1" stroke="#1b1d20" stroke-width="4" paint-order="stroke">test run (seq 6 to 7)</text>
+<text x="718" y="266" text-anchor="middle" fill="#e8e6e1" stroke="#1b1d20" stroke-width="4" paint-order="stroke">verdict CONTRADICTED (seq 7 to 8)</text>
+<text x="302" y="376" text-anchor="middle" fill="#e8e6e1" stroke="#1b1d20" stroke-width="4" paint-order="stroke">verdict UNKNOWN (seq 9 to 10)</text>
+<text x="302" y="486" text-anchor="middle" fill="#e8e6e1" stroke="#1b1d20" stroke-width="4" paint-order="stroke">verdict UNKNOWN (seq 11 to 12)</text>
+<text x="302" y="596" text-anchor="middle" fill="#e8e6e1" stroke="#1b1d20" stroke-width="4" paint-order="stroke">verdict UNKNOWN (seq 13 to 14)</text>
+<text x="302" y="706" text-anchor="middle" fill="#e8e6e1" stroke="#1b1d20" stroke-width="4" paint-order="stroke">verdict CONTRADICTED (seq 15 to 17)</text>
+<text x="302" y="761" text-anchor="middle" fill="#e8e6e1" stroke="#1b1d20" stroke-width="4" paint-order="stroke">fix (seq 17 to 18)</text>
+<text x="302" y="816" text-anchor="middle" fill="#e8e6e1" stroke="#1b1d20" stroke-width="4" paint-order="stroke">test run (seq 18 to 19)</text>
+<text x="718" y="816" text-anchor="middle" fill="#e8e6e1" stroke="#1b1d20" stroke-width="4" paint-order="stroke">verdict PROVEN (seq 19 to 20)</text>
 </svg>
 </div>
 <h3>Board table</h3>

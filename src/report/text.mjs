@@ -173,8 +173,8 @@ export const T = Object.freeze({
   // HTML report
   htmlTitle: "Toolmark case file report",
   htmlLang: "en",
-  svgTitle: "Fog over a moon",
-  svgDesc: "Decorative header picture: fog and a moon.",
+  svgTitle: "Evidence tag with a fingerprint",
+  svgDesc: "Decorative header picture: an evidence tag with a fingerprint.",
   tapeText: "Evidence: handle with care",
   coverageBarLabel: (n, m) => `${n} of ${m} tasks`,
   boardLeftOut: (k) => `${k} items left out of the picture; all items are in the table below`,

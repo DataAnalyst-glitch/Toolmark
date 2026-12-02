@@ -36,9 +36,10 @@ const EXTRA_CSS = [
   `.stamp-CONTRADICTED{border-style:double}`,
   `.stamp-UNKNOWN{border-style:dotted}`,
   `svg line.string{stroke:${P.red}}`,
-  `.board{overflow-x:auto}`,
+  `.board{overflow-x:auto;padding:8px;border:4px solid ${P.muted};background-color:${P.corkBase};background-image:repeating-radial-gradient(circle at 18% 27%,${P.corkDark} 0,${P.corkDark} 2px,${P.corkBase} 2px,${P.corkBase} 9px),repeating-radial-gradient(circle at 73% 61%,${P.corkLight} 0,${P.corkLight} 1px,${P.corkBase} 1px,${P.corkBase} 6px)}`,
+  `.board svg{max-width:100%;height:auto}`,
   `header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}`,
-  `@media print{th,td{border-color:${P.printBorder}}.stamp{border-color:${P.printBorder}}}`,
+  `@media print{th,td{border-color:${P.printBorder}}.stamp{border-color:${P.printBorder}}.case-head h2{background-color:${P.printBg};color:${P.printText};border:1px solid ${P.printBorder}}}`,
   `.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:8px 0}`,
   `.kv .k{color:${P.muted}}`,
   `.kv .v{overflow-wrap:anywhere}`,
@@ -58,7 +59,7 @@ const EXTRA_CSS = [
   `.case.v-CONTRADICTED{border-left-color:${P.red}}`,
   `.case.v-UNKNOWN{border-left-color:${P.grey}}`,
   `.case-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:8px}`,
-  `.case-head h2{margin:0}`,
+  `.case-head h2{margin:0;padding:2px 16px;background-color:${P.tab};color:${P.stampText};border-radius:12px 12px 0 0;border-bottom:3px solid ${P.amber}}`,
   `.case-head .stamp{font-size:20px;padding:4px 16px;transform:rotate(-2deg)}`,
 ].join("\n");
 
@@ -68,18 +69,27 @@ function tiles(counts) {
 }
 
 function headerSvg() {
+  // Evidence tag with a fingerprint: path, circle and ellipse elements only.
+  const ridges = [
+    [20, 19, P.tapeText],
+    [17, 16, P.amber],
+    [14, 13, P.tapeText],
+    [11, 10, P.amber],
+    [8, 7, P.tapeText],
+    [5, 4, P.amber],
+    [2.5, 2, P.tapeText],
+  ];
   return [
-    `<svg role="img" width="160" height="60" viewBox="0 0 160 60">`,
+    `<svg role="img" width="120" height="60" viewBox="0 0 120 60">`,
     `<title>${T.svgTitle}</title>`,
     `<desc>${T.svgDesc}</desc>`,
-    `<circle cx="122" cy="22" r="14" fill="${P.text}"/>`,
-    `<ellipse cx="62" cy="44" rx="56" ry="8" fill="${P.grey}"/>`,
-    `<ellipse cx="92" cy="52" rx="60" ry="6" fill="${P.muted}"/>`,
+    `<path d="M17 28 C6 20 8 6 24 4 L24 7 C13 9 13 20 22 27 Z" fill="${P.muted}"/>`,
+    `<path d="M4 30 L20 8 H106 Q114 8 114 16 V44 Q114 52 106 52 H20 Z" fill="${P.amber}"/>`,
+    `<circle cx="20" cy="30" r="4" fill="${P.bg}"/>`,
+    ...ridges.map(([rx, ry, c], i) => `<ellipse cx="${70 + i * 0.6}" cy="${30 + i * 0.4}" rx="${rx}" ry="${ry}" fill="${c}"/>`),
     `</svg>`,
   ].join("");
-}
-
-function chainOf(model, c) {
+}function chainOf(model, c) {
   if (c.openAfterBreak && !model.intact) return T.afterBreak;
   return model.intact ? T.chainOk : T.beforeBreak;
 }

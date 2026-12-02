@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import fc from "fast-check";
 import { buildEntry, serializeEntry, GENESIS } from "../src/ledger.mjs";
 import { buildModel } from "../src/report/model.mjs";
@@ -294,10 +295,50 @@ test("Property 2: no forbidden wording in either file; a forbidden word in a Led
   assert.ok(html.includes("clear and safe"));
 });
 
+// ---- board layout and header mark (PRD v1.21, D1b) ----
+const boardSvgOf = (html) => /<svg role="img" width="\d+" height="\d+" viewBox[^>]*>\n<title>Evidence board<\/title>[\s\S]*?<\/svg>/.exec(html)[0];
+const unescapeText = (t) => t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+test("no board label box overlaps a card box (8 px per character estimate)", () => {
+  const svg = boardSvgOf(htmlOf(FIXTURE));
+  const cards = [...svg.matchAll(/<rect x="(-?[\d.]+)" y="(-?[\d.]+)" width="([\d.]+)" height="([\d.]+)"/g)].map((m) => ({
+    x: Number(m[1]), y: Number(m[2]), w: Number(m[3]), h: Number(m[4]),
+  }));
+  const labels = [...svg.matchAll(/<text x="(-?[\d.]+)" y="(-?[\d.]+)" text-anchor="middle"[^>]*>([^<]*)<\/text>/g)].map((m) => ({
+    cx: Number(m[1]), base: Number(m[2]), w: unescapeText(m[3]).length * 8,
+  }));
+  assert.ok(cards.length > 0 && labels.length > 0);
+  const width = Number(/<svg role="img" width="(\d+)"/.exec(svg)[1]);
+  for (const l of labels) {
+    const box = { x0: l.cx - l.w / 2, x1: l.cx + l.w / 2, y0: l.base - 14, y1: l.base + 4 };
+    assert.ok(box.x0 >= 0 && box.x1 <= width, `label inside the picture: ${l.cx}`);
+    for (const c of cards) {
+      const overlap = box.x0 < c.x + c.w && box.x1 > c.x && box.y0 < c.y + c.h && box.y1 > c.y;
+      assert.ok(!overlap, `label at ${l.cx},${l.base} overlaps card at ${c.x},${c.y}`);
+    }
+  }
+});
+test("the demo board is at most 1240 px wide, has a label halo, and no extra rect or line", () => {
+  const demo = readFileSync(new URL("./fixtures/report-ledger.jsonl", import.meta.url), "utf8").split(/\r?\n/).filter((l) => l !== "");
+  const html = renderHtml(buildModel(demo, null, null));
+  const svg = boardSvgOf(html);
+  const width = Number(/<svg role="img" width="(\d+)"/.exec(svg)[1]);
+  assert.ok(width <= 1240, `width ${width}`);
+  const labels = svg.match(/<text [^>]*text-anchor="middle"[^>]*>/g) ?? [];
+  assert.ok(labels.length > 0);
+  for (const t of labels) assert.ok(t.includes(`stroke="${PALETTE.bg}" stroke-width="4" paint-order="stroke"`), t);
+  assert.ok(styleOf(html).includes(".board svg{max-width:100%;height:auto}"));
+});
+test("the header svg has no rect and no line", () => {
+  const header = /<header>([\s\S]*?)<\/header>/.exec(htmlOf(FIXTURE))[1];
+  const svg = /<svg[\s\S]*?<\/svg>/.exec(header)[0];
+  assert.doesNotMatch(svg, /<rect[\s>]/);
+  assert.doesNotMatch(svg, /<line[\s>]/);
+  assert.ok(/<path /.test(svg) && /<circle /.test(svg) && /<ellipse /.test(svg));
+});
 const ALLOWED_TAGS = new Set([
   "html", "head", "meta", "title", "style", "body", "header", "svg", "desc", "circle", "ellipse", "p", "div", "main",
   "h1", "h2", "h3", "progress", "span", "table", "thead", "tbody", "tr", "th", "td", "section", "ul", "li", "pre",
-  "line", "text", "rect",
+  "line", "text", "rect", "path",
 ]);
 
 // Property 4 (task 10.5)
