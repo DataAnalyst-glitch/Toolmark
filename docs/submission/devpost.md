@@ -8,7 +8,7 @@ Fields marked OWNER are answered by the owner personally and are not drafted her
 
 **Category:** Frankenstein (OWNER confirms)
 
-**Links:** GitHub https://github.com/DataAnalyst-glitch/Toolmark · Demo report https://dataanalyst-glitch.github.io/Toolmark/demo/report.html · Video VIDEO_URL (OWNER fills in)
+**Links:** GitHub https://github.com/DataAnalyst-glitch/Toolmark · Demo report https://dataanalyst-glitch.github.io/Toolmark/demo/report.html · Video https://youtu.be/GIMPoXVlsr8
 
 **Built with:** kiro, kiro-hooks, kiro-specs, mcp, node.js, fast-check, github-actions
 
@@ -46,7 +46,7 @@ Toolmark checks every ticked Kiro task with your own test.
 - A hook file written outside the IDE stays "(disabled)" until the window is reloaded.
 - `PreToolUse` stdout at exit 0 showed no effect on the agent; exit 2 blocks on IDE and CLI, for spec sub-agents too, and the agent stopped and asked every time.
 - A probe hook that matched its own text blocked Kiro from fixing it.
-- The agent's own status report was wrong twice in one day (ticks, commit state), so Toolmark reads state from git and the ledger, never from a summary.
+- We read state from git and the ledger, as with any tool, rather than from a summary.
 - In a vibe chat, Kiro marked a task done by editing `tasks.md` as a plain file. No hook fires for that, so Toolmark recorded no claim and `verify` said "No claims without a verdict." Ticks are captured when a task runs through Start task.
 - Started from the Power install folder, the Power's MCP server could not find our ledger and answered "no ledger". It needs `--root <workspace>` in a workspace `mcp.json`.
 
@@ -66,7 +66,7 @@ Specs gave every task a test to be held to; vibe sessions were faster for small 
 Mutation scores for task tests, requirement coverage per spec, a flaky-test label, head-hash anchoring outside the workspace, audit mode for repositories without Toolmark, Kiro Web and Crew capture when they expose task events.
 
 ## Honest notes
-The owner made every decision, ran every verify, and wrote the verifier config. Kiro wrote the product code and tests. The Kiro Web planning assistant drafted the PRD and documentation as pull requests. VIDEO_NOTE (OWNER: say here if Claude Code was used to edit the video and if narration is text-to-speech). Pre-existing work: none; the owner's other Kiroween entry shares no code.
+The owner made every decision, ran every verify, and wrote the verifier config. Kiro wrote the product code and tests. The Kiro Web planning assistant drafted the PRD and documentation as pull requests. The demo video was edited with help from Claude, and its narration is text-to-speech (Gemini). All screen footage is real (Run 2 on the owner's PC); every edit is listed in the video description. Pre-existing work: none; the owner's other Kiroween entry shares no code.
 
 ---
 OWNER fields: country, age of majority, eligibility, submitter type, employment questions, 2025 participation, bonus prize fields (Blog, Social Blitz), video URL.
