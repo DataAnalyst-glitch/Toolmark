@@ -14,8 +14,8 @@ The Kiro Web planning assistant (this project's reviewer) wrote, as pull request
 
 D1b report polish: Kiro (Vibe mode) wrote it (`src/` report code). The Kiro Web assistant then fixed whitespace and refreshed `docs/demo/report.png`.
 
-`report-scroll.mp4` (28.8 s, 1280x720) is an automated Playwright scroll capture of the committed `docs/demo/report.html`, recorded by the Kiro Web assistant. The page was not modified. The file is on the `video-assets` branch, which is not merged.
+The report scroll in the final video is an automated capture (headless Chromium) of the real Run 2 `report.html`, made by Claude; the page was not modified. An earlier scroll capture of the committed demo report (`report-scroll.mp4`, by the Kiro Web assistant) was not used, and its `video-assets` branch was deleted.
 
-The final video is edited by the owner with Claude (Anthropic), from the owner's real screen recordings and the scroll capture. Narration: OWNER decides whether it is the owner's voice or text-to-speech and says so in `docs/submission/devpost.md`.
+The final video (https://youtu.be/GIMPoXVlsr8) is edited by the owner with Claude (Anthropic), from the owner's real screen recordings. Narration is text-to-speech (Gemini). Every edit is listed in the video description.
 
 The owner made every decision (scope, locks, cuts), ran every verify with YES, wrote the verifier config, and created `.kiro/settings/mcp.json` where the workspace deny rule stopped the agent. One task (loop task 3) was first written in a Kiro Default chat by mistake and then ticked from the spec; that is recorded in `docs/credit-log.md`.
