@@ -47,12 +47,17 @@ Toolmark checks every ticked Kiro task with your own test.
 - `PreToolUse` stdout at exit 0 showed no effect on the agent; exit 2 blocks on IDE and CLI, for spec sub-agents too, and the agent stopped and asked every time.
 - A probe hook that matched its own text blocked Kiro from fixing it.
 - The agent's own status report was wrong twice in one day (ticks, commit state), so Toolmark reads state from git and the ledger, never from a summary.
+- In a vibe chat, Kiro marked a task done by editing `tasks.md` as a plain file. No hook fires for that, so Toolmark recorded no claim and `verify` said "No claims without a verdict." Ticks are captured when a task runs through Start task.
+- Started from the Power install folder, the Power's MCP server could not find our ledger and answered "no ledger". It needs `--root <workspace>` in a workspace `mcp.json`.
 
 ## Challenges
 - Two collector hooks for one tick produced duplicate claims in 6 of 10 runs until one lock covered read, diff and append.
 - A verifier timeout waited for grandchild processes (8 s for a 1 s limit) until the whole process tree was killed.
 - A nested `node --test` exits 0 when `NODE_TEST_CONTEXT` is set, which would have turned a failing test into PROVEN; the verifier now drops that variable.
 - Running the test suite rewrote the committed demo report, which made our own verify say UNKNOWN for one task; we kept that verdict and moved the demo test to a temp folder.
+
+## Adoption, measured
+One run on the owner's PC, phone stopwatch: Power import took 4:10; the first verdict came at 25:00. That time includes one failed attempt (the plain-file tick above) and adding the gate and guard hooks by hand, because the Power installs only the collect hook. The closed loop then worked end to end: CONTRADICTED, the gate blocked the next task, the agent read why through MCP, fixed the code, and the owner's verify turned the claim PROVEN. Steps and findings: `docs/kiro-journal.md` (Run 1).
 
 ## What we learned
 Specs gave every task a test to be held to; vibe sessions were faster for small fixes but needed their own review. Evidence has to be captured at the moment of the claim, and an honest UNKNOWN is better than a guessed PROVEN.

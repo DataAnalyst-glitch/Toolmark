@@ -6,15 +6,15 @@
 | Hooks | `PostToolUse` on `task_update`, `PostTaskExec`, `UserPromptSubmit`, `Stop` record claims; `PreToolUse` guard; `PreTaskExec` gate | Done | Probes cells 1 to 9, P10, P11 ([probes](probes/README.md)) | A tick could only be seen later from a `tasks.md` diff; tick-time evidence would be lost |
 | Steering | always: project memory, evidence policy, credits guard; manual: preflight; fileMatch: report wording | Done | `report-wording` appears in the Agent Steering panel | Wording rules would have to be repeated in every prompt |
 | Custom agent | `toolmark-reviewer`: read tools only, write and shell denied | Done | Loaded and run: see [journal](kiro-journal.md) (M3) | — |
-| MCP | read-only server: `toolmark_report`, `toolmark_verdicts` (redacted evidence for a CONTRADICTED claim) | Done | Tested over stdio in CI and the assistant sandbox | A blocked agent could not read why it was blocked |
-| Powers | `power/`: plugin.json, mcp.json, setup skill, self-contained server copy | Done | Import timing in the [journal](kiro-journal.md) (M4) | — |
+| MCP | read-only server: `toolmark_report`, `toolmark_verdicts` (redacted evidence for a CONTRADICTED claim) | Done | Tested over stdio in CI and the assistant sandbox; called by Kiro in the closed-loop demo. Run 1 finding F2: started from the Power install folder it answers "no ledger" until `--root <workspace>` is set in a workspace `.kiro/settings/mcp.json` ([journal](kiro-journal.md#closed-loop-demo-runs)) | A blocked agent could not read why it was blocked |
+| Powers | `power/`: plugin.json, mcp.json, setup skill, self-contained server copy | Done | Imported from `power/` in 4:10 (Run 1, [journal](kiro-journal.md#closed-loop-demo-runs)); installs the collect hook only, gate and guard are added by hand; MCP needs `--root` (F2) | — |
 | Property-based tests | fast-check properties across all three specs | Done | Found real defects: `-0` in a payload (core), a CR leaking into HTML (report) | — |
 | CLI | probes P1 to P10 run on Kiro CLI V3 too | Done | Same tool names and keys as the IDE (P10) | — |
 | Kiro Web | planning assistant: reviewed each task with sandbox tests, sent docs pull requests | Used | Wrote no product code ([authorship](authorship.md)); hooks not probed | — |
 | Crew | not tried | Not tested | Crew hooks docs say task events do not fire there | — |
 
 ## Specs vs vibe
-Spec tasks: 44, each verified by its own test. In toolmark-core, 10 of 19 ticked tasks still needed a fix found in review ([self-audit](self-audit.md), Number C). Vibe (Default chat) was used for about 15 small fixes outside `tasks.md`, each committed separately, and once by mistake for a whole task.
+Spec tasks: 44, each verified by its own test. In toolmark-core, 10 of 19 ticked tasks still needed a fix found in review ([self-audit](self-audit.md), Number C). Vibe (Default chat) was used for about 15 small fixes outside `tasks.md`, each committed separately, and once by mistake for a whole task. D1b (report polish: board layout, labels, folder tabs) is the example: a spec built the report, a vibe chat polished it (5.82 credits, [fixes log](credit-log-fixes.md)). A tick written in a vibe chat as a plain `tasks.md` edit is not captured (Run 1, F1).
 
 ## Kiro surprised us
 - Ticks are written by `task_update`; no `PostFileSave` fires for `tasks.md` (cell 6).

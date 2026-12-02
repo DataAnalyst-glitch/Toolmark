@@ -31,16 +31,53 @@ npm run demo
 It writes `docs/demo/report.md` and `report.html` from a bundled fixture, then breaks one byte in a copy of the ledger and shows `Ledger chain broken at seq 5.`
 
 ## Use it on your Kiro project
-- Import the Power from `power/` (Kiro Powers panel, Add Custom Power), or copy `.kiro/hooks/toolmark-*.json` and `src/`.
-- Run `node src/cli.mjs init` to turn the `Check:` lines Kiro wrote in your `tasks.md` into owner verifiers (you type `YES`; the config is written outside the repository).
+- Import the Power from `power/` (Kiro Powers panel, Add Custom Power, Import power from a folder). The Power gives you the collect hook (through its setup skill), a read-only MCP server and the owner CLI. Or copy `.kiro/hooks/toolmark-*.json` and `src/`.
+- Run `init` from the Power's server copy (or `node src/cli.mjs init` in a clone) to turn the `Check:` lines Kiro wrote in your `tasks.md` into owner verifiers. You type `YES`; the config is written outside the repository. To make owner-held tests read-only for the agent, add `"ownerTests": ["owner-tests/**"]` to that config.
 - Reload the window and check the Agent Hooks panel: hook files written outside the IDE stay inactive until a reload ([probe finding](docs/friction-log.md)).
-- Measured adoption time: see [docs/kiro-journal.md](docs/kiro-journal.md) (recorded after the Power import test).
+- The Power does not install the gate and guard hooks. Add them by hand as two files in `.kiro/hooks/`:
+
+`toolmark-gate.json`
+```json
+{
+  "version": "v1",
+  "hooks": [
+    { "name": "toolmark-gate", "trigger": "PreTaskExec", "action": { "type": "command", "command": "node <path-to-toolmark>/src/gate.mjs" } }
+  ]
+}
+```
+
+`toolmark-guard.json`
+```json
+{
+  "version": "v1",
+  "hooks": [
+    { "name": "toolmark-guard", "trigger": "PreToolUse", "action": { "type": "command", "command": "node <path-to-toolmark>/src/guard.mjs" } }
+  ]
+}
+```
+
+- The Power's MCP server reads the ledger from its working folder, which is the Power install folder, so it answers "no ledger". Point it at your workspace with `.kiro/settings/mcp.json` ([Run 1, finding F2](docs/kiro-journal.md#closed-loop-demo-runs)):
+
+```json
+{
+  "mcpServers": {
+    "toolmark-ws": {
+      "command": "node",
+      "args": ["<path-to-power>/server/src/mcp.mjs", "--root", "<path-to-your-workspace>"]
+    }
+  }
+}
+```
+
+- A tick is captured when a task runs through Start task (the spec task path). A tick an agent writes by editing `tasks.md` as a plain file creates no claim.
+- Measured adoption time (one run, one person, phone stopwatch): Power import 4:10; first verdict 25:00, which includes one failed attempt and adding the gate and guard hooks by hand. Steps and findings: [docs/kiro-journal.md](docs/kiro-journal.md#closed-loop-demo-runs).
 
 ## What it does not do
 - PROVEN means your test passed, not that the code is correct. A weak test gives a weak PROVEN; fail-before/pass-after shows whether the test catches the change.
 - It works with Kiro specs (IDE and CLI). Kiro Web and Crew were not tested.
 - The ledger is tamper-evident, not tamper-proof: rewriting the whole file with a new head hash is not detected; keep the head hash in the pull request line.
 - The gate fails open on a missing or broken ledger, and says so.
+- A tick written as a plain file edit of `tasks.md` (for example in a vibe chat) is not captured; `verify` then says "No claims without a verdict." Use Start task.
 
 ## More
 [Kiro usage](docs/kiro-usage.md) · [Probe results](docs/probes/README.md) · [AI development log](docs/ai-strategy-log.md) · [Self-audit](docs/self-audit.md) · [Authorship](docs/authorship.md) · [PRD](docs/PRD.md)
