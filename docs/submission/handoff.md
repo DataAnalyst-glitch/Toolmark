@@ -17,29 +17,30 @@ State of the repo when this file was written: `main` at 88d72cf plus this pull r
 | README, privacy review, Kiro usage, authorship, claims | `README.md`, `docs/` |
 | Devpost text, video script, closed-loop plan, blog and social drafts | `docs/submission/` |
 | Closed-loop demo, Run 1 (real, not screen-recorded) | [journal, Run 1](../kiro-journal.md) |
+| GitHub About section filled in | GitHub |
+| Closed-loop demo, Run 2 recorded (8 Game Bar clips) | [journal, Run 2](../kiro-journal.md) |
+| `report-scroll.mp4` (28.8 s), Playwright scroll capture by Kiro Web | branch `video-assets`, not merged |
+| Video-link placeholder `VIDEO_URL`, video disclosure, authorship rows | `README.md`, `devpost.md`, `authorship.md` |
 
 ### Pending
 | # | Item | Who | Minutes |
 |---|---|---|---|
-| 1 | Merge this pull request | Owner | 2 |
-| 2 | Fill in the GitHub About section (description, website, topics; see below) | Owner | 3 |
-| 3 | Optional: headline wording when open items are 0 (section c) | Kiro (Vibe), owner decides | 15 |
-| 4 | Run 2 setup: clone the demo, init, mcp.json, reload (section d, steps 1 to 9) | Owner, Kiro | 15 |
-| 5 | Run 2 recording with Win+Alt+R (section d, steps 10 to 26) | Owner, Kiro | 20 |
-| 6 | Extra short clips for the video (end of section d) | Owner | 15 |
-| 7 | Video edit, captions, edits.md, mp4 (section e) | Claude Code | 45 to 60 |
-| 8 | Review the cut, upload to YouTube as Public | Owner | 15 |
-| 9 | Video link in `README.md` and `devpost.md`; VIDEO_NOTE; Claude Code line in `docs/authorship.md` (section f) | Kiro Web | 10 |
-| 10 | GO/NO-GO checklist (section f) | Owner | 15 |
-| 11 | Devpost form and submit (section g) | Owner | 25 |
-| 12 | Optional: blog post and social post (section h) | Owner | 30 |
+| 1 | Edit the video from the real clips (captions, labelled cuts, edits.md, mp4) | Owner with Claude (Anthropic) | 45 to 60 |
+| 2 | Decide narration: owner's voice or text-to-speech, and say which in `devpost.md` | Owner | 5 |
+| 3 | Upload to YouTube as Public | Owner | 15 |
+| 4 | Replace every `VIDEO_URL` with the link: `README.md`, `docs/submission/devpost.md`, `docs/submission/blog-and-social.md` | Owner | 5 |
+| 5 | GO/NO-GO checklist (section f) | Owner | 15 |
+| 6 | Devpost form and submit (section g) | Owner | 25 |
+| 7 | Optional: blog post and social post (section h) | Owner | 30 |
+
+Optional and not required for submission: the headline wording when open items are 0 (section c).
 
 The About section needs the owner because the Kiro Web token gets 403 on a repository PATCH. In GitHub, click the gear icon next to About and set:
 - Description: `Every Kiro tick, backed by your own test.`
 - Website: `https://dataanalyst-glitch.github.io/Toolmark/demo/report.html`
 - Topics: `kiro`, `kiroween-2026`, `kiro-hooks`, `kiro-specs`, `evidence`, `ai-agents`
 
-Critical path to submit: 1, 4, 5, 6, 7, 8, 9, 10, 11. Items 2 and 3 can run in parallel with 4. Item 12 is optional.
+Critical path to submit: 1 to 6. Item 7 is optional.
 
 ## (b) Rules that apply to everyone
 
@@ -239,7 +240,7 @@ When done, print the mp4 length and the list of files.
 
 ## (f) After the video
 
-1. Add the video link to the top of `README.md` and to the `Links` line in `devpost.md` (replace `VIDEO_URL`). Fill `VIDEO_NOTE` (Claude Code was used to edit the video; say whether narration is text-to-speech). Add a line about Claude Code video editing to `docs/authorship.md`. Kiro Web sends this as one pull request.
+1. Replace every `VIDEO_URL` with the video link (`README.md`, `docs/submission/devpost.md`, `docs/submission/blog-and-social.md`) and choose the narration line in `devpost.md` under "Honest notes". Kiro Web sends this as one pull request.
 2. Run the judge-journey GO/NO-GO checklist. All must be GO.
 
 | Check | How | GO? |

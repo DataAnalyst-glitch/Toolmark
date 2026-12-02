@@ -306,7 +306,7 @@ Cut rule (TIME only, never credits; the owner decides at the Nov 26, Nov 28 and 
 1e. Judging criteria (Devpost email, Nov 23, owner paste): five equally weighted criteria: Potential Impact, Technological Implementation, Design, Innovation/Idea, Presentation. Still unread: what Stage One checks and the full criteria text in the Rules. See `docs/rules-summary.md`.
 2. Real credit balance and overage setting confirmed.
 3. Name search for "Toolmark" done.
-4. New work only: repo started on or after Oct 30, 2026. No code copied from Clawback Hour. Disclose its existence if the Rules require.
+4. New work only: repo started on or after Oct 30, 2026. No code copied from the owner's other Kiroween entry. Disclose its existence if the Rules require.
 
 ## 14. Open questions
 Stack choice (Kiro proposes in `design.md`). Category. Exact hook payload fields (probe). Whether the hooks run inside the sandbox (docs silent, probe).

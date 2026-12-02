@@ -17,3 +17,23 @@ Real footage only. Record each shot separately; edit with cuts and speed-ups lis
 | 2:15-2:20 | End card: hook line, repo URL | "Every Kiro tick, backed by your own test." |
 
 Captions: English, burned in. Music: none, or royalty-free only. If narration is text-to-speech, say so in the description.
+
+## Clips available
+Real clips only. Do not invent footage.
+
+| Script time | Shot | Clip |
+|---|---|---|
+| 0:08-0:22 | Spec chat and `tasks.md` tick | Game Bar, Run 2 (start of task 1) |
+| 0:22-0:35 | Agent Hooks panel | Game Bar, Run 2 (setup check, if captured) |
+| 0:35-0:55 | verify, YES, CONTRADICTED | Game Bar, Run 2 |
+| 0:55-1:15 | Gate blocks task 2 | Game Bar, Run 2 |
+| 1:15-1:30 | `toolmark_verdicts` through MCP | Game Bar, MCP clip |
+| 1:30-1:45 | verify again, PROVEN | Game Bar, Run 2 |
+| 1:45-1:55 | HTML case-file report | `report-scroll.mp4` (28.8 s, Playwright scroll of `docs/demo/report.html`, on branch `video-assets`) |
+| 2:05-2:15 | `init` proposing verifiers | Game Bar, part of Run 1, if it shows `init` |
+
+No clip exists for these shots. Build them as text cards using only text from repo files:
+- 0:00-0:08 title card, and 2:15-2:20 end card: the hook line and the repo URL.
+- 1:55-2:05 tamper line: use the `npm run demo` output text quoted in the docs, or skip the shot.
+- 2:05-2:15 self-audit numbers: text card from `docs/self-audit.md`.
+

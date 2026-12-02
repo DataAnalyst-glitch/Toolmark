@@ -23,7 +23,7 @@ Toolmark checks every ticked Kiro task with your own test.
 - **Verify.** The owner runs `verify` and types YES. The owner's test runs outside the agent. Piped input is never approval; there is no `--yes` flag.
 - **Report.** A Markdown and an HTML case file per claim: PROVEN, CONTRADICTED, NOT_PROVEN or UNKNOWN, with the cause, the command, the exit code, the evidence trail, the tests that changed, and a pull request line `Open items before merge: N`.
 - **Guard and gate.** A `PreToolUse` guard keeps the agent from writing the evidence, the owner's config, Toolmark's hooks or owner-held tests. A `PreTaskExec` gate keeps Kiro from starting the next task while a claim is CONTRADICTED; the same task can restart to fix it.
-- **Closed loop.** The blocked agent reads why through a read-only MCP tool, fixes the work, and only the owner's verify can turn the claim PROVEN. The agent never certifies itself.
+- **Closed loop.** The blocked agent reads why through a read-only MCP tool, fixes the work, and only the owner's verify can turn the claim PROVEN. The agent never certifies itself. In the recorded run (Run 2, owner PC), Kiro implemented `add` as `a - b` and ticked task 1; the owner's verify said c-3-1 CONTRADICTED. The `PreTaskExec` gate then refused to start task 2 and named c-3-1 and its evidence. Kiro said it could not run `verify` or `allow` itself and would not work around the hook. After the fix, the owner's verify said c-23-1 PROVEN, task 2 ran, and the final count was PROVEN=2 with Open items 0. The ledger showed 46 entries, chain intact.
 - **Fail-before, pass-after.** For a passing test, Toolmark also runs it on the code before the tick, so a test that passed before the change is flagged as not testing it.
 - **Adopt.** `init` turns the `Check:` lines Kiro already writes in `tasks.md` into owner verifiers. Kiro writes the check; Toolmark holds Kiro to it.
 
@@ -63,10 +63,10 @@ One run on the owner's PC, phone stopwatch: Power import took 4:10; the first ve
 Specs gave every task a test to be held to; vibe sessions were faster for small fixes but needed their own review. Evidence has to be captured at the moment of the claim, and an honest UNKNOWN is better than a guessed PROVEN.
 
 ## What's next
-Mutation scores for task tests, requirement coverage per spec, a flaky-test label, head-hash anchoring outside the workspace, audit mode for repositories without Toolmark, Kiro Web and Crew capture when they expose task events.
+Pass the workspace root to the Power's MCP server and print next-step paths that match how the CLI was started (both seen in the closed-loop runs, `docs/kiro-journal.md` F2 and F3), mutation scores for task tests, requirement coverage per spec, a flaky-test label, head-hash anchoring outside the workspace, audit mode for repositories without Toolmark, Kiro Web and Crew capture when they expose task events.
 
 ## Honest notes
-The owner made every decision, ran every verify, and wrote the verifier config. Kiro wrote the product code and tests. The Kiro Web planning assistant drafted the PRD and documentation as pull requests. VIDEO_NOTE (OWNER: say here if Claude Code was used to edit the video and if narration is text-to-speech). Pre-existing work: none; the owner's other Kiroween entry shares no code.
+The owner made every decision, ran every verify, and wrote the verifier config. Kiro wrote the product code and tests. The Kiro Web planning assistant drafted the PRD and documentation as pull requests. Claude (Anthropic) helped the owner edit the video from real screen recordings: cuts, speed-ups labelled on screen, and captions. One clip is an automated scroll capture of the demo report, made by the Kiro Web assistant; the page was not modified. Narration: OWNER (say whether it is the owner's voice or text-to-speech). Pre-existing work: none; the owner's other Kiroween entry shares no code.
 
 ---
 OWNER fields: country, age of majority, eligibility, submitter type, employment questions, 2025 participation, bonus prize fields (Blog, Social Blitz), video URL.
