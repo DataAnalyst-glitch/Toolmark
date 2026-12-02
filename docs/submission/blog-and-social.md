@@ -11,7 +11,7 @@ What surprised me while probing Kiro's hooks: ticks come from the `task_update` 
 
 The most useful number: Toolmark verified its own build tick by tick. 71 ticks, 65 PROVEN, 6 UNKNOWN with the reason. Repo: https://github.com/DataAnalyst-glitch/Toolmark
 
-Video (under 3 minutes): VIDEO_URL
+Video (under 3 minutes): https://youtu.be/GIMPoXVlsr8
 
 ## Social post (must start with the hashtag)
 #KiroweenHackathon26 My favorite thing about Kiro: specs give every task a test it can be held to. I built Toolmark, which backs every Kiro tick with my own test and blocks the next task while one is contradicted. It changed how I trust agent work: a tick is a claim until my test says PROVEN. https://github.com/DataAnalyst-glitch/Toolmark Video: VIDEO_URL
