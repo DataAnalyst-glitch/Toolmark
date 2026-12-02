@@ -10,5 +10,12 @@ The Kiro Web planning assistant (this project's reviewer) wrote, as pull request
 | `.kiro/steering/project-memory.md`, `evidence-policy.md` (framing section) | loaded by Kiro on every turn |
 | `scripts/sync.ps1`, `scripts/dogfood-config.mjs`, `scripts/p479/*`, the `Credits` check in `scripts/task-done.ps1` | review pending (Dec 3 task) |
 | AI log, friction log and credit log rows | — |
+| `docs/submission/handoff.md`, `docs/kiro-journal.md` (Run 1 and Run 2 sections) and the other drafts in `docs/submission/` | owner reviews and merges |
+
+D1b report polish: Kiro (Vibe mode) wrote it (`src/` report code). The Kiro Web assistant then fixed whitespace and refreshed `docs/demo/report.png`.
+
+`report-scroll.mp4` (28.8 s, 1280x720) is an automated Playwright scroll capture of the committed `docs/demo/report.html`, recorded by the Kiro Web assistant. The page was not modified. The file is on the `video-assets` branch, which is not merged.
+
+The final video is edited by the owner with Claude (Anthropic), from the owner's real screen recordings and the scroll capture. Narration: OWNER decides whether it is the owner's voice or text-to-speech and says so in `docs/submission/devpost.md`.
 
 The owner made every decision (scope, locks, cuts), ran every verify with YES, wrote the verifier config, and created `.kiro/settings/mcp.json` where the workspace deny rule stopped the agent. One task (loop task 3) was first written in a Kiro Default chat by mistake and then ticked from the spec; that is recorded in `docs/credit-log.md`.
