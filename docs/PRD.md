@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.20 |
+| Version | 1.21 |
 | Status | LOCKED, final scope (v1.11, Nov 24, 2026; v1.12 cut FR-18 on probe evidence; v1.13 added score items D4, P6, P7, T5, moved the public date and changed the cut order; v1.14 added process items P8, P9, D5, the T1 format and the FR-16 file notes; v1.15 unlocked by the owner to add FR-22 (evidence gate), extend FR-8 and cut FR-20; LOCKED again at v1.15 on Nov 24; v1.16 owner-approved changes to the cut order, P7 and T5; v1.17 renamed the report look to "case file" and added a hook latency check; v1.18 added the closed loop (FR-13 evidence detail, out of the cut ladder), the P6 measured run and the D6 evidence board; v1.19 moved FR-21 to SHOULD and applied it to Toolmark's own tasks, and cut FR-15; v1.20 added owner-held tests to FR-8; v1.21 added D1b, a report polish inside the case-file look (evidence board labels and width, header mark, folder tabs, corkboard); locked). From here only fixes, the low-cost score items in section 10.1, and cuts for time. Any new feature needs the owner to unlock the PRD explicitly and a time check at the next stage gate |
 | Owner | Pathuri Venkateswara Rao |
 | Event | Kiroween 2026. Submit by Dec 3, 2026. Hard deadline Dec 4, 2026, 2:00 PM PT |
