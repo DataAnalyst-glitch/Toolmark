@@ -2,13 +2,16 @@
 // and Fixed_Text. Static positions, no script, no animation, no external reference.
 // Every color is a PALETTE value. Labels are segment lists: Fixed_Text plus escaped Ledger values.
 import { PALETTE as P } from "./palette.mjs";
-import { T, f, v, renderSegs } from "./text.mjs";
+import { T, f, v, renderSegs, plain } from "./text.mjs";
 import { VERDICTS } from "./summary.mjs";
 
 export const BOARD_CAP = 60;
 const CARD_W = 120;
 const CARD_H = 44;
-const GAP_X = 210;
+const CHAR_W = 8; // fixed estimate: 8 px per character at 14px font
+const LABEL_H = 14;
+const GAP_PAD = 24;
+const GAP_MIN = 40;
 const GAP_Y = 110;
 const MARGIN = 30;
 const NOTE_H = 28;
@@ -67,20 +70,18 @@ export function layoutBoard(cases, entries = []) {
 
   const items = [...seen.values()].sort((a, b) => a.pos - b.pos || byText(a.type, b.type));
   const lanes = new Map();
+  const byLane = new Map();
   items.forEach((it, rank) => {
     if (!lanes.has(it.claimId)) lanes.set(it.claimId, lanes.size);
     it.lane = lanes.get(it.claimId);
     it.rank = rank;
-    it.x = MARGIN + rank * GAP_X;
+    if (!byLane.has(it.claimId)) byLane.set(it.claimId, []);
+    const list = byLane.get(it.claimId);
+    it.col = list.length; // column = position inside its own lane
+    list.push(it);
     it.y = MARGIN + it.lane * GAP_Y;
   });
-
   const lines = [];
-  const byLane = new Map();
-  for (const it of items) {
-    if (!byLane.has(it.claimId)) byLane.set(it.claimId, []);
-    byLane.get(it.claimId).push(it);
-  }
   for (const list of byLane.values()) {
     for (let i = 1; i < list.length; i++) {
       const a = list[i - 1];
@@ -118,8 +119,49 @@ export function layoutBoard(cases, entries = []) {
   const shownLines = lines.filter((l) => shownSet.has(l.from) && shownSet.has(l.to));
   const truncatedCount = items.length - shown.length;
   const laneCount = shown.reduce((m, it) => Math.max(m, it.lane + 1), 0);
-  const width = shown.length === 0 ? 2 * MARGIN : 2 * MARGIN + (shown.length - 1) * GAP_X + CARD_W;
+  // Gap between column k and k+1 fits the longest same-lane label between them.
+  const labelW = (ln) => plain(ln.labelSegs).length * CHAR_W;
+  const maxCol = items.reduce((m, it) => Math.max(m, it.col), 0);
+  const gaps = Array.from({ length: maxCol + 1 }, () => GAP_MIN);
+  for (const ln of shownLines) {
+    if (ln.from.lane === ln.to.lane) gaps[ln.from.col] = Math.max(gaps[ln.from.col], labelW(ln) + GAP_PAD);
+  }
+  const colX = [MARGIN];
+  for (let k = 1; k <= maxCol; k++) colX.push(colX[k - 1] + CARD_W + gaps[k - 1]);
+  for (const it of items) it.x = colX[it.col];
+  const shownMaxCol = shown.reduce((m, it) => Math.max(m, it.col), 0);
+  const crossMax = shownLines.reduce((m, ln) => (ln.from.lane === ln.to.lane ? m : Math.max(m, labelW(ln))), 0);
+  const width = shown.length === 0 ? 2 * MARGIN : Math.max(colX[shownMaxCol] + CARD_W + MARGIN, crossMax + 2 * MARGIN);
   const height = 2 * MARGIN + Math.max(laneCount, 1) * GAP_Y + (truncatedCount > 0 ? NOTE_H : 0);
+  // Label boxes (x center, baseline y, width). Cross-lane labels move into the gap between rows when a card is in the way.
+  const hitsCard = (cx, base, w) =>
+    shown.some((it) => cx - w / 2 < it.x + CARD_W && cx + w / 2 > it.x && base - LABEL_H < it.y + CARD_H && base + 4 > it.y);
+  for (const ln of shownLines) {
+    const w = labelW(ln);
+    if (ln.from.lane === ln.to.lane) {
+      ln.x1 = ln.from.x + CARD_W;
+      ln.y1 = ln.from.y + CARD_H / 2;
+      ln.x2 = ln.to.x;
+      ln.y2 = ln.to.y + CARD_H / 2;
+    } else {
+      const down = ln.to.lane > ln.from.lane;
+      ln.x1 = ln.from.x + CARD_W / 2;
+      ln.y1 = ln.from.y + (down ? CARD_H : 0);
+      ln.x2 = ln.to.x + CARD_W / 2;
+      ln.y2 = ln.to.y + (down ? 0 : CARD_H);
+    }
+    ln.labelW = w;
+    ln.lx = Math.round(Math.min(Math.max((ln.x1 + ln.x2) / 2, w / 2 + 4), Math.max(width - w / 2 - 4, w / 2 + 4)));
+    ln.ly = Math.round((ln.y1 + ln.y2) / 2) - 6;
+    if (ln.from.lane !== ln.to.lane && hitsCard(ln.lx, ln.ly, w)) {
+      let best = null;
+      for (let r = 0; r < laneCount; r++) {
+        const base = MARGIN + r * GAP_Y + CARD_H + 30;
+        if (best === null || Math.abs(base - ln.ly) < Math.abs(best - ln.ly)) best = base;
+      }
+      if (best !== null) ln.ly = best;
+    }
+  }
   return { items, lines, shown, shownLines, truncatedCount, tableRows, width, height };
 }
 
@@ -135,21 +177,21 @@ export function renderBoardSvg(layout) {
     `<title>${T.boardHeading}</title>`,
     `<desc>${desc}</desc>`,
   ];
-  for (const ln of shownLines) {
-    const x1 = ln.from.x + CARD_W;
-    const y1 = ln.from.y + CARD_H / 2;
-    const x2 = ln.to.x;
-    const y2 = ln.to.y + CARD_H / 2;
-    out.push(
-      `<line class="string" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${P.red}" stroke-width="2"/>`,
-      `<text x="${Math.round((x1 + x2) / 2)}" y="${Math.round((y1 + y2) / 2) - 6}" text-anchor="middle" fill="${P.svgText}">${h(ln.labelSegs)}</text>`,
-    );
-  }
   for (const it of shown) {
     out.push(
       `<rect x="${it.x}" y="${it.y}" width="${CARD_W}" height="${CARD_H}" fill="${P.svgShape}" stroke="${P.svgLine}" stroke-width="2"/>`,
       `<text x="${it.x + 8}" y="${it.y + 18}" fill="${P.svgText}">${T.boardItemSeq(it.pos)}</text>`,
       `<text x="${it.x + 8}" y="${it.y + 36}" fill="${P.svgText}">${h([v(it.type)])}</text>`,
+    );
+  }
+  for (const ln of shownLines) {
+    out.push(
+      `<line class="string" x1="${ln.x1}" y1="${ln.y1}" x2="${ln.x2}" y2="${ln.y2}" stroke="${P.red}" stroke-width="2"/>`,
+    );
+  }
+  for (const ln of shownLines) {
+    out.push(
+      `<text x="${ln.lx}" y="${ln.ly}" text-anchor="middle" fill="${P.svgText}" stroke="${P.bg}" stroke-width="4" paint-order="stroke">${h(ln.labelSegs)}</text>`,
     );
   }
   if (truncatedCount > 0) {
