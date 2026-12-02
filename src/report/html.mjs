@@ -89,7 +89,9 @@ function headerSvg() {
     ...ridges.map(([rx, ry, c], i) => `<ellipse cx="${70 + i * 0.6}" cy="${30 + i * 0.4}" rx="${rx}" ry="${ry}" fill="${c}"/>`),
     `</svg>`,
   ].join("");
-}function chainOf(model, c) {
+}
+
+function chainOf(model, c) {
   if (c.openAfterBreak && !model.intact) return T.afterBreak;
   return model.intact ? T.chainOk : T.beforeBreak;
 }

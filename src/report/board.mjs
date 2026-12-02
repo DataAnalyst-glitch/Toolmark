@@ -101,7 +101,8 @@ export function layoutBoard(cases, entries = []) {
       const step = chain[i - 1].verdict === "CONTRADICTED" ? T.boardStepFix : T.boardLineCurrent;
       lines.push({ from: a, to: b, labelSegs: withNumbers([f(step)], a.pos, b.pos) });
     }
-  }  lines.sort((a, b) => a.to.pos - b.to.pos || a.from.pos - b.from.pos);
+  }
+  lines.sort((a, b) => a.to.pos - b.to.pos || a.from.pos - b.from.pos);
 
   const incoming = new Map();
   for (const ln of lines) if (!incoming.has(ln.to)) incoming.set(ln.to, ln.labelSegs);
@@ -162,7 +163,9 @@ export function layoutBoard(cases, entries = []) {
     }
   }
   return { items, lines, shown, shownLines, truncatedCount, tableRows, width, height };
-}const h = (segs) => renderSegs(segs, "html");
+}
+
+const h = (segs) => renderSegs(segs, "html");
 
 /** One static inline SVG. Colors come from PALETTE only. */
 export function renderBoardSvg(layout) {
