@@ -22,4 +22,4 @@ Spec tasks: 44, each verified by its own test. In toolmark-core, 10 of 19 ticked
 - A hook file written outside the IDE stays "(disabled)" until the window is reloaded.
 - `PreToolUse` stdout at exit 0 showed no effect on the agent (P9); exit 2 does block, on IDE and CLI, for sub-agents too (P10).
 - A probe hook that matched its own text blocked Kiro from fixing it (P10).
-- The agent's own status report was wrong twice in one day (task ticks, commit state): the repository state is read from git.
+- The repository state is read from git and the ledger, as with any tool, rather than from an agent summary.
