@@ -10,3 +10,8 @@ Every number in the README and the write-up, with where it comes from. Checked b
 | Core tasks that needed a fix after the tick | 10 of 19 | `docs/self-audit.md` Number C | each row links a commit |
 | PBT-found defects | 2 (`-0` payload, CR in HTML) | `docs/friction-log.md` 10, `docs/ai-strategy-log.md` | manual |
 | Probe cells | 9 cells plus P10 and P11 | `docs/probes/` | list the files |
+| Tests after D1b | 464 passing | owner `npm.cmd test` run, Dec 2; CI on PR #31 | CI badge |
+| D1b credits | 5.82 | Kiro vibe chat, `docs/credit-log-fixes.md` | manual: Kiro credits display |
+| Power import time | 4:10 | phone stopwatch, Run 1, `docs/kiro-journal.md` | manual: single run, repeated in Run 2 |
+| Time to first verdict | 25:00 | phone stopwatch, Run 1, includes one failed attempt and the manual gate and guard step (`docs/kiro-journal.md`) | manual: single run, repeated in Run 2 |
+| Run 1 ledger length | 59 entries, chain intact | owner `report`, Run 1 (`docs/kiro-journal.md`); demo report not committed | manual |
