@@ -240,7 +240,7 @@ When done, print the mp4 length and the list of files.
 
 ## (f) After the video
 
-1. Add the video link to the top of `README.md` and to the `Links` line in `devpost.md` (replace `VIDEO_URL`). Fill `VIDEO_NOTE` (Claude Code was used to edit the video; say whether narration is text-to-speech). Add a line about Claude Code video editing to `docs/authorship.md`. Kiro Web sends this as one pull request.
+1. Replace every `VIDEO_URL` with the video link (`README.md`, `docs/submission/devpost.md`, `docs/submission/blog-and-social.md`) and choose the narration line in `devpost.md` under "Honest notes". Kiro Web sends this as one pull request.
 2. Run the judge-journey GO/NO-GO checklist. All must be GO.
 
 | Check | How | GO? |
