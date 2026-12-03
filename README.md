@@ -4,9 +4,30 @@
 
 **Every Kiro tick, backed by your own test.**
 
-> Kiro marks a task done. Toolmark asks: did your test pass?
+Kiroween 2026 · Frankenstein
 
-**Proof it works on itself:** Toolmark verified its own 44-task Kiro build — **65 PROVEN · 0 CONTRADICTED · 6 UNKNOWN** · 128 hook events captured across 11 probe cells · 464 tests · 31 AI review findings. → [how these numbers were counted](docs/self-audit.md)
+▶ [Video (under 3 min)](https://youtu.be/GIMPoXVlsr8) · [Demo report](https://dataanalyst-glitch.github.io/Toolmark/demo/report.html) · [Repo](https://github.com/DataAnalyst-glitch/Toolmark)
+
+![Toolmark case-file report](docs/demo/report.png)
+
+## What Toolmark says
+
+| Verdict | What it means |
+|---|---|
+| **PROVEN** | Your test passed on the exact tree recorded at the tick |
+| **CONTRADICTED** | Your test failed on that tree — the agent's claim is wrong |
+| **UNKNOWN** | Not enough evidence; reason code says why (NO_VERIFIER, CAPTURE_INCOMPLETE) |
+| **NOT_PROVEN** | Verifier exists, capture complete, no run yet |
+
+## Proof it works on itself
+
+Toolmark verified its own 44-task Kiro build — numbers read directly from the ledger:
+
+**65 PROVEN · 0 CONTRADICTED · 6 UNKNOWN** · 128 hook events across 11 probe cells · 464 tests · 31 AI review findings
+
+→ [how these numbers were counted](docs/self-audit.md)
+
+> Kiro marks a task done. Toolmark asks: did your test pass?
 
 **Who it is for:** teams and solo developers shipping code with Kiro specs who want evidence at review, not just a tick.
 
@@ -44,19 +65,11 @@ The agent never certifies its own work. You type YES. You decide every verdict.
 | **PBT** | fast-check properties found 2 real defects: a `-0` in a ledger payload and a CR leaking into the HTML report | [docs/kiro-usage.md](docs/kiro-usage.md) |
 | **Kiro Web** | Planning assistant reviewed every spec task with sandbox tests and sent documentation pull requests; wrote no product code | [docs/authorship.md](docs/authorship.md) |
 
-**Proof it works on itself:** Toolmark verified its own 44-task Kiro build.
-`Open items before merge: 6  PROVEN=65  CONTRADICTED=0  UNKNOWN=6`
-→ [How these numbers were counted](docs/self-audit.md)
-
 **Why Frankenstein:** Kiro hooks, a hash-chained ledger, owner-held tests run outside the agent, a read-only MCP server and a Kiro Power: five parts from different worlds, stitched into one loop where the agent cannot certify its own work.
 
 **Anyone with a Kiro spec can use Toolmark.** Import the Power from this repo (Kiro Powers panel → Add Custom Power → Import power from a folder → `power/`). The setup skill creates the collect hook. Add the gate and guard hooks by hand (two JSON files, shown in "Use it on your Kiro project" below). Run `init` to turn your spec's `Check:` lines into verifiers. Measured setup time on one PC: Power import 4:10; first verdict 25:00 (includes one failed attempt and adding the gate and guard hooks by hand; all steps in the README and [docs/kiro-journal.md](docs/kiro-journal.md#closed-loop-demo-runs)).
 
-Video (under 3 minutes): https://youtu.be/GIMPoXVlsr8
-
 **Judges, 60 seconds:** open the [demo report](https://dataanalyst-glitch.github.io/Toolmark/demo/report.html) (one static file, recorded fixture), or run `npm run demo` on a clean clone (no install, no network). Built with Toolmark watching its own build: `Open items before merge: 6  PROVEN=65 NOT_PROVEN=0 CONTRADICTED=0 UNKNOWN=6` ([how these numbers were counted](docs/self-audit.md)).
-
-![Toolmark case-file report](docs/demo/report.png)
 
 ## The four verdicts
 | Verdict | Meaning |
