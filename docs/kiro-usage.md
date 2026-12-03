@@ -13,6 +13,20 @@
 | Kiro Web | planning assistant: reviewed each task with sandbox tests, sent docs pull requests | Used | Wrote no product code ([authorship](authorship.md)); hooks not probed | — |
 | Crew | not tried | Not tested | Crew hooks docs say task events do not fire there | — |
 
+## Numbers (P7)
+All numbers link to a file; none are stated without a source.
+
+| Number | Value | Source |
+|---|---|---|
+| Tests | 464 passing | CI on PR #31; `npm.cmd test` on the owner PC |
+| Spec tasks | 44 (19 + 16 + 9) | `.kiro/specs/*/tasks.md` |
+| PBT defects found | 2 (`-0` payload, CR in HTML) | [friction-log.md](friction-log.md) rows 10, 16 |
+| Probe cells | 11 (cells 1–9, P10, P11) | [docs/probes/](probes/README.md) |
+| Self-audit | 65 of 71 PROVEN, 0 CONTRADICTED, 6 UNKNOWN | [self-audit.md](self-audit.md) |
+| D1b credits | 5.82 | [credit-log-fixes.md](credit-log-fixes.md) |
+| Power import time | 4:10 | [kiro-journal.md](kiro-journal.md#closed-loop-demo-runs) Run 1 |
+| First verdict (clean run) | ~12 min | [kiro-journal.md](kiro-journal.md#closed-loop-demo-runs) Run 2 |
+
 ## Specs vs vibe
 Spec tasks: 44, each verified by its own test. In toolmark-core, 10 of 19 ticked tasks still needed a fix found in review ([self-audit](self-audit.md), Number C). Vibe (Default chat) was used for about 15 small fixes outside `tasks.md`, each committed separately, and once by mistake for a whole task. D1b (report polish: board layout, labels, folder tabs) is the example: a spec built the report, a vibe chat polished it (5.82 credits, [fixes log](credit-log-fixes.md)). A tick written in a vibe chat as a plain `tasks.md` edit is not captured (Run 1, F1).
 
