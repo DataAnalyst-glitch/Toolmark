@@ -31,6 +31,18 @@ Toolmark verified its own 44-task Kiro build — numbers read directly from the 
 
 **Who it is for:** teams and solo developers shipping code with Kiro specs who want evidence at review, not just a tick.
 
+## Repository layout
+
+```
+src/          owner CLI, collector, guard, gate, MCP server, report generator
+test/         464 tests (unit, integration, property-based with fast-check)
+power/        Kiro Power: plugin.json, mcp.json, setup skill, self-contained server copy
+scripts/      demo script, build-power, sync and task-done helpers
+docs/         probes, self-audit, kiro-usage, journal, authorship, submission docs
+docs/demo/    report.html and report.png — the one-click demo report (GitHub Pages)
+.kiro/        specs (3), hooks (4), steering (5), agents (1), settings
+```
+
 ## How the loop works
 
 ```
