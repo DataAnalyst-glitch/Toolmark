@@ -6,6 +6,8 @@
 
 > Kiro marks a task done. Toolmark asks: did your test pass?
 
+**Proof it works on itself:** Toolmark verified its own 44-task Kiro build — **65 PROVEN · 0 CONTRADICTED · 6 UNKNOWN** · 128 hook events captured across 11 probe cells · 464 tests · 31 AI review findings. → [how these numbers were counted](docs/self-audit.md)
+
 **Who it is for:** teams and solo developers shipping code with Kiro specs who want evidence at review, not just a tick.
 
 ## How the loop works
