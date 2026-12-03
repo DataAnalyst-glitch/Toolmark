@@ -10,7 +10,7 @@ Spec task ticks Kiro made while building Toolmark.
 
 ## Number B: verdicts
 For every tick recorded by the collector: the verdict from `node src/cli.mjs verify`, counted per verdict (PROVEN, CONTRADICTED, NOT_PROVEN, UNKNOWN with its reason code).
-- So far (Nov 24): core task 17 UNKNOWN (NO_VERIFIER), tasks 18 and 19 PROVEN (`docs/kiro-journal.md`).
+- Nov 24 (first check): core task 17 UNKNOWN (NO_VERIFIER), tasks 18 and 19 PROVEN. See final count in the line below.
 - Before each new spec starts, the owner's config gives its tasks a verifier; tasks left without one stay UNKNOWN and are counted.
 - Final count (all three specs complete): 1 UNKNOWN NO_VERIFIER (core task 17: no verifier was configured at the time of the tick) + 5 UNKNOWN CAPTURE_INCOMPLETE (loop spec task 2: the demo test suite rewrote `docs/demo/` during a test run, changing the tree fingerprint after the Stop snapshot; fixed by moving the demo output to a temp folder in commit 7a7bfdf; the original ticks stay in the ledger as recorded). Design reference: ai-strategy-log entry 25, commit 1c6f740.
 - Known limit: the config keys tasks by task id, not by spec, so task "1" of two specs share one entry. Core claims already have verdicts, so this does not change results; it is noted in the field guide.

@@ -57,7 +57,7 @@ Toolmark checks every ticked Kiro task with your own test.
 - Running the test suite rewrote the committed demo report, which made our own verify say UNKNOWN for one task; we kept that verdict and moved the demo test to a temp folder.
 
 ## Adoption, measured
-One run on the owner's PC, phone stopwatch: Power import took 4:10; the first verdict came at 25:00. That time includes one failed attempt (the plain-file tick above) and adding the gate and guard hooks by hand, because the Power installs only the collect hook. The closed loop then worked end to end: CONTRADICTED, the gate blocked the next task, the agent read why through MCP, fixed the code, and the owner's verify turned the claim PROVEN. Steps and findings: `docs/kiro-journal.md` (Run 1).
+One run on the owner's PC, phone stopwatch: Power import took 4:10. First verdict in a clean run: about 12 minutes (Run 2). First-ever run with one failed attempt and manual hook setup: 25:00 (Run 1). That time includes one failed attempt (the plain-file tick above) and adding the gate and guard hooks by hand, because the Power installs only the collect hook. The closed loop then worked end to end: CONTRADICTED, the gate blocked the next task, the agent read why through MCP, fixed the code, and the owner's verify turned the claim PROVEN. Steps and findings: `docs/kiro-journal.md` (Run 1).
 
 ## What we learned
 Specs gave every task a test to be held to; vibe sessions were faster for small fixes but needed their own review. Evidence has to be captured at the moment of the claim, and an honest UNKNOWN is better than a guessed PROVEN.

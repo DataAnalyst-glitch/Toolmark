@@ -8,7 +8,7 @@ The Kiro Web planning assistant (this project's reviewer) wrote, as pull request
 |---|---|
 | `docs/PRD.md` and its versions, `docs/TODO.md`, `docs/write-up-notes.md`, `docs/self-audit.md`, `docs/problems-solved.md`, `docs/probes/README.md` (cells 7 to 11), `docs/probes/p10-*.md`, `docs/probes/p11-*.md`, `docs/privacy-review.md`, `docs/kiro-usage.md`, `docs/claims.md`, this file, `README.md` (draft) | not reviewed; minor scripts outside the main build |
 | `.kiro/steering/project-memory.md`, `evidence-policy.md` (framing section) | loaded by Kiro on every turn |
-| `scripts/sync.ps1`, `scripts/dogfood-config.mjs`, `scripts/p479/*`, the `Credits` check in `scripts/task-done.ps1` | review pending (Dec 3 task) |
+| `scripts/sync.ps1`, `scripts/dogfood-config.mjs`, `scripts/p479/*`, the `Credits` check in `scripts/task-done.ps1` | not reviewed; minor scripts outside the main build |
 | AI log, friction log and credit log rows | — |
 | `docs/submission/handoff.md`, `docs/kiro-journal.md` (Run 1 and Run 2 sections) and the other drafts in `docs/submission/` | owner reviews and merges |
 
