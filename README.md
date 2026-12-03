@@ -111,7 +111,7 @@ It writes `docs/demo/report.md` and `report.html` from a bundled fixture, then b
 ```
 
 - A tick is captured when a task runs through Start task (the spec task path). A tick an agent writes by editing `tasks.md` as a plain file creates no claim.
-- Measured adoption time (one run, one person, phone stopwatch): Power import 4:10; first verdict 25:00, which includes one failed attempt and adding the gate and guard hooks by hand. Steps and findings: [docs/kiro-journal.md](docs/kiro-journal.md#closed-loop-demo-runs).
+- Measured adoption time (one run, one person, phone stopwatch): Power import 4:10; first verdict in a clean second run: about 12 minutes; first-ever run with one failed attempt and manual gate/guard setup: 25:00. Steps and findings: [docs/kiro-journal.md](docs/kiro-journal.md#closed-loop-demo-runs).
 
 ## What it does not do
 - PROVEN means your test passed, not that the code is correct. A weak test gives a weak PROVEN; fail-before/pass-after shows whether the test catches the change.

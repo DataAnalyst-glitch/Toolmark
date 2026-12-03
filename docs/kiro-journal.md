@@ -13,7 +13,7 @@
 | Nov 24 | Kiro Web (planning assistant) | Web | reads the GitHub repo and sends doc changes as pull requests | PR for PRD v1.9 |
 | Nov 24 | Hooks as the product (dogfooding) | IDE | `.kiro/hooks/toolmark-collect.json` (task 17) recorded the tick of task 18; the owner ran `node src/cli.mjs verify`, typed YES, the owner-side `node --test` (176 tests) ran | verify output below |
 | Dec 2 | MCP and Power | IDE | Power imported from `power/`, setup skill run, MCP server called by the agent in a closed-loop demo | [Run 1](#closed-loop-demo-runs) |
-| later | PBT | | pending | |
+| Nov 28–Dec 2 | PBT (fast-check) | IDE + CLI | Properties ran across all three specs; found 2 real defects: -0 in a ledger payload (core spec), CR leaking into the HTML report (report spec). See [kiro-usage.md](kiro-usage.md) | [docs/friction-log.md](friction-log.md) |
 | Dec 2 | Custom agent (`toolmark-reviewer`) | IDE | Agent loaded. Write attempt in Vibe mode ("act as reviewer"): write succeeded (not blocked). Finding: `fs_write: deny` in the agent definition is an instruction, not a hard platform block in Vibe mode. The guard hook (PreToolUse, P10) is the hard block. See [authorship](authorship.md) | [.kiro/agents/toolmark-reviewer.md](https://github.com/DataAnalyst-glitch/Toolmark/tree/main/.kiro/agents/toolmark-reviewer.md) |
 
 Credits (Est. Credits Used): probes 0.25 to 0.37 per turn; the design-change turn 3.27.
