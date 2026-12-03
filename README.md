@@ -16,14 +16,14 @@ Kiroween 2026 · Frankenstein
 |---|---|
 | **PROVEN** | Your test passed on the exact tree recorded at the tick |
 | **CONTRADICTED** | Your test failed on that tree — the agent's claim is wrong |
-| **UNKNOWN** | Not enough evidence; reason code says why (NO_VERIFIER, CAPTURE_INCOMPLETE) |
-| **NOT_PROVEN** | Verifier exists, capture complete, no run yet |
+| **NOT_PROVEN** | A verifier exists, capture is complete, no run yet |
+| **UNKNOWN** | Not enough evidence; the reason code says why (NO_VERIFIER, CAPTURE_INCOMPLETE, SURFACE_UNSUPPORTED) |
 
 ## Proof it works on itself
 
 Toolmark verified its own 44-task Kiro build — numbers read directly from the ledger:
 
-**65 PROVEN · 0 CONTRADICTED · 6 UNKNOWN** · 128 hook events across 11 probe cells · 464 tests · 31 AI review findings
+**65 PROVEN · 0 CONTRADICTED · 6 UNKNOWN** · 128 hook events recorded in 8 probe runs · 464 tests · 29 AI review findings ([ai-strategy-log.md](docs/ai-strategy-log.md))
 
 → [how these numbers were counted](docs/self-audit.md)
 
@@ -47,12 +47,12 @@ Kiro ticks a task
                             │
                      Agent fixes → you verify again → PROVEN
                             │
-                     PR line: "Open items before merge: 0  PROVEN=65"
+                     PR line: "Open items before merge: N"
 ```
 
 The agent never certifies its own work. You type YES. You decide every verdict.
 
-## Built with every Kiro feature
+## Kiro features Toolmark uses
 
 | Kiro feature | What Toolmark uses it for | Proof |
 |---|---|---|

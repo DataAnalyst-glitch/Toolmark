@@ -72,6 +72,8 @@ The hooks that usually help an agent move faster are used here to stop it, until
 | Spec tasks | 44 (19 + 16 + 9) | `.kiro/specs/*/tasks.md` |
 | PBT defects | 2 found in CI (`-0` payload, CR in HTML) | [friction-log.md](docs/friction-log.md) rows 10, 16 |
 | Probe cells | 11 (cells 1–9, P10, P11) | [docs/probes/README.md](docs/probes/README.md) |
+| Hook events | 128 events in 8 probe runs (cells 1–7, 9; P10 and P11 are notes-only) | [docs/probes/](docs/probes/README.md) |
+| AI review findings | 29 | [docs/ai-strategy-log.md](docs/ai-strategy-log.md) |
 | Kiro surprises | 8 documented | [docs/kiro-usage.md](docs/kiro-usage.md) |
 | Self-audit | **65 of 71 PROVEN, 0 CONTRADICTED, 6 UNKNOWN** | [docs/self-audit.md](docs/self-audit.md) |
 | Power import | 4:10 (stopwatch) | [docs/kiro-journal.md](docs/kiro-journal.md#closed-loop-demo-runs) Run 1 |
