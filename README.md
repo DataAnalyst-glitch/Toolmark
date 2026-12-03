@@ -16,20 +16,32 @@ Kiroween 2026 · Frankenstein
 |---|---|
 | **PROVEN** | Your test passed on the exact tree recorded at the tick |
 | **CONTRADICTED** | Your test failed on that tree — the agent's claim is wrong |
-| **UNKNOWN** | Not enough evidence; reason code says why (NO_VERIFIER, CAPTURE_INCOMPLETE) |
-| **NOT_PROVEN** | Verifier exists, capture complete, no run yet |
+| **NOT_PROVEN** | A verifier exists, capture is complete, no run yet |
+| **UNKNOWN** | Not enough evidence; the reason code says why (NO_VERIFIER, CAPTURE_INCOMPLETE, SURFACE_UNSUPPORTED) |
 
 ## Proof it works on itself
 
 Toolmark verified its own 44-task Kiro build — numbers read directly from the ledger:
 
-**65 PROVEN · 0 CONTRADICTED · 6 UNKNOWN** · 128 hook events across 11 probe cells · 464 tests · 31 AI review findings
+**65 PROVEN · 0 CONTRADICTED · 6 UNKNOWN** · 128 hook events recorded in 8 probe runs · 464 tests · 29 AI review findings ([ai-strategy-log.md](docs/ai-strategy-log.md))
 
 → [how these numbers were counted](docs/self-audit.md)
 
 > Kiro marks a task done. Toolmark asks: did your test pass?
 
 **Who it is for:** teams and solo developers shipping code with Kiro specs who want evidence at review, not just a tick.
+
+## Repository layout
+
+```
+src/          owner CLI, collector, guard, gate, MCP server, report generator
+test/         464 tests (unit, integration, property-based with fast-check)
+power/        Kiro Power: plugin.json, mcp.json, setup skill, self-contained server copy
+scripts/      demo script, build-power, sync and task-done helpers
+docs/         probes, self-audit, kiro-usage, journal, authorship, submission docs
+docs/demo/    report.html and report.png — the one-click demo report (GitHub Pages)
+.kiro/        specs (3), hooks (4), steering (5), agents (1), settings
+```
 
 ## How the loop works
 
@@ -47,12 +59,12 @@ Kiro ticks a task
                             │
                      Agent fixes → you verify again → PROVEN
                             │
-                     PR line: "Open items before merge: 0  PROVEN=65"
+                     PR line: "Open items before merge: N"
 ```
 
 The agent never certifies its own work. You type YES. You decide every verdict.
 
-## Built with every Kiro feature
+## Kiro features Toolmark uses
 
 | Kiro feature | What Toolmark uses it for | Proof |
 |---|---|---|
