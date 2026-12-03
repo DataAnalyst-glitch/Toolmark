@@ -29,7 +29,7 @@ Real clips only. Do not invent footage.
 | 0:55-1:15 | Gate blocks task 2 | Game Bar, Run 2 |
 | 1:15-1:30 | `toolmark_verdicts` through MCP | Game Bar, MCP clip |
 | 1:30-1:45 | verify again, PROVEN | Game Bar, Run 2 |
-| 1:45-1:55 | HTML case-file report | `report-scroll.mp4` (28.8 s, Playwright scroll of `docs/demo/report.html`, on branch `video-assets`) |
+| 1:45-1:55 | HTML case-file report | Claude-recorded scroll of the real Run 2 report.html (automated Playwright capture; page not modified); earlier report-scroll.mp4 on branch video-assets was the demo report |
 | 2:05-2:15 | `init` proposing verifiers | Game Bar, part of Run 1, if it shows `init` |
 
 No clip exists for these shots. Build them as text cards using only text from repo files:

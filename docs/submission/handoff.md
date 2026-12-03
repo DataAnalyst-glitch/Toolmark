@@ -1,3 +1,5 @@
+Submitted to Devpost on Dec 2, 2026.
+
 # Hand-off for submission day (Dec 2 IST)
 
 For the owner, Claude Code and Kiro. Deadline: Dec 4, 2:00 PM PT (Dec 5, 3:30 AM IST). Target: submit today.
@@ -25,13 +27,11 @@ State of the repo when this file was written: `main` at 88d72cf plus this pull r
 ### Pending
 | # | Item | Who | Minutes |
 |---|---|---|---|
-| 1 | Edit the video from the real clips (captions, labelled cuts, edits.md, mp4) | Owner with Claude (Anthropic) | 45 to 60 |
-| 2 | Decide narration: owner's voice or text-to-speech, and say which in `devpost.md` | Owner | 5 |
-| 3 | Upload to YouTube as Public | Owner | 15 |
-| 4 | Replace every `VIDEO_URL` with the link: `README.md`, `docs/submission/devpost.md`, `docs/submission/blog-and-social.md` | Owner | 5 |
-| 5 | GO/NO-GO checklist (section f) | Owner | 15 |
-| 6 | Devpost form and submit (section g) | Owner | 25 |
-| 7 | Optional: blog post and social post (section h) | Owner | 30 |
+| 1 | M3 journal entry (record the custom agent result) | Owner + Kiro | 10 |
+| 2 | Bonus blog and social post published links in Devpost bonus fields | Owner | 5 |
+| 3 | Old branch cleanup (video-assets and other merged branches) | Owner | 2 |
+| 4 | Optional: M4 stopwatch number already measured (4:10, in journal) | — | — |
+| 5 | Optional: M5 plugin.json schema check | Owner | 5 |
 
 Optional and not required for submission: the headline wording when open items are 0 (section c).
 
