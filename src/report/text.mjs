@@ -11,7 +11,10 @@ export const NAMED_RESTRICTIONS =
 // ---- Fixed_Text ----
 export const T = Object.freeze({
   // headings (Markdown_Report layout)
-  firstLine: (open, claims, n, m) =>`Not verified: ${open} of ${claims} claims are open items. Verification coverage ${n} of ${m} tasks.`,
+  firstLine: (open, claims, n, m) =>
+    open === 0
+      ? `Open items: 0 of ${claims} claims. Verification coverage ${n} of ${m} tasks.`
+      : `Not verified: ${open} of ${claims} claims are open items. Verification coverage ${n} of ${m} tasks.`,
   summaryHeading: "Summary",
   caseFile: "Case file",
   caseFileN: (n) => `Case file ${n}`,
