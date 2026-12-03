@@ -20,3 +20,4 @@ Every number in the README and the write-up, with where it comes from. Checked b
 | Run 2 ledger length | 46 entries, chain intact | owner `report`, Run 2 (`docs/kiro-journal.md`); demo report not committed | manual |
 | Run 2 MCP output | exit code 1, `add(2, 3)` got -1 | `toolmark_verdicts` from `toolmark-ws`, Run 2 | manual: MCP clip |
 | Video clips | 8 Game Bar clips; `report-scroll.mp4` 28.8 s, 1280x720 | owner PC; `video-assets` branch | manual: file properties |
+| Frankenstein parts | five parts: hooks, hash-chained ledger, owner-held tests outside the agent, MCP server, Power | `docs/PRD.md` section 10.1 score item S3 | "Frankenstein" in PRD S3 |

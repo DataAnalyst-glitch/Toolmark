@@ -6,6 +6,10 @@
 
 Toolmark checks every ticked Kiro task with your own test. A tick says done. Your test says proven.
 
+**Why Frankenstein:** Kiro hooks, a hash-chained ledger, owner-held tests run outside the agent, a read-only MCP server and a Kiro Power: five parts from different worlds, stitched into one loop where the agent cannot certify its own work.
+
+**Built on itself:** Toolmark verified its own 44-task Kiro build: 65 of 71 ticks PROVEN, 0 CONTRADICTED, 6 UNKNOWN ([reason for each](docs/self-audit.md)).
+
 Video (under 3 minutes): https://youtu.be/GIMPoXVlsr8
 
 **Judges, 60 seconds:** open the [demo report](https://dataanalyst-glitch.github.io/Toolmark/demo/report.html) (one static file, recorded fixture), or run `npm run demo` on a clean clone (no install, no network). Built with Toolmark watching its own build: `Open items before merge: 6  PROVEN=65 NOT_PROVEN=0 CONTRADICTED=0 UNKNOWN=6` ([how these numbers were counted](docs/self-audit.md)).
