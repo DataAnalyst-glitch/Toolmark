@@ -4,22 +4,57 @@
 
 **Every Kiro tick, backed by your own test.**
 
-Toolmark checks every ticked Kiro task with your own test. A tick says done. Your test says proven.
+> Kiro marks a task done. Toolmark asks: did your test pass?
+
+**Who it is for:** teams and solo developers shipping code with Kiro specs who want evidence at review, not just a tick.
+
+## How the loop works
+
+```
+Kiro ticks a task
+    │
+    ├─ Hook fires → claim recorded in a hash-chained ledger
+    │
+    └─ You run verify → type YES → your test runs outside the agent
+              │
+         PROVEN ──────────────────────────→ next task starts
+         CONTRADICTED → gate blocks next task
+                            │
+                     Agent reads why (MCP, read-only)
+                            │
+                     Agent fixes → you verify again → PROVEN
+                            │
+                     PR line: "Open items before merge: 0  PROVEN=65"
+```
+
+The agent never certifies its own work. You type YES. You decide every verdict.
+
+## Built with every Kiro feature
+
+| Kiro feature | What Toolmark uses it for | Proof |
+|---|---|---|
+| **Specs** (IDE + CLI) | 3 specs, 44 tasks; each task has its own `Check:` test line that `init` turns into a verifier | [.kiro/specs/](https://github.com/DataAnalyst-glitch/Toolmark/tree/main/.kiro/specs) |
+| **Hooks** (6 triggers) | `task_update` + `PostTaskExec` record each claim; `PreToolUse` guard blocks agent writes to the evidence; `PreTaskExec` gate blocks the next task while a claim is CONTRADICTED | [docs/probes/README.md](docs/probes/README.md) |
+| **MCP server** | Blocked agent reads CONTRADICTED evidence through read-only `toolmark_verdicts`; agent never runs verify itself | [src/mcp.mjs](src/mcp.mjs) |
+| **Power** | One-step install: collect hook + MCP + setup skill | [power/](power/) |
+| **Steering** (3 modes) | always-on: evidence policy; manual: preflight checklist; fileMatch: report wording rules load only for report source files | [.kiro/steering/](https://github.com/DataAnalyst-glitch/Toolmark/tree/main/.kiro/steering) |
+| **Custom agent** | `toolmark-reviewer`: read tools only; `fs_write` deny in its definition; in Vibe mode the deny is an instruction not a hard block (guard hook is the hard block) | [.kiro/agents/](https://github.com/DataAnalyst-glitch/Toolmark/tree/main/.kiro/agents) |
+| **PBT** | fast-check properties found 2 real defects: a `-0` in a ledger payload and a CR leaking into the HTML report | [docs/kiro-usage.md](docs/kiro-usage.md) |
+| **Kiro Web** | Planning assistant reviewed every spec task with sandbox tests and sent documentation pull requests; wrote no product code | [docs/authorship.md](docs/authorship.md) |
+
+**Proof it works on itself:** Toolmark verified its own 44-task Kiro build.
+`Open items before merge: 6  PROVEN=65  CONTRADICTED=0  UNKNOWN=6`
+→ [How these numbers were counted](docs/self-audit.md)
 
 **Why Frankenstein:** Kiro hooks, a hash-chained ledger, owner-held tests run outside the agent, a read-only MCP server and a Kiro Power: five parts from different worlds, stitched into one loop where the agent cannot certify its own work.
 
-**Built on itself:** Toolmark verified its own 44-task Kiro build: 65 of 71 ticks PROVEN, 0 CONTRADICTED, 6 UNKNOWN ([reason for each](docs/self-audit.md)).
+**Anyone with a Kiro spec can use Toolmark.** Import the Power from this repo (Kiro Powers panel → Add Custom Power → Import power from a folder → `power/`). The setup skill creates the collect hook. Add the gate and guard hooks by hand (two JSON files, shown in "Use it on your Kiro project" below). Run `init` to turn your spec's `Check:` lines into verifiers. Measured setup time on one PC: Power import 4:10; first verdict 25:00 (includes one failed attempt and adding the gate and guard hooks by hand; all steps in the README and [docs/kiro-journal.md](docs/kiro-journal.md#closed-loop-demo-runs)).
 
 Video (under 3 minutes): https://youtu.be/GIMPoXVlsr8
 
 **Judges, 60 seconds:** open the [demo report](https://dataanalyst-glitch.github.io/Toolmark/demo/report.html) (one static file, recorded fixture), or run `npm run demo` on a clean clone (no install, no network). Built with Toolmark watching its own build: `Open items before merge: 6  PROVEN=65 NOT_PROVEN=0 CONTRADICTED=0 UNKNOWN=6` ([how these numbers were counted](docs/self-audit.md)).
 
 ![Toolmark case-file report](docs/demo/report.png)
-
-## How it works
-1. **Record.** Kiro hooks capture each spec task tick (`task_update`, `PostTaskExec`), the turn end (`Stop`) and the tree fingerprint into a hash-chained ledger in `.toolmark/`.
-2. **Verify.** You run `node src/cli.mjs verify` in your terminal and type `YES`. Your own test runs outside the agent. Piped input never counts as approval, and there is no `--yes` flag.
-3. **Report and gate.** `node src/cli.mjs report` writes a Markdown and an HTML case file. A `PreTaskExec` gate keeps Kiro from starting the next task while a claim is CONTRADICTED; a `PreToolUse` guard keeps the agent from writing the evidence.
 
 ## The four verdicts
 | Verdict | Meaning |
