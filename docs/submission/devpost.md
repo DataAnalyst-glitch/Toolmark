@@ -15,7 +15,7 @@ Fields marked OWNER are answered by the owner personally and are not drafted her
 ---
 
 ## Inspiration
-An agent's "done" is a claim, not evidence. In our own first probe, a Kiro spec agent said it had not checked the file and had run no tests, and the task was still ticked, with `task_success: true`. `task_success` means the run finished; it does not say the work was tested. We wanted every tick to come with evidence the owner controls.
+Kiro specs ship whole task lists quickly and that speed moves the bottleneck to review. Kiro is transparent: in our first probe, the agent told us it had not run tests. We wanted that observation to be automatic and owner-controlled for every tick. Toolmark turns each Kiro tick into evidence.
 
 ## What it does
 Toolmark checks every ticked Kiro task with your own test.
@@ -29,7 +29,7 @@ Toolmark checks every ticked Kiro task with your own test.
 
 ## How we built it with Kiro
 - **Specs:** three specs (core: 19 tasks, report: 16, loop: 9), each task with its own test file. Requirements and design were reviewed before tasks; the review findings are in `docs/ai-strategy-log.md`.
-- **Hooks:** seven command hooks across five triggers. Before building on them we probed them: 9 cells on IDE and CLI, sandbox on and off, plus P10 (does `PreToolUse` exit 2 block, for sub-agents too) and P11 (Windows git worktree). Results and failed attempts are in `docs/probes/`.
+- **Hooks:** six hook triggers. Before building on them we probed them: 9 cells on IDE and CLI, sandbox on and off, plus P10 (does `PreToolUse` exit 2 block, for sub-agents too) and P11 (Windows git worktree). Results and failed attempts are in `docs/probes/`.
 - **Steering:** always-on project memory and evidence policy, a manual preflight, and a `fileMatch` file with the report wording rules.
 - **MCP:** a read-only server (`toolmark_report`, `toolmark_verdicts`) returning redacted evidence.
 - **Custom agent:** `toolmark-reviewer`, read tools only, write and shell denied.
