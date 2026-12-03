@@ -15,6 +15,8 @@ Fields marked OWNER are answered by the owner personally and are not drafted her
 ---
 
 ## Inspiration
+Toolmark verified its own 44-task Kiro build: 65 PROVEN · 0 CONTRADICTED · 6 UNKNOWN · 128 hook events in 8 probe runs · 464 tests · 29 AI review findings. These are not goals — they are what happened.
+
 Kiro specs ship whole task lists quickly and that speed moves the bottleneck to review. Kiro is transparent: in our first probe, the agent told us it had not run tests. We wanted that observation to be automatic and owner-controlled for every tick. Toolmark turns each Kiro tick into evidence.
 
 ## What it does
