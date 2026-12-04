@@ -47,24 +47,26 @@ docs/demo/    report.html and report.png — the one-click demo report (GitHub P
 
 ```mermaid
 flowchart TD
-    A[Kiro agent ticks a spec task] --> B[collect hook fires\nPostToolUse / PostTaskExec]
-    B --> C[(hash-chained ledger\n.toolmark/ledger.jsonl)]
-    G[guard hook\nPreToolUse] -. blocks agent writes\nto ledger and config .-> C
+    A[Kiro agent ticks a spec task] --> B[collect hook fires<br/>PostToolUse / PostTaskExec]
+    B --> C[(hash-chained ledger<br/>.toolmark/ledger.jsonl)]
+    G[guard hook<br/>PreToolUse] -. blocks agent writes<br/>to ledger and config .-> C
 
-    C --> D{Owner runs verify\ntypes YES}
-    D --> E[owner's test runs\noutside the agent\non the recorded tree]
-    E --> F[fail-before baseline run\nsame test on code before tick]
+    C --> D{Owner runs verify<br/>types YES}
+    D --> E[owner's test runs<br/>outside the agent<br/>on the recorded tree]
+    E --> F[fail-before baseline run<br/>same test on code before tick]
     F --> V{verdict}
 
-    V -->|PROVEN| P[next task starts\nPR line: Open items 0]
-    V -->|CONTRADICTED| H[gate hook blocks\nPreTaskExec]
-    H --> I[agent calls toolmark_verdicts\nread-only MCP server]
+    V -->|PROVEN| P[next task starts<br/>PR line: Open items 0]
+    V -->|CONTRADICTED| H[gate hook blocks<br/>PreTaskExec]
+    H --> I[agent calls toolmark_verdicts<br/>read-only MCP server]
     I --> J[agent fixes the code]
     J --> D
 
-    V -->|UNKNOWN or NOT_PROVEN| R[HTML report\ncase file with cause]
+    V -->|UNKNOWN or NOT_PROVEN| R[HTML report<br/>case file with cause]
     P --> R
 ```
+
+The agent never certifies its own work. You type YES. You decide every verdict.
 
 
 ## Kiro features Toolmark uses
