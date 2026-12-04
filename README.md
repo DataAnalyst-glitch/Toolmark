@@ -45,24 +45,27 @@ docs/demo/    report.html and report.png — the one-click demo report (GitHub P
 
 ## How the loop works
 
-```
-Kiro ticks a task
-    │
-    ├─ Hook fires → claim recorded in a hash-chained ledger
-    │
-    └─ You run verify → type YES → your test runs outside the agent
-              │
-         PROVEN ──────────────────────────→ next task starts
-         CONTRADICTED → gate blocks next task
-                            │
-                     Agent reads why (MCP, read-only)
-                            │
-                     Agent fixes → you verify again → PROVEN
-                            │
-                     PR line: "Open items before merge: N"
+```mermaid
+flowchart TD
+    A[Kiro agent ticks a spec task] --> B[collect hook fires\nPostToolUse / PostTaskExec]
+    B --> C[(hash-chained ledger\n.toolmark/ledger.jsonl)]
+    G[guard hook\nPreToolUse] -. blocks agent writes\nto ledger and config .-> C
+
+    C --> D{Owner runs verify\ntypes YES}
+    D --> E[owner's test runs\noutside the agent\non the recorded tree]
+    E --> F[fail-before baseline run\nsame test on code before tick]
+    F --> V{verdict}
+
+    V -->|PROVEN| P[next task starts\nPR line: Open items 0]
+    V -->|CONTRADICTED| H[gate hook blocks\nPreTaskExec]
+    H --> I[agent calls toolmark_verdicts\nread-only MCP server]
+    I --> J[agent fixes the code]
+    J --> D
+
+    V -->|UNKNOWN or NOT_PROVEN| R[HTML report\ncase file with cause]
+    P --> R
 ```
 
-The agent never certifies its own work. You type YES. You decide every verdict.
 
 ## Kiro features Toolmark uses
 
